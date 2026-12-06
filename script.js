@@ -24,6 +24,11 @@ const mediaMenuToggle = document.querySelector("#media-menu-toggle");
 const mediaCategoryPanel = document.querySelector("#media-category-panel");
 const mediaMenuCurrent = document.querySelector("#media-menu-current");
 const mediaLoadMoreButton = document.querySelector("#media-load-more");
+const toolbeltGrid = document.querySelector("#toolbelt-grid");
+const toolbeltNote = document.querySelector("#toolbelt-note");
+const toolbeltSummary = document.querySelector("#toolbelt-summary");
+const toolbeltCategories = document.querySelector(".toolbelt-section .savings-categories");
+const toolbeltLoadMoreButton = document.querySelector("#toolbelt-load-more");
 
 let activeLanguage = "";
 let searchTerm = "";
@@ -39,6 +44,17 @@ let mediaTotalCount = 0;
 let mediaRequestController;
 let activeMediaQuery = '"image generation"';
 let activeMediaDescription = "Stable Diffusion 등 오픈소스 이미지 생성 모델과 도구입니다.";
+let toolbeltPage = 1;
+let toolbeltTotalCount = 0;
+let toolbeltRequestController;
+let activeToolbeltQuery = "docx xlsx pptx";
+// JS·GitHub API가 실패해도 보이도록 index.html에 심어 둔 정적 카탈로그 카드.
+const staticFallbackCards = {
+  popular: Array.from(grid.children),
+  savings: Array.from(savingsGrid.children),
+  media: Array.from(mediaGrid.children),
+  toolbelt: Array.from(toolbeltGrid.children)
+};
 const mediaCategoryTree = [
   {
     name: "이미지 제작",
@@ -55,7 +71,7 @@ const mediaCategoryTree = [
         name: "이미지 편집",
         items: [
           { name: "인페인팅·아웃페인팅", query: '"image inpainting" OR outpainting', description: "이미지 일부를 수정하거나 캔버스를 확장하는 도구입니다." },
-          { name: "이미지 업스케일", query: '"image upscaling" AI', description: "AI로 이미지 해상도와 세부 묘사를 높이는 도구입니다." }
+          { name: "이미지 업스케일", query: "topic:image-upscaling", description: "AI로 이미지 해상도와 세부 묘사를 높이는 도구입니다." }
         ]
       }
     ]
@@ -86,7 +102,13 @@ const mediaCategoryTree = [
         name: "음악 시각화",
         items: [
           { name: "오디오 반응 비주얼라이저", query: '"audio visualizer" music', description: "음악의 주파수와 박자에 반응하는 오픈소스 비주얼라이저입니다." },
-          { name: "뮤직비디오 생성", query: '"music video generator" open source', description: "음악에 맞춘 비주얼과 뮤직비디오 제작을 돕는 프로젝트입니다." }
+          { name: "뮤직비디오 생성", query: '"music video" generator', description: "음악에 맞춘 비주얼과 뮤직비디오 제작을 돕는 프로젝트입니다." }
+        ]
+      },
+      {
+        name: "음악 생성",
+        items: [
+          { name: "오픈소스 음악 생성 모델", query: '"music generation" model', description: "곡을 직접 만들거나, 만든 곡을 영상에 붙일 때 쓰는 음악 생성 모델입니다." }
         ]
       }
     ]
@@ -98,7 +120,7 @@ const mediaCategoryTree = [
         name: "짧은 영상 편집",
         items: [
           { name: "긴 영상에서 쇼츠 추출", query: '"long video to shorts" OR "AI clipping"', description: "긴 영상에서 주요 장면을 찾아 짧은 세로형 클립을 만드는 도구입니다." },
-          { name: "자막·세로형 편집", query: '"short form video" subtitles editor', description: "쇼츠용 자막, 화면 재구성, 세로형 편집을 지원합니다." }
+          { name: "자막·세로형 편집", query: "subtitle generation video", description: "쇼츠용 자막 생성과 세로형 편집을 지원합니다." }
         ]
       }
     ]
@@ -134,15 +156,18 @@ function getRepositoryType(repository) {
   const text = `${repository.name} ${repository.description || ""} ${topics.join(" ")}`.toLowerCase();
   const hasTopic = (...values) => values.some((value) => topics.includes(value));
 
-  if (/\b(prompt|context|token)[ -]?(compression|optimization|optimisation)|\b(prompt cache|llm cost|cost tracking)\b/.test(text)) return "토큰·비용 최적화";
+  if (/\b(prompt|context|token)[ -]?(compression|optimization|optimisation)|\b(prompt cache|llm cost|cost tracking|token optimization)\b|\bcompress(es|ed)? (tool outputs|logs|files|rag chunks)\b/.test(text)) return "토큰·비용 최적화";
+  if (hasTopic("llm-router", "ai-gateway", "llm-gateway") || /\b(llm router|model routing|ai gateway|llm gateway)\b/.test(text)) return "모델 라우팅·게이트웨이";
+  if (hasTopic("ocr", "pdf", "document-parsing") || /\b(ocr|pdf parser|pdf to markdown|document parsing)\b/.test(text)) return "OCR·PDF";
+  if (hasTopic("docx", "xlsx", "pptx", "office") || /\b(docx|xlsx|pptx|office document|office suite|spreadsheet|word document)\b/.test(text)) return "문서·오피스";
+  if (hasTopic("web-scraping", "crawler", "deep-research") || /\b(web scraping|crawler|crawl4ai|deep research|research agent)\b/.test(text)) return "리서치·크롤링";
+  if (hasTopic("browser-automation", "playwright", "selenium") || /\b(browser automation|playwright|selenium|puppeteer|browser agent)\b/.test(text)) return "브라우저 자동화";
+  if (hasTopic("agent-skills", "claude-skills", "claude-code") || /\b(agent skills?|claude code|subagents?)\b/.test(text)) return "에이전트 스킬";
   if (hasTopic("music-visualizer", "audio-visualizer") || /\b(music visuali[sz]er|audio visuali[sz]er)\b/.test(text)) return "음악 시각화";
   if (hasTopic("text-to-video", "video-generation") || /\b(text.to.video|video generation|video diffusion|image.to.video)\b/.test(text)) return "AI 영상 생성";
   if (hasTopic("image-generation", "text-to-image", "stable-diffusion") || /\b(image generation|text.to.image|stable diffusion)\b/.test(text)) return "AI 이미지 생성";
-  if (/\b(shorts editor|short.video editor|vertical video)\b/.test(text)) return "쇼츠 편집";
-  if (hasTopic("music-visualizer", "audio-visualizer") || /\b(music visuali[sz]er|audio visuali[sz]er)\b/.test(text)) return "음악 시각화";
-  if (hasTopic("text-to-video", "video-generation") || /\b(text.to.video|video generation|video diffusion|image.to.video)\b/.test(text)) return "AI 영상 생성";
-  if (hasTopic("image-generation", "text-to-image", "stable-diffusion") || /\b(image generation|text.to.image|stable diffusion)\b/.test(text)) return "AI 이미지 생성";
-  if (/\b(shorts editor|short.video editor|vertical video)\b/.test(text)) return "쇼츠 편집";
+  if (/\b(shorts editor|short.video editor|vertical video|ai clipping)\b/.test(text)) return "쇼츠 편집";
+  if (hasTopic("music-generation") || /\b(music generation|text.to.music)\b/.test(text)) return "음악 생성";
   if (hasTopic("coding-agent", "ai-coding-agent") || /\b(coding agent|code agent)\b/.test(text)) return "코딩 에이전트";
   if (hasTopic("ai-agent", "agents", "agentic-ai") || /\b(ai agent|agentic|autonomous agent|multi-agent|mcp server)\b/.test(text)) return "AI 에이전트";
   if (hasTopic("machine-learning", "deep-learning", "llm") || /\b(machine learning|deep learning|large language model|llm|inference)\b/.test(text)) return "AI·ML";
@@ -151,6 +176,14 @@ function getRepositoryType(repository) {
   if (hasTopic("framework", "library") || /\b(framework|library|sdk)\b/.test(text)) return "라이브러리·프레임워크";
   if (hasTopic("web", "web-application") || /\b(web app|web application|frontend|backend)\b/.test(text)) return "웹·앱";
   return "기타";
+}
+
+// API 실패 시: 오류 카드 + index.html의 정적 카탈로그 카드를 함께 보여준다.
+function restoreStaticCards(targetGrid, cards, errorCard) {
+  targetGrid.replaceChildren(errorCard, ...cards.map((card) => card.cloneNode(true)));
+  targetGrid.querySelectorAll(".repo-card").forEach((card, index) => {
+    card.style.setProperty("--card-index", String(index));
+  });
 }
 
 const summaryLabels = {
@@ -770,7 +803,6 @@ async function loadRepositories({ append = false } = {}) {
   } catch (error) {
     if (error.name === "AbortError") return;
     if (!append) {
-      grid.replaceChildren();
       const errorCard = makeElement("div", "error-card");
       errorCard.append(
         makeElement("span", "error-icon", "!"),
@@ -779,9 +811,9 @@ async function loadRepositories({ append = false } = {}) {
         makeElement("button", "retry-button", "다시 시도")
       );
       errorCard.querySelector("button").addEventListener("click", () => loadRepositories());
-      grid.append(errorCard);
-      summary.textContent = "GitHub 연결을 확인해 주세요.";
-      resultsNote.textContent = "네트워크 상태를 확인한 뒤 다시 시도할 수 있어요.";
+      restoreStaticCards(grid, staticFallbackCards.popular, errorCard);
+      summary.textContent = "GitHub API를 불러오지 못해 정적 카탈로그의 대표 저장소를 보여드립니다.";
+      resultsNote.textContent = "정적 카탈로그 6개 · 잠시 후 다시 시도하면 실시간 목록을 불러옵니다. 전체 목록은 llms.txt·catalog.json에 있습니다.";
     } else {
       resultsNote.textContent = error.message;
     }
@@ -861,8 +893,8 @@ async function loadSavingsRepositories({ append = false } = {}) {
         makeElement("button", "retry-button", "다시 시도")
       );
       errorCard.querySelector("button").addEventListener("click", () => loadSavingsRepositories());
-      savingsGrid.replaceChildren(errorCard);
-      savingsSummary.textContent = "GitHub 연결을 확인해 주세요.";
+      restoreStaticCards(savingsGrid, staticFallbackCards.savings, errorCard);
+      savingsSummary.textContent = "GitHub API를 불러오지 못해 정적 카탈로그의 대표 저장소를 보여드립니다.";
     } else {
       savingsSummary.textContent = error.message;
     }
@@ -944,8 +976,8 @@ async function loadMediaRepositories({ append = false } = {}) {
         makeElement("button", "retry-button", "다시 시도")
       );
       errorCard.querySelector("button").addEventListener("click", () => loadMediaRepositories());
-      mediaGrid.replaceChildren(errorCard);
-      mediaSummary.textContent = "GitHub 연결을 확인해 주세요.";
+      restoreStaticCards(mediaGrid, staticFallbackCards.media, errorCard);
+      mediaSummary.textContent = "GitHub API를 불러오지 못해 정적 카탈로그의 대표 저장소를 보여드립니다.";
     } else {
       mediaSummary.textContent = error.message;
     }
@@ -954,6 +986,90 @@ async function loadMediaRepositories({ append = false } = {}) {
     if (!controller.signal.aborted) {
       mediaGrid.setAttribute("aria-busy", "false");
       mediaLoadMoreButton.disabled = false;
+    }
+  }
+}
+
+async function loadToolbeltRepositories({ append = false } = {}) {
+  toolbeltRequestController?.abort();
+  const controller = new AbortController();
+  toolbeltRequestController = controller;
+  const requestedPage = append ? toolbeltPage + 1 : 1;
+  const activeCategory = toolbeltCategories.querySelector(".is-active");
+  toolbeltNote.textContent = activeCategory?.dataset.description || "";
+  toolbeltGrid.setAttribute("aria-busy", "true");
+  toolbeltLoadMoreButton.disabled = true;
+
+  if (!append) {
+    toolbeltGrid.replaceChildren();
+    for (let index = 0; index < 3; index += 1) {
+      const skeleton = makeElement("div", "repo-skeleton");
+      skeleton.setAttribute("aria-hidden", "true");
+      toolbeltGrid.append(skeleton);
+    }
+    toolbeltSummary.textContent = "저장소를 불러오고 있어요...";
+    toolbeltLoadMoreButton.hidden = true;
+  }
+
+  const query = [activeToolbeltQuery, "stars:>0", "fork:false", "archived:false"].join(" ");
+  const params = new URLSearchParams({
+    q: query,
+    sort: "stars",
+    order: "desc",
+    per_page: "12",
+    page: String(requestedPage)
+  });
+
+  try {
+    const response = await fetch(`${API_URL}?${params}`, {
+      headers: { Accept: "application/vnd.github+json" },
+      signal: controller.signal
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(errorMessage(response, payload));
+
+    const items = payload.items || [];
+    toolbeltPage = requestedPage;
+    toolbeltTotalCount = payload.total_count || 0;
+    const startIndex = (requestedPage - 1) * 12;
+    const cards = items.map((repository, index) => {
+      const card = createRepositoryCard(repository, startIndex + index);
+      card.classList.add("savings-card");
+      return card;
+    });
+
+    if (append) toolbeltGrid.append(...cards);
+    else toolbeltGrid.replaceChildren(...cards);
+
+    const shownCount = toolbeltGrid.querySelectorAll(".repo-card").length;
+    toolbeltSummary.textContent = toolbeltTotalCount
+      ? `${numberFormat.format(toolbeltTotalCount)}개 이상의 검색 결과 · ${shownCount}개 표시 중`
+      : "검색 결과가 없습니다. 다른 분류를 선택해 보세요.";
+    toolbeltLoadMoreButton.hidden = items.length < 12 || shownCount >= toolbeltTotalCount || requestedPage >= 10;
+    if (requestedPage >= 10 && shownCount < toolbeltTotalCount) {
+      toolbeltSummary.textContent += " · GitHub 검색 API는 검색당 최대 1,000개까지 제공합니다.";
+    }
+  } catch (error) {
+    if (error.name === "AbortError") return;
+    if (!append) {
+      const errorCard = makeElement("div", "error-card");
+      errorCard.append(
+        makeElement("span", "error-icon", "!"),
+        makeElement("h3", "", "실무 도구 저장소를 불러오지 못했어요"),
+        makeElement("p", "", error.message),
+        makeElement("button", "retry-button", "다시 시도")
+      );
+      errorCard.querySelector("button").addEventListener("click", () => loadToolbeltRepositories());
+      restoreStaticCards(toolbeltGrid, staticFallbackCards.toolbelt, errorCard);
+      toolbeltSummary.textContent = "GitHub API를 불러오지 못해 정적 카탈로그의 대표 저장소를 보여드립니다.";
+    } else {
+      toolbeltSummary.textContent = error.message;
+    }
+    toolbeltLoadMoreButton.hidden = true;
+  } finally {
+    if (!controller.signal.aborted) {
+      toolbeltGrid.setAttribute("aria-busy", "false");
+      toolbeltLoadMoreButton.disabled = false;
     }
   }
 }
@@ -1050,8 +1166,21 @@ savingsCategories.addEventListener("click", (event) => {
 });
 savingsLoadMoreButton.addEventListener("click", () => loadSavingsRepositories({ append: true }));
 mediaLoadMoreButton.addEventListener("click", () => loadMediaRepositories({ append: true }));
+toolbeltCategories.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-query]");
+  if (!button) return;
+  const activeButton = toolbeltCategories.querySelector(".is-active");
+  activeButton?.classList.remove("is-active");
+  activeButton?.setAttribute("aria-pressed", "false");
+  button.classList.add("is-active");
+  button.setAttribute("aria-pressed", "true");
+  activeToolbeltQuery = button.dataset.query;
+  loadToolbeltRepositories();
+});
+toolbeltLoadMoreButton.addEventListener("click", () => loadToolbeltRepositories({ append: true }));
 
 loadRepositories();
 loadSavingsRepositories();
 initializeMediaCategories();
 loadMediaRepositories();
+loadToolbeltRepositories();

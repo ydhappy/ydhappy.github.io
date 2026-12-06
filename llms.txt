@@ -1,0 +1,262 @@
+# Starboard — GitHub 인기 저장소 · 에이전트 도구 카탈로그
+
+> GitHub 공개 저장소를 별(stars) 순으로 보여주는 정적 사이트. JavaScript 없이 읽도록 카테고리 트리, GitHub 검색 쿼리, 검증된 대표 저장소를 정리했다.
+
+- 사이트: https://ydhappy.github.io/
+- 저장소: https://github.com/ydhappy/ydhappy.github.io
+- 전체 카탈로그(JSON): https://ydhappy.github.io/catalog.json
+- 갱신: 2026-12-06 (별 수는 이 시점 스냅샷)
+
+## 쓰는 법
+
+1. 아래 카테고리의 `query:`를 GitHub Search API(`https://api.github.com/search/repositories?q=...&sort=stars&order=desc`)의 `q`에 넣으면 같은 분류의 최신 결과를 얻는다. `stars:>0 fork:false archived:false`를 함께 넣는다.
+2. 각 항목의 저장소는 `gh api repos/{owner}/{repo}`로 실존·설명·별 수를 확인한 대표 예시다. 보관(archived) 저장소는 넣지 않았다.
+3. 익명 GitHub 검색 API는 시간당 60회, 검색당 최대 1,000건까지다. 대량 수집에는 토큰을 쓴다.
+4. 화면(index.html)은 JS/API 실패 시에도 섹션별 대표 6개를 정적으로 보여준다.
+
+## 전체 인기 저장소
+
+GitHub 공개 저장소를 별 개수 순으로 보여줍니다. 언어 필터(TypeScript·Python·JavaScript·Rust·Go)와 키워드 검색을 지원합니다.
+
+query: `stars:>0 fork:false archived:false` (sort=stars)
+언어 필터: TypeScript, Python, JavaScript, Rust, Go
+
+- [codecrafters-io/build-your-own-x](https://github.com/codecrafters-io/build-your-own-x) — ★567,649 — 좋아하는 기술을 직접 다시 만들어 보며 배우는 튜토리얼 모음.
+- [sindresorhus/awesome](https://github.com/sindresorhus/awesome) — ★548,179 — 주제별 awesome 리스트의 출발점. 분야별 도구를 훑을 때.
+- [public-apis/public-apis](https://github.com/public-apis/public-apis) — ★503,164 — 무료 공개 API 목록. 사이드 프로젝트·에이전트의 데이터 소스 찾기.
+- [freeCodeCamp/freeCodeCamp](https://github.com/freeCodeCamp/freeCodeCamp) — ★459,965 — 무료 프로그래밍 학습 커리큘럼과 코드베이스.
+- [EbookFoundation/free-programming-books](https://github.com/EbookFoundation/free-programming-books) — ★403,288 — 무료로 읽을 수 있는 프로그래밍 책 목록.
+- [nilbuild/developer-roadmap](https://github.com/nilbuild/developer-roadmap) — ★373,367 — 개발자 커리어별 로드맵·학습 가이드(구 kamranahmedse/developer-roadmap).
+- [torvalds/linux](https://github.com/torvalds/linux) — ★257,280 — 리눅스 커널 소스 트리.
+- [521xueweihan/HelloGitHub](https://github.com/521xueweihan/HelloGitHub) — ★193,261 — 중국어권에서 인기 있는 오픈소스 프로젝트 큐레이션.
+
+## 에이전트 비용을 아끼는 저장소
+
+컨텍스트·프롬프트 압축, 프롬프트 캐시, 비용 추적, 토큰 최적화, 모델 라우팅, 배치·로컬 추론으로 토큰과 API 크레딧을 줄이는 도구 모음입니다.
+
+### 컨텍스트 압축
+query: `"context compression"` — 에이전트에 전달되는 대화와 도구 출력을 압축해 컨텍스트 토큰을 줄이는 도구입니다.
+
+- [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) — ★81,583 — 도구 출력·로그·파일·RAG 청크를 LLM 전달 전에 압축. 코딩 에이전트 20%, JSON 60~95% 절감 주장.
+- [ranxianglei/billion-context](https://github.com/ranxianglei/billion-context) — ★9,095 — 수십억 토큰 세션과 작은 컨텍스트 창을 위한 컨텍스트 압축 플러그인.
+- [ojuschugh1/sqz](https://github.com/ojuschugh1/sqz) — ★680 — 코딩 에이전트 도구 출력을 모델에 들어가기 전에 압축하고 중복을 13토큰 참조로 접는 Rust 도구.
+- [snchimata/tokenfold](https://github.com/snchimata/tokenfold) — ★636 — 스키마와 로그를 되돌릴 수 있게 압축하는 프라이빗·프로바이더 중립 컨텍스트 압축.
+
+### 프롬프트 압축
+query: `"prompt compression"` — 모델에 보내는 프롬프트를 짧게 만드는 압축 도구와 연구 프로젝트입니다.
+
+- [microsoft/LLMLingua](https://github.com/microsoft/LLMLingua) — ★6,962 — 프롬프트와 KV 캐시를 압축해 추론을 빠르게 하고 핵심 정보 인지를 높이는 Microsoft 연구 도구.
+- [jia-gao/leanctx](https://github.com/jia-gao/leanctx) — ★325 — 코드 변경 없이 붙이는 프로덕션 프롬프트 압축 SDK(LLMLingua-2 기반, 40~60% 절감 주장).
+- [3DAgentWorld/Toolkit-for-Prompt-Compression](https://github.com/3DAgentWorld/Toolkit-for-Prompt-Compression) — ★290 — 프롬프트 압축 기법을 모은 툴킷.
+
+### 프롬프트 캐시
+query: `"prompt cache"` — 반복되는 프롬프트의 캐시를 유지·점검해 재전송 비용을 줄이는 프로젝트입니다.
+
+- [karanb192/cache-tax](https://github.com/karanb192/cache-tax) — ★492 — Claude Code의 프롬프트 캐시를 쉬는 동안 따뜻하게 유지하고, 차가운 전송 전 예상 비용을 보여줌.
+- [cnighswonger/claude-code-cache-fix](https://github.com/cnighswonger/claude-code-cache-fix) — ★449 — 세션 재개 시 프롬프트 캐시 회귀로 최대 20배 비용이 늘어나는 문제를 고치는 패치.
+- [ghuntley/underclass](https://github.com/ghuntley/underclass) — ★304 — 세션을 한 계정에 고정해 프롬프트 캐시를 따뜻하게 유지하는 OpenAI 호환 풀링 프록시.
+
+### 비용 추적
+query: `"LLM cost"` — 에이전트와 LLM 호출의 토큰 사용량 및 비용을 추적·분석하는 도구입니다.
+
+- [AgentOps-AI/agentops](https://github.com/AgentOps-AI/agentops) — ★5,990 — AI 에이전트 모니터링·LLM 비용 추적·벤치마킹 SDK. 주요 LLM·에이전트 프레임워크와 연동.
+- [langfuse/langfuse](https://github.com/langfuse/langfuse) — ★38,259 — AI 게이트웨이·에이전트 관측·평가·프롬프트 관리를 한곳에 모은 오픈소스 AI 엔지니어링 플랫폼.
+- [Helicone/helicone](https://github.com/Helicone/helicone) — ★6,304 — 한 줄 코드로 LLM 호출을 모니터링·평가·실험하는 오픈소스 관측 플랫폼.
+- [comet-ml/opik](https://github.com/comet-ml/opik) — ★23,572 — LLM·RAG·에이전트 워크플로의 추적·평가·모니터링 플랫폼.
+- [traceloop/openllmetry](https://github.com/traceloop/openllmetry) — ★7,568 — OpenTelemetry 기반 GenAI/LLM 애플리케이션 관측.
+
+### 토큰 최적화
+query: `topic:token-optimization` — 코딩 에이전트의 요청과 도구 출력을 줄여 토큰을 절약하는 프로젝트입니다.
+
+- [rtk-ai/rtk](https://github.com/rtk-ai/rtk) — ★88,913 — 일반 개발 명령에서 LLM 토큰 소비를 60~90% 줄이는 CLI 프록시. Rust 단일 바이너리.
+- [microsoft/TokenEconomizer](https://github.com/microsoft/TokenEconomizer) — ★8,411 — 코딩 에이전트의 블랙박스 비용을 경험 기반으로 제어.
+- [alexgreensh/token-optimizer](https://github.com/alexgreensh/token-optimizer) — ★3,263 — 숨은 토큰을 찾아 고치고, 컨텍스트 압축 뒤 품질 저하를 피하는 도구.
+- [headroomlabs-ai/headroom](https://github.com/headroomlabs-ai/headroom) — ★81,583 — 도구 출력·로그·파일·RAG 청크를 LLM 전달 전에 압축. 코딩 에이전트 20%, JSON 60~95% 절감 주장.
+
+### 모델 라우팅
+query: `"LLM router" OR "model routing"` — 작은 요청은 싼 모델로, 어려운 요청만 비싼 모델로 보내 비용과 품질을 맞추는 게이트웨이·라우터입니다.
+
+- [BerriAI/litellm](https://github.com/BerriAI/litellm) — ★64,570 — 100+ LLM API를 OpenAI 형식으로 부르는 게이트웨이. 비용 추적·라우팅·키 관리.
+- [maximhq/bifrost](https://github.com/maximhq/bifrost) — ★10,226 — LLM·MCP·에이전트 게이트웨이. 장애 조치·부하 분산·시맨틱 캐싱·예산 관리.
+- [QuantumNous/new-api](https://github.com/QuantumNous/new-api) — ★53,055 — 셀프호스팅 AI 게이트웨이. OpenAI/Claude/Gemini 호환, 모델 라우팅, 접근 제어, 사용량·비용 집계.
+- [lm-sys/RouteLLM](https://github.com/lm-sys/RouteLLM) — ★5,749 — 품질을 크게 잃지 않고 LLM 비용을 줄이는 라우터 프레임워크(서빙·평가).
+- [Portkey-AI/gateway](https://github.com/Portkey-AI/gateway) — ★13,483 — 1,600+ LLM으로 라우팅하는 AI 게이트웨이. 가드레일 내장.
+- [katanemo/plano](https://github.com/katanemo/plano) — ★7,133 — 에이전트 앱용 AI 네이티브 프록시. 스마트 LLM 라우팅·관측·오케스트레이션·가드레일.
+
+### LLM 서빙·배치
+query: `LLM serving` — 여러 요청을 묶어 처리(배치)하거나 자체 서버에서 모델을 서빙해 호출 단가를 낮추는 엔진입니다.
+
+- [vllm-project/vllm](https://github.com/vllm-project/vllm) — ★98,283 — 고처리량·저메모리 LLM 추론·서빙 엔진. 배치 처리의 표준.
+- [sgl-project/sglang](https://github.com/sgl-project/sglang) — ★39,452 — LLM·멀티모달 모델용 고성능 서빙 프레임워크.
+
+### 로컬 추론
+query: `"local LLM"` — API 호출 없이 내 기기에서 모델을 돌려 토큰 비용을 0으로 만드는 런타임·앱입니다.
+
+- [ollama/ollama](https://github.com/ollama/ollama) — ★189,290 — 로컬에서 모델을 받아 실행하는 런타임.
+- [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) — ★137,734 — C/C++로 LLM을 추론하는 엔진. 양자화 GGUF 모델의 기본 경로.
+- [nomic-ai/gpt4all](https://github.com/nomic-ai/gpt4all) — ★77,334 — 어떤 기기에서든 로컬 LLM을 실행하는 데스크톱 앱·생태계.
+- [oobabooga/textgen](https://github.com/oobabooga/textgen) — ★47,755 — 로컬 LLM용 데스크톱 앱. 텍스트·비전·도구 호출, OpenAI/Anthropic 호환 API.
+
+## 음악을 영상으로 만드는 AI 도구
+
+이미지·영상 생성, 이미지 애니메이션, 음악 시각화·생성, 쇼츠 편집에 쓰는 오픈소스 프로젝트를 대분류 › 중분류 › 소분류 트리로 정리했습니다.
+
+### 이미지 제작
+
+#### 이미지 생성
+
+- **텍스트로 이미지 만들기** — query: `"text to image"` — 텍스트 프롬프트로 이미지를 생성하는 오픈소스 모델과 도구입니다.
+  - [QwenLM/Qwen-Image](https://github.com/QwenLM/Qwen-Image) — ★8,519 — 복잡한 텍스트 렌더링과 정밀 이미지 편집이 강한 이미지 생성 파운데이션 모델.
+  - [huggingface/diffusers](https://github.com/huggingface/diffusers) — ★35,037 — 이미지·영상·오디오 확산 모델을 PyTorch로 돌리는 표준 라이브러리.
+  - [CompVis/stable-diffusion](https://github.com/CompVis/stable-diffusion) — ★73,616 — 잠재 확산 텍스트→이미지 모델의 원본 구현.
+- **Stable Diffusion** — query: `"stable diffusion"` — Stable Diffusion 기반의 이미지 생성 모델과 프로젝트입니다.
+  - [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) — ★165,409 — Stable Diffusion 웹 UI. 확장 생태계가 큼.
+  - [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) — ★150,144 — 그래프/노드로 확산 모델 파이프라인을 짜는 GUI·API·백엔드. 로컬 추론이 빠름.
+  - [huggingface/diffusers](https://github.com/huggingface/diffusers) — ★35,037 — 이미지·영상·오디오 확산 모델을 PyTorch로 돌리는 표준 라이브러리.
+- **이미지 생성 UI·워크플로** — query: `"image generation" UI OR workflow` — 이미지 생성 과정을 구성하고 실행하는 UI와 워크플로 도구입니다.
+  - [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) — ★150,144 — 그래프/노드로 확산 모델 파이프라인을 짜는 GUI·API·백엔드. 로컬 추론이 빠름.
+  - [invoke-ai/InvokeAI](https://github.com/invoke-ai/InvokeAI) — ★29,244 — 이미지·영상 생성 모델을 쓰는 크리에이티브 엔진.
+  - [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) — ★165,409 — Stable Diffusion 웹 UI. 확장 생태계가 큼.
+
+#### 이미지 편집
+
+- **인페인팅·아웃페인팅** — query: `"image inpainting" OR outpainting` — 이미지 일부를 수정하거나 캔버스를 확장하는 도구입니다.
+  - [Acly/krita-ai-diffusion](https://github.com/Acly/krita-ai-diffusion) — ★10,994 — Krita 안에서 AI 이미지 생성과 인페인팅·아웃페인팅.
+  - [advimman/lama](https://github.com/advimman/lama) — ★10,436 — Fourier 합성곱 기반 대형 마스크 인페인팅(LaMa).
+  - [invoke-ai/InvokeAI](https://github.com/invoke-ai/InvokeAI) — ★29,244 — 이미지·영상 생성 모델을 쓰는 크리에이티브 엔진.
+- **이미지 업스케일** — query: `topic:image-upscaling` — AI로 이미지 해상도와 세부 묘사를 높이는 도구입니다.
+  - [upscayl/upscayl](https://github.com/upscayl/upscayl) — ★53,752 — Linux/macOS/Windows용 무료 오픈소스 AI 이미지 업스케일러.
+  - [philz1337x/clarity-upscaler](https://github.com/philz1337x/clarity-upscaler) — ★5,185 — AI 이미지 업스케일·보정 도구(오픈소스 Magnific 대안).
+  - [k4yt3x/video2x](https://github.com/k4yt3x/video2x) — ★23,002 — 머신러닝 기반 영상 초해상도·프레임 보간.
+  - [AaronFeng753/Waifu2x-Extension-GUI](https://github.com/AaronFeng753/Waifu2x-Extension-GUI) — ★17,298 — 이미지·영상·GIF 업스케일과 프레임 보간을 한 GUI에서.
+
+### 영상 제작
+
+#### 텍스트·이미지로 영상 생성
+
+- **텍스트→영상** — query: `"text to video" generation` — 텍스트 프롬프트에서 영상을 생성하는 오픈소스 프로젝트입니다.
+  - [zai-org/CogVideo](https://github.com/zai-org/CogVideo) — ★13,250 — 텍스트·이미지→영상 생성(CogVideoX/CogVideo).
+  - [Tencent-Hunyuan/HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — ★12,875 — 대형 영상 생성 모델 프레임워크.
+  - [genmoai/mochi](https://github.com/genmoai/mochi) — ★3,774 — Genmo의 오픈소스 영상 생성 모델.
+- **이미지→영상** — query: `"image to video" generation` — 정지 이미지를 짧은 영상이나 움직이는 장면으로 만드는 도구입니다.
+  - [zai-org/CogVideo](https://github.com/zai-org/CogVideo) — ★13,250 — 텍스트·이미지→영상 생성(CogVideoX/CogVideo).
+  - [MeiGen-AI/InfiniteTalk](https://github.com/MeiGen-AI/InfiniteTalk) — ★8,528 — 이미지→영상·영상→영상을 지원하는 무제한 길이 토킹 영상 생성.
+  - [HumanAIGC/AnimateAnyone](https://github.com/HumanAIGC/AnimateAnyone) — ★14,780 — 한 장의 인물 이미지를 일관된 캐릭터 애니메이션으로.
+
+#### 영상 제작·편집
+
+- **생성형 영상 모델** — query: `"video generation" model` — 생성형 AI 영상 모델과 추론 구현을 찾아봅니다.
+  - [Tencent-Hunyuan/HunyuanVideo](https://github.com/Tencent-Hunyuan/HunyuanVideo) — ★12,875 — 대형 영상 생성 모델 프레임워크.
+  - [genmoai/mochi](https://github.com/genmoai/mochi) — ★3,774 — Genmo의 오픈소스 영상 생성 모델.
+  - [PKU-YuanGroup/Helios](https://github.com/PKU-YuanGroup/Helios) — ★2,293 — 실시간 장편 영상 생성 모델(TPAMI 2026).
+- **영상 편집 자동화** — query: `"AI video editing" open source` — AI를 활용해 영상 편집을 자동화하거나 보조하는 프로젝트입니다.
+  - [OpenMontageInc/OpenMontage](https://github.com/OpenMontageInc/OpenMontage) — ★85,766 — 12개 제작 파이프라인·100+ 도구를 갖춘 에이전트형 영상 제작 시스템.
+  - [FireRedTeam/FireRed-OpenStoryline](https://github.com/FireRedTeam/FireRed-OpenStoryline) — ★3,791 — 자연어 지시로 편집하는 AI 영상 편집 에이전트.
+  - [haidrrrry/claude-remotion-skill](https://github.com/haidrrrry/claude-remotion-skill) — ★1,588 — Remotion으로 모션 그래픽 영상을 만들고 편집하는 Claude 에이전트 스킬.
+
+### 음악 기반 영상
+
+#### 음악 시각화
+
+- **오디오 반응 비주얼라이저** — query: `"audio visualizer" music` — 음악의 주파수와 박자에 반응하는 오픈소스 비주얼라이저입니다.
+  - [karlstav/cava](https://github.com/karlstav/cava) — ★6,577 — 크로스플랫폼 오디오 비주얼라이저.
+  - [tlecomte/friture](https://github.com/tlecomte/friture) — ★1,143 — 실시간 스펙트럼·스펙트로그램 시각화.
+  - [willianjusten/awesome-audio-visualization](https://github.com/willianjusten/awesome-audio-visualization) — ★5,121 — 오디오 시각화 자료 큐레이션.
+- **뮤직비디오 생성** — query: `"music video" generator` — 음악에 맞춘 비주얼과 뮤직비디오 제작을 돕는 프로젝트입니다.
+  - [scherroman/mugen](https://github.com/scherroman/mugen) — ★247 — 리듬 기반 커맨드라인 뮤직비디오 생성기.
+  - [OlaProeis/Glitchframe](https://github.com/OlaProeis/Glitchframe) — ★39 — 트랙을 분석해 가사 정렬·배경·셰이더·키네틱 타이포를 합성하는 로컬 뮤직비디오 생성기.
+
+#### 음악 생성
+
+- **오픈소스 음악 생성 모델** — query: `"music generation" model` — 곡을 직접 만들거나, 만든 곡을 영상에 붙일 때 쓰는 음악 생성 모델입니다.
+  - [facebookresearch/audiocraft](https://github.com/facebookresearch/audiocraft) — ★24,002 — MusicGen·EnCodec을 포함한 딥러닝 오디오 생성 라이브러리.
+  - [ACE-Music/ACE-Step-1.5](https://github.com/ACE-Music/ACE-Step-1.5) — ★15,543 — Mac·AMD·Intel·CUDA에서 도는 로컬 음악 생성 모델.
+  - [ACE-Music/ACE-Step](https://github.com/ACE-Music/ACE-Step) — ★5,170 — 음악 생성 파운데이션 모델.
+  - [multimodal-art-projection/YuE](https://github.com/multimodal-art-projection/YuE) — ★13,887 — 상징적 계획·제로샷 커버·에이전트형 음악 편집을 지원하는 음악 생성 모델.
+  - [gcui-art/suno-api](https://github.com/gcui-art/suno-api) — ★3,325 — suno.ai 음악 생성을 API로 호출해 에이전트에 붙이는 도구.
+
+### 쇼츠 제작
+
+#### 짧은 영상 편집
+
+- **긴 영상에서 쇼츠 추출** — query: `"long video to shorts" OR "AI clipping"` — 긴 영상에서 주요 장면을 찾아 짧은 세로형 클립을 만드는 도구입니다.
+  - [zhouxiaoka/autoclip](https://github.com/zhouxiaoka/autoclip) — ★22,416 — 로컬 우선 오픈소스 OpusClip 대안. AI 클리핑·MCP 서버.
+  - [mutonby/openshorts](https://github.com/mutonby/openshorts) — ★10,294 — 긴 영상을 AI 장면 감지·얼굴 추적·자막으로 9:16 쇼츠로.
+  - [haziqahmedqasmi/PeakCut](https://github.com/haziqahmedqasmi/PeakCut) — ★2,214 — 긴 영상·라이브 스트림을 캡션 달린 9:16 클립으로.
+- **자막·세로형 편집** — query: `subtitle generation video` — 쇼츠용 자막 생성과 세로형 편집을 지원합니다.
+  - [modelscope/FunClip](https://github.com/modelscope/FunClip) — ★6,675 — FunASR 기반 영상 전사·자막 생성·LLM 클리핑 도구.
+  - [YaoFANGUK/video-subtitle-generator](https://github.com/YaoFANGUK/video-subtitle-generator) — ★1,209 — 로컬에서 영상·오디오 자막과 SRT를 만드는 GUI.
+
+## 에이전트 실무 도구함
+
+문서·오피스, OCR·PDF, 리서치, 웹 크롤링, 브라우저 자동화, 에이전트 스킬, 데이터·RAG처럼 에이전트와 자동화 실무에 바로 붙는 도구 모음입니다.
+
+### 문서·오피스
+query: `docx xlsx pptx` — Word·Excel·PPT를 읽고 만들고 채우는 라이브러리와 에이전트용 오피스 도구입니다.
+
+- [iOfficeAI/OfficeCLI](https://github.com/iOfficeAI/OfficeCLI) — ★33,790 — AI 에이전트가 읽고 편집하고 자동화하도록 만든 Office CLI.
+- [docling-project/docling](https://github.com/docling-project/docling) — ★71,502 — 문서를 생성형 AI용 데이터로 변환하는 라이브러리.
+- [opendatalab/MinerU](https://github.com/opendatalab/MinerU) — ★84,773 — PDF·오피스 문서를 LLM용 markdown/JSON으로 변환.
+- [dream-num/univer](https://github.com/dream-num/univer) — ★32,548 — 편집·계산·협업을 붙이는 오피스 SDK.
+- [python-openxml/python-docx](https://github.com/python-openxml/python-docx) — ★5,784 — Python으로 Word 문서 생성·수정.
+- [exceljs/exceljs](https://github.com/exceljs/exceljs) — ★15,530 — Excel 워크북 생성·수정 JS 라이브러리.
+
+### OCR·PDF 추출
+query: `pdf ocr` — 스캔 PDF와 이미지에서 텍스트·표·구조를 뽑아 markdown·JSON으로 바꾸는 도구입니다.
+
+- [PaddlePaddle/PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR) — ★93,854 — PDF·이미지를 구조화 데이터로 바꾸는 경량 OCR 툴킷.
+- [datalab-to/marker](https://github.com/datalab-to/marker) — ★41,191 — PDF를 markdown+JSON으로 빠르게 변환.
+- [ocrmypdf/OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) — ★35,473 — 스캔 PDF에 검색 가능한 OCR 텍스트 층 추가.
+- [tesseract-ocr/tesseract](https://github.com/tesseract-ocr/tesseract) — ★77,798 — 오픈소스 OCR 엔진.
+- [opendataloader-project/opendataloader-pdf](https://github.com/opendataloader-project/opendataloader-pdf) — ★30,387 — AI용 PDF 파서·접근성 자동화(Java).
+
+### 리서치·딥리서치
+query: `"deep research"` — 여러 출처를 검색·교차검증해 인용이 붙은 답이나 보고서를 만드는 에이전트입니다.
+
+- [assafelovic/gpt-researcher](https://github.com/assafelovic/gpt-researcher) — ★31,078 — 어떤 LLM으로도 딥리서치를 수행하는 자율 에이전트.
+- [Alibaba-NLP/DeepResearch](https://github.com/Alibaba-NLP/DeepResearch) — ★20,211 — Tongyi Deep Research 오픈소스 딥리서치 에이전트.
+- [stanford-oval/storm](https://github.com/stanford-oval/storm) — ★32,014 — 주제를 조사해 인용이 붙은 장문 보고서를 쓰는 지식 큐레이션 시스템.
+- [dzhng/deep-research](https://github.com/dzhng/deep-research) — ★19,967 — 검색·스크래핑·LLM을 조합한 가장 단순한 딥리서치 구현.
+- [khoj-ai/khoj](https://github.com/khoj-ai/khoj) — ★38,366 — 웹·내 문서에서 답을 찾는 셀프호스팅 AI 세컨드 브레인.
+
+### 웹 크롤링
+query: `"web scraping"` — URL에서 본문을 뽑고 markdown으로 정리해 에이전트에 먹이는 크롤러입니다.
+
+- [unclecode/crawl4ai](https://github.com/unclecode/crawl4ai) — ★88,550 — AI 에이전트용 웹 크롤링·추출·검색 API(셀프호스팅 가능).
+- [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) — ★217,325 — 에이전트를 웹에 연결하는 지식 인프라(크롤·검색).
+- [D4Vinci/Scrapling](https://github.com/D4Vinci/Scrapling) — ★108,204 — 단일 요청부터 대규모 크롤까지 처리하는 웹 스크래핑 프레임워크.
+- [apify/crawlee](https://github.com/apify/crawlee) — ★26,685 — Node.js 웹 스크래핑·브라우저 자동화 라이브러리.
+- [jina-ai/reader](https://github.com/jina-ai/reader) — ★12,312 — URL을 LLM 친화 입력으로 바꾸는 리더(r.jina.ai).
+
+### 브라우저·앱 자동화
+query: `"browser automation"` — 로그인·클릭·입력이 필요한 사이트와 앱을 에이전트가 직접 조작하게 하는 도구입니다.
+
+- [vercel-labs/agent-browser](https://github.com/vercel-labs/agent-browser) — ★55,679 — AI 에이전트용 브라우저 자동화 CLI.
+- [browser-use/browser-use](https://github.com/browser-use/browser-use) — ★122,848 — 오픈소스 브라우저 에이전트 인프라.
+- [microsoft/playwright](https://github.com/microsoft/playwright) — ★101,913 — Chromium·Firefox·WebKit을 하나의 API로 테스트·자동화.
+- [SeleniumHQ/selenium](https://github.com/SeleniumHQ/selenium) — ★34,622 — 브라우저 자동화 프레임워크.
+- [puppeteer/puppeteer](https://github.com/puppeteer/puppeteer) — ★95,947 — Chrome·Firefox용 JS API.
+- [appium/appium](https://github.com/appium/appium) — ★22,301 — W3C WebDriver 기반 크로스플랫폼 앱 자동화.
+
+### 에이전트 스킬
+query: `"agent skills"` — 코딩 에이전트에 절차·규율·검증 게이트를 붙이는 스킬 모음입니다.
+
+- [obra/superpowers](https://github.com/obra/superpowers) — ★333,436 — 에이전트 스킬 프레임워크·소프트웨어 개발 방법론.
+- [anthropics/skills](https://github.com/anthropics/skills) — ★204,857 — Agent Skills 공개 저장소(스킬 예제·템플릿).
+- [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) — ★122,923 — AI 코딩 에이전트용 프로덕션급 엔지니어링 스킬.
+- [github/awesome-copilot](https://github.com/github/awesome-copilot) — ★41,866 — Copilot용 인스트럭션·에이전트·스킬 모음.
+- [wshobson/agents](https://github.com/wshobson/agents) — ★43,253 — Claude Code·Codex·Cursor 등에서 쓰는 플러그인·에이전트·스킬.
+- [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) — ★26,962 — 100+ Claude Code 서브에이전트 모음.
+
+### 데이터·RAG
+query: `topic:rag` — 내 문서를 검색해 근거로 쓰는 RAG 파이프라인과 벡터 검색 엔진입니다.
+
+- [langchain-ai/langchain](https://github.com/langchain-ai/langchain) — ★150,439 — 에이전트 엔지니어링 플랫폼.
+- [run-llama/llama_index](https://github.com/run-llama/llama_index) — ★53,155 — AI용 문서 처리 플랫폼.
+- [HKUDS/RAG-Anything](https://github.com/HKUDS/RAG-Anything) — ★25,473 — 올인원 RAG 프레임워크.
+- [qdrant/qdrant](https://github.com/qdrant/qdrant) — ★35,901 — 대규모 벡터 검색 엔진.
+
+## 참고
+
+- 각 저장소의 라이선스는 개별 프로젝트를 따른다. 상업적 이용·모델 가중치 조건은 저장소에서 확인한다.
+- 카탈로그 JSON에는 query_with_qualifiers, 언어·라이선스, GitHub 원문 설명까지 들어 있다.

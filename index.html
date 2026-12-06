@@ -4,8 +4,10 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#11131a">
-    <meta name="description" content="GitHub에서 가장 많은 별을 받은 공개 저장소를 실시간으로 찾아보세요.">
+    <meta name="description" content="GitHub에서 가장 많은 별을 받은 공개 저장소를 실시간으로 찾아보고, AI 에이전트용 카탈로그(llms.txt·catalog.json)로 카테고리·검색 쿼리·대표 저장소를 제공합니다.">
     <title>Starboard — GitHub 인기 저장소</title>
+    <link rel="alternate" type="text/markdown" href="llms.txt" title="LLM용 사이트 카탈로그">
+    <link rel="alternate" type="application/json" href="catalog.json" title="사이트 카탈로그 JSON">
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
   </head>
@@ -14,6 +16,8 @@
       <a class="brand" href="#" aria-label="Starboard 홈"><span class="brand-mark">✳</span> starboard<span class="brand-period">.</span></a>
       <nav class="header-meta" aria-label="사이트 정보">
         <span class="live-indicator"><span></span> LIVE FROM GITHUB</span>
+        <a href="llms.txt" title="AI 에이전트용 텍스트 카탈로그">llms.txt</a>
+        <a href="catalog.json" title="AI 에이전트용 JSON 카탈로그">catalog.json</a>
         <a href="https://github.com/trending" target="_blank" rel="noreferrer">GitHub Trending ↗</a>
       </nav>
     </header>
@@ -29,6 +33,7 @@
             <div><span class="stat-value">∞</span><span class="stat-label">OPEN SOURCE</span></div>
             <div><span class="stat-value">GH</span><span class="stat-label">LIVE DATA</span></div>
           </div>
+          <p class="agent-note">AI 에이전트용: <a href="llms.txt">llms.txt</a> · <a href="catalog.json">catalog.json</a> — JavaScript 없이 카테고리 트리, GitHub 검색 쿼리, 검증된 대표 저장소를 읽습니다.</p>
         </div>
         <div class="orbit-art" aria-hidden="true">
           <div class="orbit orbit-a"></div>
@@ -75,11 +80,126 @@
         </div>
 
         <div class="results-bar">
-          <p id="results-summary" aria-live="polite">공개 저장소를 불러오고 있어요<span class="loading-dots">...</span></p>
+          <p id="results-summary" aria-live="polite">정적 카탈로그의 대표 저장소입니다. GitHub API가 응답하면 실시간 목록으로 바뀝니다.</p>
           <span class="results-source">SOURCE: GITHUB SEARCH API</span>
         </div>
 
-        <div class="repo-grid" id="repo-grid" aria-live="polite" aria-busy="true"></div>
+        <div class="repo-grid" id="repo-grid" aria-live="polite" aria-busy="false">
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 01</span>
+                        <span class="repo-stars" aria-label="567649 stars"><span class="star-icon">★</span> 567.6k</span>
+                      </div>
+                      <span class="repo-type">학습·튜토리얼</span>
+                      <h3 class="repo-name"><a href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noreferrer">codecrafters-io/build-your-own-x</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">좋아하는 기술을 직접 다시 만들어 보며 배우는 튜토리얼 모음.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Markdown</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 567,649</span>
+                        <a class="repo-open" href="https://github.com/codecrafters-io/build-your-own-x" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 02</span>
+                        <span class="repo-stars" aria-label="548179 stars"><span class="star-icon">★</span> 548.2k</span>
+                      </div>
+                      <span class="repo-type">큐레이션</span>
+                      <h3 class="repo-name"><a href="https://github.com/sindresorhus/awesome" target="_blank" rel="noreferrer">sindresorhus/awesome</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">주제별 awesome 리스트의 출발점. 분야별 도구를 훑을 때.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language">언어 미지정</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 548,179</span>
+                        <a class="repo-open" href="https://github.com/sindresorhus/awesome" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 03</span>
+                        <span class="repo-stars" aria-label="503164 stars"><span class="star-icon">★</span> 503.2k</span>
+                      </div>
+                      <span class="repo-type">데이터 소스</span>
+                      <h3 class="repo-name"><a href="https://github.com/public-apis/public-apis" target="_blank" rel="noreferrer">public-apis/public-apis</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">무료 공개 API 목록. 사이드 프로젝트·에이전트의 데이터 소스 찾기.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 503,164</span>
+                        <a class="repo-open" href="https://github.com/public-apis/public-apis" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 04</span>
+                        <span class="repo-stars" aria-label="459965 stars"><span class="star-icon">★</span> 460.0k</span>
+                      </div>
+                      <span class="repo-type">학습·커리큘럼</span>
+                      <h3 class="repo-name"><a href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank" rel="noreferrer">freeCodeCamp/freeCodeCamp</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">무료 프로그래밍 학습 커리큘럼과 코드베이스.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>TypeScript</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 459,965</span>
+                        <a class="repo-open" href="https://github.com/freeCodeCamp/freeCodeCamp" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 05</span>
+                        <span class="repo-stars" aria-label="403288 stars"><span class="star-icon">★</span> 403.3k</span>
+                      </div>
+                      <span class="repo-type">무료 도서</span>
+                      <h3 class="repo-name"><a href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noreferrer">EbookFoundation/free-programming-books</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">무료로 읽을 수 있는 프로그래밍 책 목록.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 403,288</span>
+                        <a class="repo-open" href="https://github.com/EbookFoundation/free-programming-books" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 06</span>
+                        <span class="repo-stars" aria-label="373367 stars"><span class="star-icon">★</span> 373.4k</span>
+                      </div>
+                      <span class="repo-type">로드맵</span>
+                      <h3 class="repo-name"><a href="https://github.com/nilbuild/developer-roadmap" target="_blank" rel="noreferrer">nilbuild/developer-roadmap</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">개발자 커리어별 로드맵·학습 가이드(구 kamranahmedse/developer-roadmap).</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>TypeScript</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 373,367</span>
+                        <a class="repo-open" href="https://github.com/nilbuild/developer-roadmap" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+        </div>
 
         <div class="results-actions">
           <p id="results-note">별이 많은 저장소부터 보여드립니다.</p>
@@ -92,7 +212,7 @@
           <div>
             <p class="eyebrow">AGENT TOKEN &amp; CREDIT TOOLKIT</p>
             <h2 id="savings-title">에이전트 비용을 아끼는 저장소</h2>
-            <p class="savings-description">컨텍스트 압축, 프롬프트 캐시, 사용량 분석처럼 토큰과 API 크레딧을 줄이는 데 도움이 되는 프로젝트를 별 순으로 모았습니다.</p>
+            <p class="savings-description">컨텍스트 압축, 프롬프트 캐시, 사용량 분석, 모델 라우팅, 배치·로컬 추론처럼 토큰과 API 크레딧을 줄이는 데 도움이 되는 프로젝트를 별 순으로 모았습니다.</p>
           </div>
           <span class="savings-mark" aria-hidden="true">↓<br>¢</span>
         </div>
@@ -103,10 +223,128 @@
           <button class="savings-chip" type="button" data-query='"prompt cache"' data-description="반복되는 프롬프트 캐시를 활용하거나 캐시 상태와 비용을 확인하는 프로젝트입니다." aria-pressed="false">프롬프트 캐시</button>
           <button class="savings-chip" type="button" data-query='"LLM cost"' data-description="에이전트와 LLM 호출의 토큰 사용량 및 비용을 추적·분석하는 도구입니다." aria-pressed="false">비용 추적</button>
           <button class="savings-chip" type="button" data-query="topic:token-optimization" data-description="코딩 에이전트의 요청과 도구 출력을 줄여 토큰을 절약하는 프로젝트입니다." aria-pressed="false">토큰 최적화</button>
+          <button class="savings-chip" type="button" data-query='"LLM router" OR "model routing"' data-description="작은 요청은 싼 모델로, 어려운 요청만 비싼 모델로 보내 비용과 품질을 맞추는 게이트웨이·라우터입니다." aria-pressed="false">모델 라우팅</button>
+          <button class="savings-chip" type="button" data-query="LLM serving" data-description="여러 요청을 묶어 배치로 처리하거나 자체 서버에서 모델을 서빙해 호출 단가를 낮추는 엔진입니다." aria-pressed="false">LLM 서빙·배치</button>
+          <button class="savings-chip" type="button" data-query='"local LLM"' data-description="API 호출 없이 내 기기에서 모델을 돌려 토큰 비용을 0으로 만드는 런타임·앱입니다." aria-pressed="false">로컬 추론</button>
         </div>
 
         <p class="savings-note" id="savings-note" aria-live="polite">컨텍스트 압축 도구를 불러오는 중입니다...</p>
-        <div class="repo-grid savings-grid" id="savings-grid" aria-live="polite" aria-busy="true"></div>
+        <div class="repo-grid savings-grid" id="savings-grid" aria-live="polite" aria-busy="false">
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 01</span>
+                        <span class="repo-stars" aria-label="88913 stars"><span class="star-icon">★</span> 88.9k</span>
+                      </div>
+                      <span class="repo-type">토큰 절감</span>
+                      <h3 class="repo-name"><a href="https://github.com/rtk-ai/rtk" target="_blank" rel="noreferrer">rtk-ai/rtk</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">일반 개발 명령에서 LLM 토큰 소비를 60~90% 줄이는 CLI 프록시. Rust 단일 바이너리.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Rust</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 88,913</span>
+                        <a class="repo-open" href="https://github.com/rtk-ai/rtk" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 02</span>
+                        <span class="repo-stars" aria-label="81583 stars"><span class="star-icon">★</span> 81.6k</span>
+                      </div>
+                      <span class="repo-type">컨텍스트 압축</span>
+                      <h3 class="repo-name"><a href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">headroomlabs-ai/headroom</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">도구 출력·로그·파일·RAG 청크를 LLM 전달 전에 압축. 코딩 에이전트 20%, JSON 60~95% 절감 주장.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 81,583</span>
+                        <a class="repo-open" href="https://github.com/headroomlabs-ai/headroom" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 03</span>
+                        <span class="repo-stars" aria-label="6962 stars"><span class="star-icon">★</span> 6,962</span>
+                      </div>
+                      <span class="repo-type">프롬프트 압축</span>
+                      <h3 class="repo-name"><a href="https://github.com/microsoft/LLMLingua" target="_blank" rel="noreferrer">microsoft/LLMLingua</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">프롬프트와 KV 캐시를 압축해 추론을 빠르게 하고 핵심 정보 인지를 높이는 Microsoft 연구 도구.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 6,962</span>
+                        <a class="repo-open" href="https://github.com/microsoft/LLMLingua" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 04</span>
+                        <span class="repo-stars" aria-label="64570 stars"><span class="star-icon">★</span> 64.6k</span>
+                      </div>
+                      <span class="repo-type">모델 라우팅</span>
+                      <h3 class="repo-name"><a href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">BerriAI/litellm</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">100+ LLM API를 OpenAI 형식으로 부르는 게이트웨이. 비용 추적·라우팅·키 관리.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 64,570</span>
+                        <a class="repo-open" href="https://github.com/BerriAI/litellm" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 05</span>
+                        <span class="repo-stars" aria-label="38259 stars"><span class="star-icon">★</span> 38.3k</span>
+                      </div>
+                      <span class="repo-type">비용 추적</span>
+                      <h3 class="repo-name"><a href="https://github.com/langfuse/langfuse" target="_blank" rel="noreferrer">langfuse/langfuse</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">AI 게이트웨이·에이전트 관측·평가·프롬프트 관리를 한곳에 모은 오픈소스 AI 엔지니어링 플랫폼.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>TypeScript</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 38,259</span>
+                        <a class="repo-open" href="https://github.com/langfuse/langfuse" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 06</span>
+                        <span class="repo-stars" aria-label="98283 stars"><span class="star-icon">★</span> 98.3k</span>
+                      </div>
+                      <span class="repo-type">LLM 서빙</span>
+                      <h3 class="repo-name"><a href="https://github.com/vllm-project/vllm" target="_blank" rel="noreferrer">vllm-project/vllm</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">고처리량·저메모리 LLM 추론·서빙 엔진. 배치 처리의 표준.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 98,283</span>
+                        <a class="repo-open" href="https://github.com/vllm-project/vllm" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+        </div>
         <div class="savings-actions">
           <p id="savings-summary">별이 많은 저장소부터 보여드립니다.</p>
           <button class="load-more" id="savings-load-more" type="button" hidden>더 불러오기 <span aria-hidden="true">↓</span></button>
@@ -119,7 +357,7 @@
           <div>
             <p class="eyebrow">OPEN SOURCE CREATIVE AI</p>
             <h2 id="media-title">음악을 영상으로 만드는 AI 도구</h2>
-            <p class="media-description">이미지·영상 생성, 이미지 애니메이션, 음악 시각화와 쇼츠 편집에 활용할 수 있는 오픈소스 프로젝트를 별 순으로 찾아봅니다.</p>
+            <p class="media-description">이미지·영상 생성, 이미지 애니메이션, 음악 생성·시각화와 쇼츠 편집에 활용할 수 있는 오픈소스 프로젝트를 별 순으로 찾아봅니다.</p>
           </div>
           <span class="media-mark" aria-hidden="true">▶<br>AI</span>
         </div>
@@ -150,12 +388,271 @@
         </div>
 
         <p class="media-note" id="media-note" aria-live="polite">이미지 생성 오픈소스 도구를 불러오는 중입니다...</p>
-        <div class="repo-grid media-grid" id="media-grid" aria-live="polite" aria-busy="true"></div>
+        <div class="repo-grid media-grid" id="media-grid" aria-live="polite" aria-busy="false">
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 01</span>
+                        <span class="repo-stars" aria-label="150144 stars"><span class="star-icon">★</span> 150.1k</span>
+                      </div>
+                      <span class="repo-type">이미지 생성 UI</span>
+                      <h3 class="repo-name"><a href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noreferrer">Comfy-Org/ComfyUI</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">그래프/노드로 확산 모델 파이프라인을 짜는 GUI·API·백엔드. 로컬 추론이 빠름.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 150,144</span>
+                        <a class="repo-open" href="https://github.com/Comfy-Org/ComfyUI" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 02</span>
+                        <span class="repo-stars" aria-label="165409 stars"><span class="star-icon">★</span> 165.4k</span>
+                      </div>
+                      <span class="repo-type">이미지 생성 UI</span>
+                      <h3 class="repo-name"><a href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noreferrer">AUTOMATIC1111/stable-diffusion-webui</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">Stable Diffusion 웹 UI. 확장 생태계가 큼.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 165,409</span>
+                        <a class="repo-open" href="https://github.com/AUTOMATIC1111/stable-diffusion-webui" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 03</span>
+                        <span class="repo-stars" aria-label="12875 stars"><span class="star-icon">★</span> 12.9k</span>
+                      </div>
+                      <span class="repo-type">생성형 영상</span>
+                      <h3 class="repo-name"><a href="https://github.com/Tencent-Hunyuan/HunyuanVideo" target="_blank" rel="noreferrer">Tencent-Hunyuan/HunyuanVideo</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">대형 영상 생성 모델 프레임워크.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 12,875</span>
+                        <a class="repo-open" href="https://github.com/Tencent-Hunyuan/HunyuanVideo" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 04</span>
+                        <span class="repo-stars" aria-label="15543 stars"><span class="star-icon">★</span> 15.5k</span>
+                      </div>
+                      <span class="repo-type">음악 생성</span>
+                      <h3 class="repo-name"><a href="https://github.com/ACE-Music/ACE-Step-1.5" target="_blank" rel="noreferrer">ACE-Music/ACE-Step-1.5</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">Mac·AMD·Intel·CUDA에서 도는 로컬 음악 생성 모델.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 15,543</span>
+                        <a class="repo-open" href="https://github.com/ACE-Music/ACE-Step-1.5" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 05</span>
+                        <span class="repo-stars" aria-label="22416 stars"><span class="star-icon">★</span> 22.4k</span>
+                      </div>
+                      <span class="repo-type">쇼츠 추출</span>
+                      <h3 class="repo-name"><a href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noreferrer">zhouxiaoka/autoclip</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">로컬 우선 오픈소스 OpusClip 대안. AI 클리핑·MCP 서버.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 22,416</span>
+                        <a class="repo-open" href="https://github.com/zhouxiaoka/autoclip" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 06</span>
+                        <span class="repo-stars" aria-label="6675 stars"><span class="star-icon">★</span> 6,675</span>
+                      </div>
+                      <span class="repo-type">자막 생성</span>
+                      <h3 class="repo-name"><a href="https://github.com/modelscope/FunClip" target="_blank" rel="noreferrer">modelscope/FunClip</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">FunASR 기반 영상 전사·자막 생성·LLM 클리핑 도구.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 6,675</span>
+                        <a class="repo-open" href="https://github.com/modelscope/FunClip" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+        </div>
         <div class="media-actions">
           <p id="media-summary">별이 많은 저장소부터 보여드립니다.</p>
           <button class="load-more" id="media-load-more" type="button" hidden>더 불러오기 <span aria-hidden="true">↓</span></button>
         </div>
         <p class="media-disclaimer">GitHub 공개 저장소를 별 순으로 표시합니다. 상업적 이용 여부, 모델 가중치 라이선스, GPU 요구 사항은 각 프로젝트의 라이선스와 문서를 확인하세요.</p>
+      </section>
+
+      <section class="savings-section toolbelt-section" aria-labelledby="toolbelt-title">
+        <div class="savings-heading">
+          <div>
+            <p class="eyebrow">AGENT WORKBENCH</p>
+            <h2 id="toolbelt-title">에이전트 실무 도구함</h2>
+            <p class="savings-description">문서·오피스, OCR·PDF, 리서치, 웹 크롤링, 브라우저 자동화, 에이전트 스킬, 데이터·RAG처럼 실제 업무 자동화에 바로 붙는 오픈소스를 별 순으로 모았습니다.</p>
+          </div>
+          <span class="savings-mark" aria-hidden="true">⌗<br>AI</span>
+        </div>
+
+        <div class="savings-categories" role="group" aria-label="실무 도구 유형">
+          <button class="savings-chip is-active" type="button" data-query="docx xlsx pptx" data-description="Word·Excel·PPT를 읽고 만들고 채우는 라이브러리와 에이전트용 오피스 도구입니다." aria-pressed="true">문서·오피스</button>
+          <button class="savings-chip" type="button" data-query="pdf ocr" data-description="스캔 PDF와 이미지에서 텍스트·표·구조를 뽑아 markdown·JSON으로 바꾸는 도구입니다." aria-pressed="false">OCR·PDF 추출</button>
+          <button class="savings-chip" type="button" data-query='"deep research"' data-description="여러 출처를 검색·교차검증해 인용이 붙은 답이나 보고서를 만드는 에이전트입니다." aria-pressed="false">리서치·딥리서치</button>
+          <button class="savings-chip" type="button" data-query='"web scraping"' data-description="URL에서 본문을 뽑고 markdown으로 정리해 에이전트에 먹이는 크롤러입니다." aria-pressed="false">웹 크롤링</button>
+          <button class="savings-chip" type="button" data-query='"browser automation"' data-description="로그인·클릭·입력이 필요한 사이트와 앱을 에이전트가 직접 조작하게 하는 도구입니다." aria-pressed="false">브라우저·앱 자동화</button>
+          <button class="savings-chip" type="button" data-query='"agent skills"' data-description="코딩 에이전트에 절차·규율·검증 게이트를 붙이는 스킬 모음입니다." aria-pressed="false">에이전트 스킬</button>
+          <button class="savings-chip" type="button" data-query="topic:rag" data-description="내 문서를 검색해 근거로 쓰는 RAG 파이프라인과 벡터 검색 엔진입니다." aria-pressed="false">데이터·RAG</button>
+        </div>
+
+        <p class="savings-note" id="toolbelt-note" aria-live="polite">문서·오피스 도구를 불러오는 중입니다...</p>
+        <div class="repo-grid savings-grid" id="toolbelt-grid" aria-live="polite" aria-busy="false">
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 01</span>
+                        <span class="repo-stars" aria-label="93854 stars"><span class="star-icon">★</span> 93.9k</span>
+                      </div>
+                      <span class="repo-type">OCR</span>
+                      <h3 class="repo-name"><a href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noreferrer">PaddlePaddle/PaddleOCR</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">PDF·이미지를 구조화 데이터로 바꾸는 경량 OCR 툴킷.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 93,854</span>
+                        <a class="repo-open" href="https://github.com/PaddlePaddle/PaddleOCR" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 02</span>
+                        <span class="repo-stars" aria-label="71502 stars"><span class="star-icon">★</span> 71.5k</span>
+                      </div>
+                      <span class="repo-type">문서 변환</span>
+                      <h3 class="repo-name"><a href="https://github.com/docling-project/docling" target="_blank" rel="noreferrer">docling-project/docling</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">문서를 생성형 AI용 데이터로 변환하는 라이브러리.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 71,502</span>
+                        <a class="repo-open" href="https://github.com/docling-project/docling" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 03</span>
+                        <span class="repo-stars" aria-label="88550 stars"><span class="star-icon">★</span> 88.5k</span>
+                      </div>
+                      <span class="repo-type">웹 크롤링</span>
+                      <h3 class="repo-name"><a href="https://github.com/unclecode/crawl4ai" target="_blank" rel="noreferrer">unclecode/crawl4ai</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">AI 에이전트용 웹 크롤링·추출·검색 API(셀프호스팅 가능).</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 88,550</span>
+                        <a class="repo-open" href="https://github.com/unclecode/crawl4ai" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 04</span>
+                        <span class="repo-stars" aria-label="122848 stars"><span class="star-icon">★</span> 122.8k</span>
+                      </div>
+                      <span class="repo-type">브라우저 자동화</span>
+                      <h3 class="repo-name"><a href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer">browser-use/browser-use</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">오픈소스 브라우저 에이전트 인프라.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 122,848</span>
+                        <a class="repo-open" href="https://github.com/browser-use/browser-use" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 05</span>
+                        <span class="repo-stars" aria-label="333436 stars"><span class="star-icon">★</span> 333.4k</span>
+                      </div>
+                      <span class="repo-type">에이전트 스킬</span>
+                      <h3 class="repo-name"><a href="https://github.com/obra/superpowers" target="_blank" rel="noreferrer">obra/superpowers</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">에이전트 스킬 프레임워크·소프트웨어 개발 방법론.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Shell</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 333,436</span>
+                        <a class="repo-open" href="https://github.com/obra/superpowers" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+                    <article class="repo-card">
+                      <div class="repo-card-top">
+                        <span class="repo-rank">NO. 06</span>
+                        <span class="repo-stars" aria-label="31078 stars"><span class="star-icon">★</span> 31.1k</span>
+                      </div>
+                      <span class="repo-type">딥리서치</span>
+                      <h3 class="repo-name"><a href="https://github.com/assafelovic/gpt-researcher" target="_blank" rel="noreferrer">assafelovic/gpt-researcher</a></h3>
+                      <div class="repo-description-block">
+                        <p class="repo-description">어떤 LLM으로도 딥리서치를 수행하는 자율 에이전트.</p>
+                      </div>
+                      <div class="repo-details">
+                        <span class="repo-language"><span class="language-dot" aria-hidden="true"></span>Python</span>
+                        <span class="repo-updated">정적 카탈로그</span>
+                      </div>
+                      <div class="repo-card-footer">
+                        <span>★ 31,078</span>
+                        <a class="repo-open" href="https://github.com/assafelovic/gpt-researcher" target="_blank" rel="noreferrer">저장소 보기 ↗</a>
+                      </div>
+                    </article>
+        </div>
+        <div class="savings-actions">
+          <p id="toolbelt-summary">별이 많은 저장소부터 보여드립니다.</p>
+          <button class="load-more" id="toolbelt-load-more" type="button" hidden>더 불러오기 <span aria-hidden="true">↓</span></button>
+        </div>
+        <p class="savings-disclaimer">GitHub 공개 저장소를 별 순으로 표시합니다. 각 도구의 실행 환경·API 키·데이터 반출 조건은 프로젝트 문서를 확인하세요.</p>
       </section>
 
       <section class="about-strip">
@@ -167,7 +664,7 @@
 
     <footer class="site-footer">
       <a class="brand" href="#"><span class="brand-mark">✳</span> starboard<span class="brand-period">.</span></a>
-      <span>공개 GitHub 저장소 · 별 개수 순</span>
+      <span>공개 GitHub 저장소 · 별 개수 순 · <a href="llms.txt">llms.txt</a></span>
       <span>MADE FOR THE CURIOUS <span class="footer-star">★</span></span>
     </footer>
   </body>

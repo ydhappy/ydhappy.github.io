@@ -1,0 +1,1529 @@
+{
+  "name": "Starboard — GitHub 인기 저장소 · 에이전트 도구 카탈로그",
+  "site": "https://ydhappy.github.io/",
+  "repository": "https://github.com/ydhappy/ydhappy.github.io",
+  "updated": "2026-12-06",
+  "language": "ko",
+  "license_note": "각 저장소의 라이선스는 개별 프로젝트를 따릅니다. 상업적 이용·모델 가중치 조건은 저장소에서 확인하세요.",
+  "summary": "GitHub 공개 저장소를 별(stars) 순으로 보여주는 정적 사이트입니다. 이 파일은 AI 에이전트가 JavaScript 없이 사이트의 카테고리 트리, GitHub 검색 쿼리, 검증된 대표 저장소를 한 번에 읽도록 만든 카탈로그입니다.",
+  "how_to_use": [
+    "카테고리를 고르고 query(또는 query_with_qualifiers)를 GitHub Search API(q 파라미터)에 넣으면 같은 분류의 최신 결과를 얻습니다.",
+    "repos 배열은 repositories 객체의 키(full_name)입니다. 상세(URL·별 수·용도)는 repositories에서 찾습니다.",
+    "repositories의 모든 항목은 2026-12-06에 gh api repos/{owner}/{repo}로 실존·설명·별 수를 확인했습니다. stars는 그 시점의 스냅샷입니다.",
+    "사이트의 정적 폴백 카드(6개씩)는 JS/API 실패 시에도 index.html에 남아 있습니다.",
+    "HTML 화면은 index.html, 사람이 읽는 요약은 llms.txt입니다."
+  ],
+  "github_search_api": {
+    "endpoint": "https://api.github.com/search/repositories",
+    "method": "GET",
+    "params": {
+      "q": "검색어 + stars:>0 fork:false archived:false",
+      "sort": "stars",
+      "order": "desc",
+      "per_page": "1..100",
+      "page": "1..10"
+    },
+    "anonymous_rate_limit_per_hour": 60,
+    "max_results_per_query": 1000,
+    "note": "정렬은 별 내림차순. 언어 필터는 language:Python 처럼 q에 덧붙입니다."
+  },
+  "verification": {
+    "method": "gh api repos/{owner}/{repo} (실존·설명·별 수·라이선스·보관 여부 확인)",
+    "date": "2026-12-06",
+    "excluded": "보관(archived)된 저장소는 제외했습니다."
+  },
+  "sections": [
+    {
+      "id": "popular",
+      "title": "전체 인기 저장소",
+      "description": "GitHub 공개 저장소를 별 개수 순으로 보여줍니다. 언어 필터(TypeScript·Python·JavaScript·Rust·Go)와 키워드 검색을 지원합니다.",
+      "query": "stars:>0 fork:false archived:false",
+      "sort": "stars",
+      "languages": [
+        "TypeScript",
+        "Python",
+        "JavaScript",
+        "Rust",
+        "Go"
+      ],
+      "repos": [
+        "codecrafters-io/build-your-own-x",
+        "sindresorhus/awesome",
+        "public-apis/public-apis",
+        "freeCodeCamp/freeCodeCamp",
+        "EbookFoundation/free-programming-books",
+        "nilbuild/developer-roadmap",
+        "torvalds/linux",
+        "521xueweihan/HelloGitHub"
+      ],
+      "static_fallback": [
+        "codecrafters-io/build-your-own-x",
+        "sindresorhus/awesome",
+        "public-apis/public-apis",
+        "freeCodeCamp/freeCodeCamp",
+        "EbookFoundation/free-programming-books",
+        "nilbuild/developer-roadmap"
+      ]
+    },
+    {
+      "id": "agent-cost",
+      "title": "에이전트 비용을 아끼는 저장소",
+      "description": "컨텍스트·프롬프트 압축, 프롬프트 캐시, 비용 추적, 토큰 최적화, 모델 라우팅, 배치·로컬 추론으로 토큰과 API 크레딧을 줄이는 도구 모음입니다.",
+      "categories": [
+        {
+          "id": "context-compression",
+          "label": "컨텍스트 압축",
+          "query": "\"context compression\"",
+          "query_with_qualifiers": "\"context compression\" stars:>0 fork:false archived:false",
+          "description": "에이전트에 전달되는 대화와 도구 출력을 압축해 컨텍스트 토큰을 줄이는 도구입니다.",
+          "repos": [
+            "headroomlabs-ai/headroom",
+            "ranxianglei/billion-context",
+            "ojuschugh1/sqz",
+            "snchimata/tokenfold"
+          ]
+        },
+        {
+          "id": "prompt-compression",
+          "label": "프롬프트 압축",
+          "query": "\"prompt compression\"",
+          "query_with_qualifiers": "\"prompt compression\" stars:>0 fork:false archived:false",
+          "description": "모델에 보내는 프롬프트를 짧게 만드는 압축 도구와 연구 프로젝트입니다.",
+          "repos": [
+            "microsoft/LLMLingua",
+            "jia-gao/leanctx",
+            "3DAgentWorld/Toolkit-for-Prompt-Compression"
+          ]
+        },
+        {
+          "id": "prompt-cache",
+          "label": "프롬프트 캐시",
+          "query": "\"prompt cache\"",
+          "query_with_qualifiers": "\"prompt cache\" stars:>0 fork:false archived:false",
+          "description": "반복되는 프롬프트의 캐시를 유지·점검해 재전송 비용을 줄이는 프로젝트입니다.",
+          "repos": [
+            "karanb192/cache-tax",
+            "cnighswonger/claude-code-cache-fix",
+            "ghuntley/underclass"
+          ]
+        },
+        {
+          "id": "cost-tracking",
+          "label": "비용 추적",
+          "query": "\"LLM cost\"",
+          "query_with_qualifiers": "\"LLM cost\" stars:>0 fork:false archived:false",
+          "description": "에이전트와 LLM 호출의 토큰 사용량 및 비용을 추적·분석하는 도구입니다.",
+          "repos": [
+            "AgentOps-AI/agentops",
+            "langfuse/langfuse",
+            "Helicone/helicone",
+            "comet-ml/opik",
+            "traceloop/openllmetry"
+          ]
+        },
+        {
+          "id": "token-optimization",
+          "label": "토큰 최적화",
+          "query": "topic:token-optimization",
+          "query_with_qualifiers": "topic:token-optimization stars:>0 fork:false archived:false",
+          "description": "코딩 에이전트의 요청과 도구 출력을 줄여 토큰을 절약하는 프로젝트입니다.",
+          "repos": [
+            "rtk-ai/rtk",
+            "microsoft/TokenEconomizer",
+            "alexgreensh/token-optimizer",
+            "headroomlabs-ai/headroom"
+          ]
+        },
+        {
+          "id": "model-routing",
+          "label": "모델 라우팅",
+          "query": "\"LLM router\" OR \"model routing\"",
+          "query_with_qualifiers": "\"LLM router\" OR \"model routing\" stars:>0 fork:false archived:false",
+          "description": "작은 요청은 싼 모델로, 어려운 요청만 비싼 모델로 보내 비용과 품질을 맞추는 게이트웨이·라우터입니다.",
+          "repos": [
+            "BerriAI/litellm",
+            "maximhq/bifrost",
+            "QuantumNous/new-api",
+            "lm-sys/RouteLLM",
+            "Portkey-AI/gateway",
+            "katanemo/plano"
+          ]
+        },
+        {
+          "id": "llm-serving",
+          "label": "LLM 서빙·배치",
+          "query": "LLM serving",
+          "query_with_qualifiers": "LLM serving stars:>0 fork:false archived:false",
+          "description": "여러 요청을 묶어 처리(배치)하거나 자체 서버에서 모델을 서빙해 호출 단가를 낮추는 엔진입니다.",
+          "repos": [
+            "vllm-project/vllm",
+            "sgl-project/sglang"
+          ]
+        },
+        {
+          "id": "local-inference",
+          "label": "로컬 추론",
+          "query": "\"local LLM\"",
+          "query_with_qualifiers": "\"local LLM\" stars:>0 fork:false archived:false",
+          "description": "API 호출 없이 내 기기에서 모델을 돌려 토큰 비용을 0으로 만드는 런타임·앱입니다.",
+          "repos": [
+            "ollama/ollama",
+            "ggml-org/llama.cpp",
+            "nomic-ai/gpt4all",
+            "oobabooga/textgen"
+          ]
+        }
+      ],
+      "static_fallback": [
+        "rtk-ai/rtk",
+        "headroomlabs-ai/headroom",
+        "microsoft/LLMLingua",
+        "BerriAI/litellm",
+        "langfuse/langfuse",
+        "vllm-project/vllm"
+      ]
+    },
+    {
+      "id": "media",
+      "title": "음악을 영상으로 만드는 AI 도구",
+      "description": "이미지·영상 생성, 이미지 애니메이션, 음악 시각화·생성, 쇼츠 편집에 쓰는 오픈소스 프로젝트를 대분류 › 중분류 › 소분류 트리로 정리했습니다.",
+      "tree": [
+        {
+          "name": "이미지 제작",
+          "categories": [
+            {
+              "name": "이미지 생성",
+              "items": [
+                {
+                  "name": "텍스트로 이미지 만들기",
+                  "query": "\"text to image\"",
+                  "query_with_qualifiers": "\"text to image\" stars:>0 fork:false archived:false",
+                  "description": "텍스트 프롬프트로 이미지를 생성하는 오픈소스 모델과 도구입니다.",
+                  "repos": [
+                    "QwenLM/Qwen-Image",
+                    "huggingface/diffusers",
+                    "CompVis/stable-diffusion"
+                  ]
+                },
+                {
+                  "name": "Stable Diffusion",
+                  "query": "\"stable diffusion\"",
+                  "query_with_qualifiers": "\"stable diffusion\" stars:>0 fork:false archived:false",
+                  "description": "Stable Diffusion 기반의 이미지 생성 모델과 프로젝트입니다.",
+                  "repos": [
+                    "AUTOMATIC1111/stable-diffusion-webui",
+                    "Comfy-Org/ComfyUI",
+                    "huggingface/diffusers"
+                  ]
+                },
+                {
+                  "name": "이미지 생성 UI·워크플로",
+                  "query": "\"image generation\" UI OR workflow",
+                  "query_with_qualifiers": "\"image generation\" UI OR workflow stars:>0 fork:false archived:false",
+                  "description": "이미지 생성 과정을 구성하고 실행하는 UI와 워크플로 도구입니다.",
+                  "repos": [
+                    "Comfy-Org/ComfyUI",
+                    "invoke-ai/InvokeAI",
+                    "AUTOMATIC1111/stable-diffusion-webui"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "이미지 편집",
+              "items": [
+                {
+                  "name": "인페인팅·아웃페인팅",
+                  "query": "\"image inpainting\" OR outpainting",
+                  "query_with_qualifiers": "\"image inpainting\" OR outpainting stars:>0 fork:false archived:false",
+                  "description": "이미지 일부를 수정하거나 캔버스를 확장하는 도구입니다.",
+                  "repos": [
+                    "Acly/krita-ai-diffusion",
+                    "advimman/lama",
+                    "invoke-ai/InvokeAI"
+                  ]
+                },
+                {
+                  "name": "이미지 업스케일",
+                  "query": "topic:image-upscaling",
+                  "query_with_qualifiers": "topic:image-upscaling stars:>0 fork:false archived:false",
+                  "description": "AI로 이미지 해상도와 세부 묘사를 높이는 도구입니다.",
+                  "repos": [
+                    "upscayl/upscayl",
+                    "philz1337x/clarity-upscaler",
+                    "k4yt3x/video2x",
+                    "AaronFeng753/Waifu2x-Extension-GUI"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "영상 제작",
+          "categories": [
+            {
+              "name": "텍스트·이미지로 영상 생성",
+              "items": [
+                {
+                  "name": "텍스트→영상",
+                  "query": "\"text to video\" generation",
+                  "query_with_qualifiers": "\"text to video\" generation stars:>0 fork:false archived:false",
+                  "description": "텍스트 프롬프트에서 영상을 생성하는 오픈소스 프로젝트입니다.",
+                  "repos": [
+                    "zai-org/CogVideo",
+                    "Tencent-Hunyuan/HunyuanVideo",
+                    "genmoai/mochi"
+                  ]
+                },
+                {
+                  "name": "이미지→영상",
+                  "query": "\"image to video\" generation",
+                  "query_with_qualifiers": "\"image to video\" generation stars:>0 fork:false archived:false",
+                  "description": "정지 이미지를 짧은 영상이나 움직이는 장면으로 만드는 도구입니다.",
+                  "repos": [
+                    "zai-org/CogVideo",
+                    "MeiGen-AI/InfiniteTalk",
+                    "HumanAIGC/AnimateAnyone"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "영상 제작·편집",
+              "items": [
+                {
+                  "name": "생성형 영상 모델",
+                  "query": "\"video generation\" model",
+                  "query_with_qualifiers": "\"video generation\" model stars:>0 fork:false archived:false",
+                  "description": "생성형 AI 영상 모델과 추론 구현을 찾아봅니다.",
+                  "repos": [
+                    "Tencent-Hunyuan/HunyuanVideo",
+                    "genmoai/mochi",
+                    "PKU-YuanGroup/Helios"
+                  ]
+                },
+                {
+                  "name": "영상 편집 자동화",
+                  "query": "\"AI video editing\" open source",
+                  "query_with_qualifiers": "\"AI video editing\" open source stars:>0 fork:false archived:false",
+                  "description": "AI를 활용해 영상 편집을 자동화하거나 보조하는 프로젝트입니다.",
+                  "repos": [
+                    "OpenMontageInc/OpenMontage",
+                    "FireRedTeam/FireRed-OpenStoryline",
+                    "haidrrrry/claude-remotion-skill"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "음악 기반 영상",
+          "categories": [
+            {
+              "name": "음악 시각화",
+              "items": [
+                {
+                  "name": "오디오 반응 비주얼라이저",
+                  "query": "\"audio visualizer\" music",
+                  "query_with_qualifiers": "\"audio visualizer\" music stars:>0 fork:false archived:false",
+                  "description": "음악의 주파수와 박자에 반응하는 오픈소스 비주얼라이저입니다.",
+                  "repos": [
+                    "karlstav/cava",
+                    "tlecomte/friture",
+                    "willianjusten/awesome-audio-visualization"
+                  ]
+                },
+                {
+                  "name": "뮤직비디오 생성",
+                  "query": "\"music video\" generator",
+                  "query_with_qualifiers": "\"music video\" generator stars:>0 fork:false archived:false",
+                  "description": "음악에 맞춘 비주얼과 뮤직비디오 제작을 돕는 프로젝트입니다.",
+                  "repos": [
+                    "scherroman/mugen",
+                    "OlaProeis/Glitchframe"
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "음악 생성",
+              "items": [
+                {
+                  "name": "오픈소스 음악 생성 모델",
+                  "query": "\"music generation\" model",
+                  "query_with_qualifiers": "\"music generation\" model stars:>0 fork:false archived:false",
+                  "description": "곡을 직접 만들거나, 만든 곡을 영상에 붙일 때 쓰는 음악 생성 모델입니다.",
+                  "repos": [
+                    "facebookresearch/audiocraft",
+                    "ACE-Music/ACE-Step-1.5",
+                    "ACE-Music/ACE-Step",
+                    "multimodal-art-projection/YuE",
+                    "gcui-art/suno-api"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "쇼츠 제작",
+          "categories": [
+            {
+              "name": "짧은 영상 편집",
+              "items": [
+                {
+                  "name": "긴 영상에서 쇼츠 추출",
+                  "query": "\"long video to shorts\" OR \"AI clipping\"",
+                  "query_with_qualifiers": "\"long video to shorts\" OR \"AI clipping\" stars:>0 fork:false archived:false",
+                  "description": "긴 영상에서 주요 장면을 찾아 짧은 세로형 클립을 만드는 도구입니다.",
+                  "repos": [
+                    "zhouxiaoka/autoclip",
+                    "mutonby/openshorts",
+                    "haziqahmedqasmi/PeakCut"
+                  ]
+                },
+                {
+                  "name": "자막·세로형 편집",
+                  "query": "subtitle generation video",
+                  "query_with_qualifiers": "subtitle generation video stars:>0 fork:false archived:false",
+                  "description": "쇼츠용 자막 생성과 세로형 편집을 지원합니다.",
+                  "repos": [
+                    "modelscope/FunClip",
+                    "YaoFANGUK/video-subtitle-generator"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "static_fallback": [
+        "Comfy-Org/ComfyUI",
+        "AUTOMATIC1111/stable-diffusion-webui",
+        "Tencent-Hunyuan/HunyuanVideo",
+        "ACE-Music/ACE-Step-1.5",
+        "zhouxiaoka/autoclip",
+        "modelscope/FunClip"
+      ]
+    },
+    {
+      "id": "toolbelt",
+      "title": "에이전트 실무 도구함",
+      "description": "문서·오피스, OCR·PDF, 리서치, 웹 크롤링, 브라우저 자동화, 에이전트 스킬, 데이터·RAG처럼 에이전트와 자동화 실무에 바로 붙는 도구 모음입니다.",
+      "categories": [
+        {
+          "id": "docs-office",
+          "label": "문서·오피스",
+          "query": "docx xlsx pptx",
+          "query_with_qualifiers": "docx xlsx pptx stars:>0 fork:false archived:false",
+          "description": "Word·Excel·PPT를 읽고 만들고 채우는 라이브러리와 에이전트용 오피스 도구입니다.",
+          "repos": [
+            "iOfficeAI/OfficeCLI",
+            "docling-project/docling",
+            "opendatalab/MinerU",
+            "dream-num/univer",
+            "python-openxml/python-docx",
+            "exceljs/exceljs"
+          ]
+        },
+        {
+          "id": "ocr-pdf",
+          "label": "OCR·PDF 추출",
+          "query": "pdf ocr",
+          "query_with_qualifiers": "pdf ocr stars:>0 fork:false archived:false",
+          "description": "스캔 PDF와 이미지에서 텍스트·표·구조를 뽑아 markdown·JSON으로 바꾸는 도구입니다.",
+          "repos": [
+            "PaddlePaddle/PaddleOCR",
+            "datalab-to/marker",
+            "ocrmypdf/OCRmyPDF",
+            "tesseract-ocr/tesseract",
+            "opendataloader-project/opendataloader-pdf"
+          ]
+        },
+        {
+          "id": "research",
+          "label": "리서치·딥리서치",
+          "query": "\"deep research\"",
+          "query_with_qualifiers": "\"deep research\" stars:>0 fork:false archived:false",
+          "description": "여러 출처를 검색·교차검증해 인용이 붙은 답이나 보고서를 만드는 에이전트입니다.",
+          "repos": [
+            "assafelovic/gpt-researcher",
+            "Alibaba-NLP/DeepResearch",
+            "stanford-oval/storm",
+            "dzhng/deep-research",
+            "khoj-ai/khoj"
+          ]
+        },
+        {
+          "id": "crawling",
+          "label": "웹 크롤링",
+          "query": "\"web scraping\"",
+          "query_with_qualifiers": "\"web scraping\" stars:>0 fork:false archived:false",
+          "description": "URL에서 본문을 뽑고 markdown으로 정리해 에이전트에 먹이는 크롤러입니다.",
+          "repos": [
+            "unclecode/crawl4ai",
+            "firecrawl/firecrawl",
+            "D4Vinci/Scrapling",
+            "apify/crawlee",
+            "jina-ai/reader"
+          ]
+        },
+        {
+          "id": "browser-automation",
+          "label": "브라우저·앱 자동화",
+          "query": "\"browser automation\"",
+          "query_with_qualifiers": "\"browser automation\" stars:>0 fork:false archived:false",
+          "description": "로그인·클릭·입력이 필요한 사이트와 앱을 에이전트가 직접 조작하게 하는 도구입니다.",
+          "repos": [
+            "vercel-labs/agent-browser",
+            "browser-use/browser-use",
+            "microsoft/playwright",
+            "SeleniumHQ/selenium",
+            "puppeteer/puppeteer",
+            "appium/appium"
+          ]
+        },
+        {
+          "id": "agent-skills",
+          "label": "에이전트 스킬",
+          "query": "\"agent skills\"",
+          "query_with_qualifiers": "\"agent skills\" stars:>0 fork:false archived:false",
+          "description": "코딩 에이전트에 절차·규율·검증 게이트를 붙이는 스킬 모음입니다.",
+          "repos": [
+            "obra/superpowers",
+            "anthropics/skills",
+            "addyosmani/agent-skills",
+            "github/awesome-copilot",
+            "wshobson/agents",
+            "VoltAgent/awesome-claude-code-subagents"
+          ]
+        },
+        {
+          "id": "data-rag",
+          "label": "데이터·RAG",
+          "query": "topic:rag",
+          "query_with_qualifiers": "topic:rag stars:>0 fork:false archived:false",
+          "description": "내 문서를 검색해 근거로 쓰는 RAG 파이프라인과 벡터 검색 엔진입니다.",
+          "repos": [
+            "langchain-ai/langchain",
+            "run-llama/llama_index",
+            "HKUDS/RAG-Anything",
+            "qdrant/qdrant"
+          ]
+        }
+      ],
+      "static_fallback": [
+        "PaddlePaddle/PaddleOCR",
+        "docling-project/docling",
+        "unclecode/crawl4ai",
+        "browser-use/browser-use",
+        "obra/superpowers",
+        "assafelovic/gpt-researcher"
+      ]
+    }
+  ],
+  "repositories": {
+    "3DAgentWorld/Toolkit-for-Prompt-Compression": {
+      "full_name": "3DAgentWorld/Toolkit-for-Prompt-Compression",
+      "url": "https://github.com/3DAgentWorld/Toolkit-for-Prompt-Compression",
+      "stars": 290,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "프롬프트 압축 기법을 모은 툴킷.",
+      "description": "Toolkit for Prompt Compression"
+    },
+    "521xueweihan/HelloGitHub": {
+      "full_name": "521xueweihan/HelloGitHub",
+      "url": "https://github.com/521xueweihan/HelloGitHub",
+      "stars": 193261,
+      "language": "Python",
+      "license": null,
+      "purpose": "중국어권에서 인기 있는 오픈소스 프로젝트 큐레이션.",
+      "description": ":octocat: 分享 GitHub 上有趣、入门级的开源项目。Share interesting, entry-level open source projects on GitHub."
+    },
+    "ACE-Music/ACE-Step": {
+      "full_name": "ACE-Music/ACE-Step",
+      "url": "https://github.com/ACE-Music/ACE-Step",
+      "stars": 5170,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "음악 생성 파운데이션 모델.",
+      "description": "ACE-Step: A Step Towards Music Generation Foundation Model"
+    },
+    "ACE-Music/ACE-Step-1.5": {
+      "full_name": "ACE-Music/ACE-Step-1.5",
+      "url": "https://github.com/ACE-Music/ACE-Step-1.5",
+      "stars": 15543,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "Mac·AMD·Intel·CUDA에서 도는 로컬 음악 생성 모델.",
+      "description": "The most powerful local music generation model that outperforms almost all commercial alternatives, supporting Mac, AMD, Intel, and CUDA devices."
+    },
+    "AUTOMATIC1111/stable-diffusion-webui": {
+      "full_name": "AUTOMATIC1111/stable-diffusion-webui",
+      "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
+      "stars": 165409,
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "purpose": "Stable Diffusion 웹 UI. 확장 생태계가 큼.",
+      "description": "Stable Diffusion web UI"
+    },
+    "AaronFeng753/Waifu2x-Extension-GUI": {
+      "full_name": "AaronFeng753/Waifu2x-Extension-GUI",
+      "url": "https://github.com/AaronFeng753/Waifu2x-Extension-GUI",
+      "stars": 17298,
+      "language": "C++",
+      "license": "NOASSERTION",
+      "purpose": "이미지·영상·GIF 업스케일과 프레임 보간을 한 GUI에서.",
+      "description": "Video, Image and GIF upscale/enlarge(Super-Resolution) and Video frame interpolation. Achieved with Waifu2x,  Real-ESRGAN, Real-CUGAN, RTX Video Super Resolution VSR, SRMD, RealSR, Anime4K, RIFE, IFRNet, CAIN, DAIN,  and ACNet."
+    },
+    "Acly/krita-ai-diffusion": {
+      "full_name": "Acly/krita-ai-diffusion",
+      "url": "https://github.com/Acly/krita-ai-diffusion",
+      "stars": 10994,
+      "language": "Python",
+      "license": "GPL-3.0",
+      "purpose": "Krita 안에서 AI 이미지 생성과 인페인팅·아웃페인팅.",
+      "description": "Streamlined interface for generating images with AI in Krita. Inpaint and outpaint with optional text prompt, no tweaking required."
+    },
+    "AgentOps-AI/agentops": {
+      "full_name": "AgentOps-AI/agentops",
+      "url": "https://github.com/AgentOps-AI/agentops",
+      "stars": 5990,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "AI 에이전트 모니터링·LLM 비용 추적·벤치마킹 SDK. 주요 LLM·에이전트 프레임워크와 연동.",
+      "description": "Python SDK for AI agent monitoring, LLM cost tracking, benchmarking, and more. Integrates with most LLMs and agent frameworks including CrewAI, Agno, OpenAI Agents SDK, Langchain, Autogen, AG2, and CamelAI"
+    },
+    "Alibaba-NLP/DeepResearch": {
+      "full_name": "Alibaba-NLP/DeepResearch",
+      "url": "https://github.com/Alibaba-NLP/DeepResearch",
+      "stars": 20211,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "Tongyi Deep Research 오픈소스 딥리서치 에이전트.",
+      "description": "Tongyi Deep Research, the Leading Open-source Deep Research Agent"
+    },
+    "BerriAI/litellm": {
+      "full_name": "BerriAI/litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "stars": 64570,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "purpose": "100+ LLM API를 OpenAI 형식으로 부르는 게이트웨이. 비용 추적·라우팅·키 관리.",
+      "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+    },
+    "Comfy-Org/ComfyUI": {
+      "full_name": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI",
+      "stars": 150144,
+      "language": "Python",
+      "license": "GPL-3.0",
+      "purpose": "그래프/노드로 확산 모델 파이프라인을 짜는 GUI·API·백엔드. 로컬 추론이 빠름.",
+      "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world."
+    },
+    "CompVis/stable-diffusion": {
+      "full_name": "CompVis/stable-diffusion",
+      "url": "https://github.com/CompVis/stable-diffusion",
+      "stars": 73616,
+      "language": "Jupyter Notebook",
+      "license": "NOASSERTION",
+      "purpose": "잠재 확산 텍스트→이미지 모델의 원본 구현.",
+      "description": "A latent text-to-image diffusion model"
+    },
+    "D4Vinci/Scrapling": {
+      "full_name": "D4Vinci/Scrapling",
+      "url": "https://github.com/D4Vinci/Scrapling",
+      "stars": 108204,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "purpose": "단일 요청부터 대규모 크롤까지 처리하는 웹 스크래핑 프레임워크.",
+      "description": "🕷️ The BEST Web Scraping framework that handles everything from a single request to a full-scale crawl! Don't be shy, join here: https://discord.gg/EMgGbDceNQ and follow here for daily tips and tricks: https://x.com/Scrapling_dev"
+    },
+    "EbookFoundation/free-programming-books": {
+      "full_name": "EbookFoundation/free-programming-books",
+      "url": "https://github.com/EbookFoundation/free-programming-books",
+      "stars": 403288,
+      "language": "Python",
+      "license": "CC-BY-4.0",
+      "purpose": "무료로 읽을 수 있는 프로그래밍 책 목록.",
+      "description": ":books: Freely available programming books"
+    },
+    "FireRedTeam/FireRed-OpenStoryline": {
+      "full_name": "FireRedTeam/FireRed-OpenStoryline",
+      "url": "https://github.com/FireRedTeam/FireRed-OpenStoryline",
+      "stars": 3791,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "자연어 지시로 편집하는 AI 영상 편집 에이전트.",
+      "description": "FireRed-OpenStoryline is an AI video editing agent that transforms manual editing into intention-driven directing through natural language interaction, LLM-powered planning, and precise tool orchestration. It facilitates transparent, human-in-the-loop creation with reusable Style Skills for consistent, professional storytelling."
+    },
+    "HKUDS/RAG-Anything": {
+      "full_name": "HKUDS/RAG-Anything",
+      "url": "https://github.com/HKUDS/RAG-Anything",
+      "stars": 25473,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "올인원 RAG 프레임워크.",
+      "description": "\"RAG-Anything: All-in-One RAG Framework\""
+    },
+    "Helicone/helicone": {
+      "full_name": "Helicone/helicone",
+      "url": "https://github.com/Helicone/helicone",
+      "stars": 6304,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "한 줄 코드로 LLM 호출을 모니터링·평가·실험하는 오픈소스 관측 플랫폼.",
+      "description": "🧊 Open source LLM observability platform. One line of code to monitor, evaluate, and experiment. YC W23 🍓"
+    },
+    "HumanAIGC/AnimateAnyone": {
+      "full_name": "HumanAIGC/AnimateAnyone",
+      "url": "https://github.com/HumanAIGC/AnimateAnyone",
+      "stars": 14780,
+      "language": null,
+      "license": "Apache-2.0",
+      "purpose": "한 장의 인물 이미지를 일관된 캐릭터 애니메이션으로.",
+      "description": "Animate Anyone: Consistent and Controllable Image-to-Video Synthesis for Character Animation"
+    },
+    "MeiGen-AI/InfiniteTalk": {
+      "full_name": "MeiGen-AI/InfiniteTalk",
+      "url": "https://github.com/MeiGen-AI/InfiniteTalk",
+      "stars": 8528,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "이미지→영상·영상→영상을 지원하는 무제한 길이 토킹 영상 생성.",
+      "description": "​​Unlimited-length talking video generation​​ that supports image-to-video and video-to-video generation"
+    },
+    "OlaProeis/Glitchframe": {
+      "full_name": "OlaProeis/Glitchframe",
+      "url": "https://github.com/OlaProeis/Glitchframe",
+      "stars": 39,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "트랙을 분석해 가사 정렬·배경·셰이더·키네틱 타이포를 합성하는 로컬 뮤직비디오 생성기.",
+      "description": "Local, GPU-accelerated music video generator: upload a track, analyze it, align lyrics, generate stylized backgrounds, composite reactive shaders and kinetic type, and encode with ffmpeg (NVENC on NVIDIA GPUs by default). Examples (progress log, newest = current state): [voidcat on YouTube](https://www.youtube.com/@voidcatalog)"
+    },
+    "OpenMontageInc/OpenMontage": {
+      "full_name": "OpenMontageInc/OpenMontage",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "stars": 85766,
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "purpose": "12개 제작 파이프라인·100+ 도구를 갖춘 에이전트형 영상 제작 시스템.",
+      "description": "World's first open-source, agentic video production system. 12 production pipelines, 100+ tools, 700+ agent skill and production-knowledge files. Turn your AI coding assistant into a full video production studio."
+    },
+    "PKU-YuanGroup/Helios": {
+      "full_name": "PKU-YuanGroup/Helios",
+      "url": "https://github.com/PKU-YuanGroup/Helios",
+      "stars": 2293,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "실시간 장편 영상 생성 모델(TPAMI 2026).",
+      "description": "[TPAMI 2026🔥] Helios: Real Real-Time Long Video Generation Model"
+    },
+    "PaddlePaddle/PaddleOCR": {
+      "full_name": "PaddlePaddle/PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "stars": 93854,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "PDF·이미지를 구조화 데이터로 바꾸는 경량 OCR 툴킷.",
+      "description": "Turn any PDF or image document into structured data for your AI. A powerful, lightweight OCR toolkit that bridges the gap between images/PDFs and LLMs. Supports 100+ languages."
+    },
+    "Portkey-AI/gateway": {
+      "full_name": "Portkey-AI/gateway",
+      "url": "https://github.com/Portkey-AI/gateway",
+      "stars": 13483,
+      "language": "TypeScript",
+      "license": "MIT",
+      "purpose": "1,600+ LLM으로 라우팅하는 AI 게이트웨이. 가드레일 내장.",
+      "description": "A blazing fast AI Gateway with integrated guardrails. Route to 1,600+ LLMs, 50+ AI Guardrails with 1 fast & friendly API."
+    },
+    "QuantumNous/new-api": {
+      "full_name": "QuantumNous/new-api",
+      "url": "https://github.com/QuantumNous/new-api",
+      "stars": 53055,
+      "language": "Go",
+      "license": "AGPL-3.0",
+      "purpose": "셀프호스팅 AI 게이트웨이. OpenAI/Claude/Gemini 호환, 모델 라우팅, 접근 제어, 사용량·비용 집계.",
+      "description": "Open-source AI gateway. Self-hosted LLM gateway with OpenAI-, Claude- and Gemini-compatible APIs, model routing, access control, usage tracking and cost accounting."
+    },
+    "QwenLM/Qwen-Image": {
+      "full_name": "QwenLM/Qwen-Image",
+      "url": "https://github.com/QwenLM/Qwen-Image",
+      "stars": 8519,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "복잡한 텍스트 렌더링과 정밀 이미지 편집이 강한 이미지 생성 파운데이션 모델.",
+      "description": "Qwen-Image is a powerful image generation foundation model capable of complex text rendering and precise image editing."
+    },
+    "SeleniumHQ/selenium": {
+      "full_name": "SeleniumHQ/selenium",
+      "url": "https://github.com/SeleniumHQ/selenium",
+      "stars": 34622,
+      "language": "Java",
+      "license": "Apache-2.0",
+      "purpose": "브라우저 자동화 프레임워크.",
+      "description": "A browser automation framework and ecosystem."
+    },
+    "Tencent-Hunyuan/HunyuanVideo": {
+      "full_name": "Tencent-Hunyuan/HunyuanVideo",
+      "url": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "stars": 12875,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "purpose": "대형 영상 생성 모델 프레임워크.",
+      "description": "HunyuanVideo: A Systematic Framework For Large Video Generation Model"
+    },
+    "VoltAgent/awesome-claude-code-subagents": {
+      "full_name": "VoltAgent/awesome-claude-code-subagents",
+      "url": "https://github.com/VoltAgent/awesome-claude-code-subagents",
+      "stars": 26962,
+      "language": "Shell",
+      "license": "MIT",
+      "purpose": "100+ Claude Code 서브에이전트 모음.",
+      "description": "A collection of 100+ specialized Claude Code subagents covering a wide range of development use cases"
+    },
+    "YaoFANGUK/video-subtitle-generator": {
+      "full_name": "YaoFANGUK/video-subtitle-generator",
+      "url": "https://github.com/YaoFANGUK/video-subtitle-generator",
+      "stars": 1209,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "로컬에서 영상·오디오 자막과 SRT를 만드는 GUI.",
+      "description": "视频音频生成字幕，生成srt文件。无需申请第三方API，本地实现音频转文本。基于Transformer的视频字幕生成框架。A GUI tool for generating subtitle from videos and generating srt files."
+    },
+    "addyosmani/agent-skills": {
+      "full_name": "addyosmani/agent-skills",
+      "url": "https://github.com/addyosmani/agent-skills",
+      "stars": 122923,
+      "language": "JavaScript",
+      "license": "MIT",
+      "purpose": "AI 코딩 에이전트용 프로덕션급 엔지니어링 스킬.",
+      "description": "Production-grade engineering skills for AI coding agents."
+    },
+    "advimman/lama": {
+      "full_name": "advimman/lama",
+      "url": "https://github.com/advimman/lama",
+      "stars": 10436,
+      "language": "Jupyter Notebook",
+      "license": "Apache-2.0",
+      "purpose": "Fourier 합성곱 기반 대형 마스크 인페인팅(LaMa).",
+      "description": "🦙  LaMa Image Inpainting, Resolution-robust Large Mask Inpainting with Fourier Convolutions, WACV 2022"
+    },
+    "alexgreensh/token-optimizer": {
+      "full_name": "alexgreensh/token-optimizer",
+      "url": "https://github.com/alexgreensh/token-optimizer",
+      "stars": 3263,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "purpose": "숨은 토큰을 찾아 고치고, 컨텍스트 압축 뒤 품질 저하를 피하는 도구.",
+      "description": "Find the ghost tokens. Fix them. Survive compaction. Avoid context quality decay. "
+    },
+    "anthropics/skills": {
+      "full_name": "anthropics/skills",
+      "url": "https://github.com/anthropics/skills",
+      "stars": 204857,
+      "language": "Python",
+      "license": null,
+      "purpose": "Agent Skills 공개 저장소(스킬 예제·템플릿).",
+      "description": "Public repository for Agent Skills"
+    },
+    "apify/crawlee": {
+      "full_name": "apify/crawlee",
+      "url": "https://github.com/apify/crawlee",
+      "stars": 26685,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "Node.js 웹 스크래핑·브라우저 자동화 라이브러리.",
+      "description": "Crawlee—A web scraping and browser automation library for Node.js to build reliable crawlers. In JavaScript and TypeScript. Extract data for AI, LLMs, RAG, or GPTs. Download HTML, PDF, JPG, PNG, and other files from websites. Works with Puppeteer, Playwright, Cheerio, JSDOM, and raw HTTP. Both headful and headless mode. With proxy rotation."
+    },
+    "appium/appium": {
+      "full_name": "appium/appium",
+      "url": "https://github.com/appium/appium",
+      "stars": 22301,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "W3C WebDriver 기반 크로스플랫폼 앱 자동화.",
+      "description": "Cross-platform automation framework for all kinds of apps, built on top of the W3C WebDriver protocol"
+    },
+    "assafelovic/gpt-researcher": {
+      "full_name": "assafelovic/gpt-researcher",
+      "url": "https://github.com/assafelovic/gpt-researcher",
+      "stars": 31078,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "어떤 LLM으로도 딥리서치를 수행하는 자율 에이전트.",
+      "description": "An autonomous agent that conducts deep research on any data using any LLM providers"
+    },
+    "browser-use/browser-use": {
+      "full_name": "browser-use/browser-use",
+      "url": "https://github.com/browser-use/browser-use",
+      "stars": 122848,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "오픈소스 브라우저 에이전트 인프라.",
+      "description": "Browser Use: open source browser agent infrastructure"
+    },
+    "cnighswonger/claude-code-cache-fix": {
+      "full_name": "cnighswonger/claude-code-cache-fix",
+      "url": "https://github.com/cnighswonger/claude-code-cache-fix",
+      "stars": 449,
+      "language": "JavaScript",
+      "license": "NOASSERTION",
+      "purpose": "세션 재개 시 프롬프트 캐시 회귀로 최대 20배 비용이 늘어나는 문제를 고치는 패치.",
+      "description": "Fixes prompt cache regression in Claude Code that causes up to 20x cost increase on resumed sessions"
+    },
+    "codecrafters-io/build-your-own-x": {
+      "full_name": "codecrafters-io/build-your-own-x",
+      "url": "https://github.com/codecrafters-io/build-your-own-x",
+      "stars": 567649,
+      "language": "Markdown",
+      "license": null,
+      "purpose": "좋아하는 기술을 직접 다시 만들어 보며 배우는 튜토리얼 모음.",
+      "description": "Master programming by recreating your favorite technologies from scratch."
+    },
+    "comet-ml/opik": {
+      "full_name": "comet-ml/opik",
+      "url": "https://github.com/comet-ml/opik",
+      "stars": 23572,
+      "language": "Java",
+      "license": "Apache-2.0",
+      "purpose": "LLM·RAG·에이전트 워크플로의 추적·평가·모니터링 플랫폼.",
+      "description": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards."
+    },
+    "datalab-to/marker": {
+      "full_name": "datalab-to/marker",
+      "url": "https://github.com/datalab-to/marker",
+      "stars": 41191,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "PDF를 markdown+JSON으로 빠르게 변환.",
+      "description": "Convert PDF to markdown + JSON quickly with high accuracy"
+    },
+    "docling-project/docling": {
+      "full_name": "docling-project/docling",
+      "url": "https://github.com/docling-project/docling",
+      "stars": 71502,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "문서를 생성형 AI용 데이터로 변환하는 라이브러리.",
+      "description": "Get your documents ready for gen AI"
+    },
+    "dream-num/univer": {
+      "full_name": "dream-num/univer",
+      "url": "https://github.com/dream-num/univer",
+      "stars": 32548,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "편집·계산·협업을 붙이는 오피스 SDK.",
+      "description": "Build your own AI office with Univer Office SDK. Bring editing, calculation, collaboration, and file processing into your product for people and AI agents. Built on an extensible open-source core."
+    },
+    "dzhng/deep-research": {
+      "full_name": "dzhng/deep-research",
+      "url": "https://github.com/dzhng/deep-research",
+      "stars": 19967,
+      "language": "TypeScript",
+      "license": "MIT",
+      "purpose": "검색·스크래핑·LLM을 조합한 가장 단순한 딥리서치 구현.",
+      "description": "An AI-powered research assistant that performs iterative, deep research on any topic by combining search engines, web scraping, and large language models.  The goal of this repo is to provide the simplest implementation of a deep research agent - e.g. an agent that can refine its research direction overtime and deep dive into a topic."
+    },
+    "exceljs/exceljs": {
+      "full_name": "exceljs/exceljs",
+      "url": "https://github.com/exceljs/exceljs",
+      "stars": 15530,
+      "language": "JavaScript",
+      "license": "MIT",
+      "purpose": "Excel 워크북 생성·수정 JS 라이브러리.",
+      "description": "Excel Workbook Manager"
+    },
+    "facebookresearch/audiocraft": {
+      "full_name": "facebookresearch/audiocraft",
+      "url": "https://github.com/facebookresearch/audiocraft",
+      "stars": 24002,
+      "language": "Jupyter Notebook",
+      "license": "MIT",
+      "purpose": "MusicGen·EnCodec을 포함한 딥러닝 오디오 생성 라이브러리.",
+      "description": "Audiocraft is a library for audio processing and generation with deep learning. It features the state-of-the-art EnCodec audio compressor / tokenizer, along with MusicGen, a simple and controllable music generation LM with textual and melodic conditioning."
+    },
+    "firecrawl/firecrawl": {
+      "full_name": "firecrawl/firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "stars": 217325,
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "purpose": "에이전트를 웹에 연결하는 지식 인프라(크롤·검색).",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else."
+    },
+    "freeCodeCamp/freeCodeCamp": {
+      "full_name": "freeCodeCamp/freeCodeCamp",
+      "url": "https://github.com/freeCodeCamp/freeCodeCamp",
+      "stars": 459965,
+      "language": "TypeScript",
+      "license": "BSD-3-Clause",
+      "purpose": "무료 프로그래밍 학습 커리큘럼과 코드베이스.",
+      "description": "freeCodeCamp.org's open-source codebase and curriculum. Learn math, programming, and computer science for free."
+    },
+    "gcui-art/suno-api": {
+      "full_name": "gcui-art/suno-api",
+      "url": "https://github.com/gcui-art/suno-api",
+      "stars": 3325,
+      "language": "TypeScript",
+      "license": "LGPL-3.0",
+      "purpose": "suno.ai 음악 생성을 API로 호출해 에이전트에 붙이는 도구.",
+      "description": "Use API to call the music generation AI of suno.ai, and easily integrate it into agents like GPTs."
+    },
+    "genmoai/mochi": {
+      "full_name": "genmoai/mochi",
+      "url": "https://github.com/genmoai/mochi",
+      "stars": 3774,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "Genmo의 오픈소스 영상 생성 모델.",
+      "description": "The best OSS video generation models, created by Genmo"
+    },
+    "ggml-org/llama.cpp": {
+      "full_name": "ggml-org/llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "stars": 137734,
+      "language": "C++",
+      "license": "MIT",
+      "purpose": "C/C++로 LLM을 추론하는 엔진. 양자화 GGUF 모델의 기본 경로.",
+      "description": "LLM inference in C/C++"
+    },
+    "ghuntley/underclass": {
+      "full_name": "ghuntley/underclass",
+      "url": "https://github.com/ghuntley/underclass",
+      "stars": 304,
+      "language": "Rust",
+      "license": "MIT",
+      "purpose": "세션을 한 계정에 고정해 프롬프트 캐시를 따뜻하게 유지하는 OpenAI 호환 풀링 프록시.",
+      "description": "underclass: an OpenAI-compatible pooling proxy that pins sessions to one account (prompt cache stays warm), cools quota-exhausted subscriptions until their window resets, and fails fast with the earliest Retry-After when the whole pool is dry."
+    },
+    "github/awesome-copilot": {
+      "full_name": "github/awesome-copilot",
+      "url": "https://github.com/github/awesome-copilot",
+      "stars": 41866,
+      "language": "JavaScript",
+      "license": "MIT",
+      "purpose": "Copilot용 인스트럭션·에이전트·스킬 모음.",
+      "description": "Community-contributed instructions, agents, skills, and configurations to help you make the most of GitHub Copilot."
+    },
+    "haidrrrry/claude-remotion-skill": {
+      "full_name": "haidrrrry/claude-remotion-skill",
+      "url": "https://github.com/haidrrrry/claude-remotion-skill",
+      "stars": 1588,
+      "language": "TypeScript",
+      "license": "MIT",
+      "purpose": "Remotion으로 모션 그래픽 영상을 만들고 편집하는 Claude 에이전트 스킬.",
+      "description": "Open-source Claude agent skill that teaches Claude Code, Claude Desktop & Claude AI to create and edit professional motion graphics videos with Remotion. AI video editing, B-roll, captions, sound design — from one prompt."
+    },
+    "haziqahmedqasmi/PeakCut": {
+      "full_name": "haziqahmedqasmi/PeakCut",
+      "url": "https://github.com/haziqahmedqasmi/PeakCut",
+      "stars": 2214,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "긴 영상·라이브 스트림을 캡션 달린 9:16 클립으로.",
+      "description": "AI clipping for long videos and live streams: captioned 9:16 clips for Shorts, Reels and TikTok. Self-hosted with your own AI key, or the full version at peakcut.live."
+    },
+    "headroomlabs-ai/headroom": {
+      "full_name": "headroomlabs-ai/headroom",
+      "url": "https://github.com/headroomlabs-ai/headroom",
+      "stars": 81583,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "도구 출력·로그·파일·RAG 청크를 LLM 전달 전에 압축. 코딩 에이전트 20%, JSON 60~95% 절감 주장.",
+      "description": "Compress tool outputs, logs, files, and RAG chunks before they reach the LLM. 20% fewer tokens for coding agents, 60-95% fewer tokens for JSON, same answers. Library, proxy, MCP server."
+    },
+    "huggingface/diffusers": {
+      "full_name": "huggingface/diffusers",
+      "url": "https://github.com/huggingface/diffusers",
+      "stars": 35037,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "이미지·영상·오디오 확산 모델을 PyTorch로 돌리는 표준 라이브러리.",
+      "description": "🤗 Diffusers: State-of-the-art diffusion models for image, video, and audio generation in PyTorch."
+    },
+    "iOfficeAI/OfficeCLI": {
+      "full_name": "iOfficeAI/OfficeCLI",
+      "url": "https://github.com/iOfficeAI/OfficeCLI",
+      "stars": 33790,
+      "language": "C#",
+      "license": "Apache-2.0",
+      "purpose": "AI 에이전트가 읽고 편집하고 자동화하도록 만든 Office CLI.",
+      "description": "OfficeCLI is the first and best Office suite  purpose-built for AI agents to read, edit, and automate Word, Excel, and PowerPoint files. Free, open-source, single binary, no Office installation required."
+    },
+    "invoke-ai/InvokeAI": {
+      "full_name": "invoke-ai/InvokeAI",
+      "url": "https://github.com/invoke-ai/InvokeAI",
+      "stars": 29244,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "이미지·영상 생성 모델을 쓰는 크리에이티브 엔진.",
+      "description": "Invoke is a leading creative engine that uses image and video generation models to empower professionals, artists, and enthusiasts to generate and create visual media using the latest AI-driven technologies. The solution offers an industry-leading application interface, and serves as the foundation for multiple commercial products."
+    },
+    "jia-gao/leanctx": {
+      "full_name": "jia-gao/leanctx",
+      "url": "https://github.com/jia-gao/leanctx",
+      "stars": 325,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "코드 변경 없이 붙이는 프로덕션 프롬프트 압축 SDK(LLMLingua-2 기반, 40~60% 절감 주장).",
+      "description": "Drop-in prompt compression for production LLM apps. Cut your token bill 40-60% without changing your code. Python SDK, LLMLingua-2, MIT."
+    },
+    "jina-ai/reader": {
+      "full_name": "jina-ai/reader",
+      "url": "https://github.com/jina-ai/reader",
+      "stars": 12312,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "URL을 LLM 친화 입력으로 바꾸는 리더(r.jina.ai).",
+      "description": "Convert any URL to an LLM-friendly input with a simple prefix https://r.jina.ai/"
+    },
+    "k4yt3x/video2x": {
+      "full_name": "k4yt3x/video2x",
+      "url": "https://github.com/k4yt3x/video2x",
+      "stars": 23002,
+      "language": "C++",
+      "license": "AGPL-3.0",
+      "purpose": "머신러닝 기반 영상 초해상도·프레임 보간.",
+      "description": "A machine learning-based video super resolution and frame interpolation framework. Est. Hack the Valley II, 2018."
+    },
+    "karanb192/cache-tax": {
+      "full_name": "karanb192/cache-tax",
+      "url": "https://github.com/karanb192/cache-tax",
+      "stars": 492,
+      "language": "TypeScript",
+      "license": "MIT",
+      "purpose": "Claude Code의 프롬프트 캐시를 쉬는 동안 따뜻하게 유지하고, 차가운 전송 전 예상 비용을 보여줌.",
+      "description": "Keep Claude Code’s prompt cache warm during breaks and show the estimated cost before a cold send."
+    },
+    "karlstav/cava": {
+      "full_name": "karlstav/cava",
+      "url": "https://github.com/karlstav/cava",
+      "stars": 6577,
+      "language": "C",
+      "license": "MIT",
+      "purpose": "크로스플랫폼 오디오 비주얼라이저.",
+      "description": "Cross-platform Audio Visualizer"
+    },
+    "katanemo/plano": {
+      "full_name": "katanemo/plano",
+      "url": "https://github.com/katanemo/plano",
+      "stars": 7133,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "purpose": "에이전트 앱용 AI 네이티브 프록시. 스마트 LLM 라우팅·관측·오케스트레이션·가드레일.",
+      "description": "Plano is an AI-native proxy server and data plane for agentic apps. Smart LLM routing, observability, agent orchestration, and guardrails so you stay focused on your agents core logic."
+    },
+    "khoj-ai/khoj": {
+      "full_name": "khoj-ai/khoj",
+      "url": "https://github.com/khoj-ai/khoj",
+      "stars": 38366,
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "purpose": "웹·내 문서에서 답을 찾는 셀프호스팅 AI 세컨드 브레인.",
+      "description": "Your AI second brain. Self-hostable. Get answers from the web or your docs. Build custom agents, schedule automations, do deep research. Turn any online or local LLM into your personal, autonomous AI (gpt, claude, gemini, llama, qwen, mistral). Get started - free."
+    },
+    "langchain-ai/langchain": {
+      "full_name": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain",
+      "stars": 150439,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "에이전트 엔지니어링 플랫폼.",
+      "description": "The agent engineering platform."
+    },
+    "langfuse/langfuse": {
+      "full_name": "langfuse/langfuse",
+      "url": "https://github.com/langfuse/langfuse",
+      "stars": 38259,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "purpose": "AI 게이트웨이·에이전트 관측·평가·프롬프트 관리를 한곳에 모은 오픈소스 AI 엔지니어링 플랫폼.",
+      "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud."
+    },
+    "lm-sys/RouteLLM": {
+      "full_name": "lm-sys/RouteLLM",
+      "url": "https://github.com/lm-sys/RouteLLM",
+      "stars": 5749,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "품질을 크게 잃지 않고 LLM 비용을 줄이는 라우터 프레임워크(서빙·평가).",
+      "description": "A framework for serving and evaluating LLM routers - save LLM costs without compromising quality"
+    },
+    "maximhq/bifrost": {
+      "full_name": "maximhq/bifrost",
+      "url": "https://github.com/maximhq/bifrost",
+      "stars": 10226,
+      "language": "Go",
+      "license": "Apache-2.0",
+      "purpose": "LLM·MCP·에이전트 게이트웨이. 장애 조치·부하 분산·시맨틱 캐싱·예산 관리.",
+      "description": "Open-source, high-performance AI gateway that works as your LLM gateway, MCP gateway and agent gateway. One OpenAI-compatible API for 10,000+ models, with failover, load balancing, semantic caching, virtual keys, budgets and MCP Code Mode. Works with any SDK or agent and adds under 200µs of overhead at 5k RPS."
+    },
+    "microsoft/LLMLingua": {
+      "full_name": "microsoft/LLMLingua",
+      "url": "https://github.com/microsoft/LLMLingua",
+      "stars": 6962,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "프롬프트와 KV 캐시를 압축해 추론을 빠르게 하고 핵심 정보 인지를 높이는 Microsoft 연구 도구.",
+      "description": "[EMNLP'23, ACL'24] To speed up LLMs' inference and enhance LLM's perceive of key information, compress the prompt and KV-Cache, which achieves up to 20x compression with minimal performance loss. "
+    },
+    "microsoft/TokenEconomizer": {
+      "full_name": "microsoft/TokenEconomizer",
+      "url": "https://github.com/microsoft/TokenEconomizer",
+      "stars": 8411,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "코딩 에이전트의 블랙박스 비용을 경험 기반으로 제어.",
+      "description": "Experience-Driven Black-Box Cost Control for Coding Agents"
+    },
+    "microsoft/playwright": {
+      "full_name": "microsoft/playwright",
+      "url": "https://github.com/microsoft/playwright",
+      "stars": 101913,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "Chromium·Firefox·WebKit을 하나의 API로 테스트·자동화.",
+      "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. "
+    },
+    "modelscope/FunClip": {
+      "full_name": "modelscope/FunClip",
+      "url": "https://github.com/modelscope/FunClip",
+      "stars": 6675,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "FunASR 기반 영상 전사·자막 생성·LLM 클리핑 도구.",
+      "description": "FunASR-powered video transcription, subtitle generation, and LLM-assisted clipping tool with a local Gradio UI."
+    },
+    "multimodal-art-projection/YuE": {
+      "full_name": "multimodal-art-projection/YuE",
+      "url": "https://github.com/multimodal-art-projection/YuE",
+      "stars": 13887,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "상징적 계획·제로샷 커버·에이전트형 음악 편집을 지원하는 음악 생성 모델.",
+      "description": "YuE2: frontier music generation with symbolic planning, zero-shot covers, and agentic music editing."
+    },
+    "mutonby/openshorts": {
+      "full_name": "mutonby/openshorts",
+      "url": "https://github.com/mutonby/openshorts",
+      "stars": 10294,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "긴 영상을 AI 장면 감지·얼굴 추적·자막으로 9:16 쇼츠로.",
+      "description": "Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment detection, face tracking, subtitles and dubbing. Self-host free with Docker (MIT), or use the cloud with GPU speed from $12/mo. MCP server and API for AI agents."
+    },
+    "nilbuild/developer-roadmap": {
+      "full_name": "nilbuild/developer-roadmap",
+      "url": "https://github.com/nilbuild/developer-roadmap",
+      "stars": 373367,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "purpose": "개발자 커리어별 로드맵·학습 가이드(구 kamranahmedse/developer-roadmap).",
+      "description": "Interactive roadmaps, guides and other educational content to help developers grow in their careers."
+    },
+    "nomic-ai/gpt4all": {
+      "full_name": "nomic-ai/gpt4all",
+      "url": "https://github.com/nomic-ai/gpt4all",
+      "stars": 77334,
+      "language": "C++",
+      "license": "MIT",
+      "purpose": "어떤 기기에서든 로컬 LLM을 실행하는 데스크톱 앱·생태계.",
+      "description": "GPT4All: Run Local LLMs on Any Device. Open-source and available for commercial use."
+    },
+    "obra/superpowers": {
+      "full_name": "obra/superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "stars": 333436,
+      "language": "Shell",
+      "license": "MIT",
+      "purpose": "에이전트 스킬 프레임워크·소프트웨어 개발 방법론.",
+      "description": "An agentic skills framework & software development methodology that works."
+    },
+    "ocrmypdf/OCRmyPDF": {
+      "full_name": "ocrmypdf/OCRmyPDF",
+      "url": "https://github.com/ocrmypdf/OCRmyPDF",
+      "stars": 35473,
+      "language": "Python",
+      "license": "MPL-2.0",
+      "purpose": "스캔 PDF에 검색 가능한 OCR 텍스트 층 추가.",
+      "description": "OCRmyPDF adds an OCR text layer to scanned PDF files, allowing them to be searched"
+    },
+    "ojuschugh1/sqz": {
+      "full_name": "ojuschugh1/sqz",
+      "url": "https://github.com/ojuschugh1/sqz",
+      "stars": 680,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "purpose": "코딩 에이전트 도구 출력을 모델에 들어가기 전에 압축하고 중복을 13토큰 참조로 접는 Rust 도구.",
+      "description": "Context compression for AI coding agents: compresses tool output before it enters the model, dedups repeats to 13-token refs. Claude Code, Cursor, Codex, Kiro, Zed, any MCP client. Rust, zero LLM calls."
+    },
+    "ollama/ollama": {
+      "full_name": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama",
+      "stars": 189290,
+      "language": "Go",
+      "license": "MIT",
+      "purpose": "로컬에서 모델을 받아 실행하는 런타임.",
+      "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models."
+    },
+    "oobabooga/textgen": {
+      "full_name": "oobabooga/textgen",
+      "url": "https://github.com/oobabooga/textgen",
+      "stars": 47755,
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "purpose": "로컬 LLM용 데스크톱 앱. 텍스트·비전·도구 호출, OpenAI/Anthropic 호환 API.",
+      "description": "Open-source desktop app for local LLMs. Text, vision, tool-calling, OpenAI/Anthropic-compatible API. 100% private."
+    },
+    "opendatalab/MinerU": {
+      "full_name": "opendatalab/MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "stars": 84773,
+      "language": "Python",
+      "license": "NOASSERTION",
+      "purpose": "PDF·오피스 문서를 LLM용 markdown/JSON으로 변환.",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows."
+    },
+    "opendataloader-project/opendataloader-pdf": {
+      "full_name": "opendataloader-project/opendataloader-pdf",
+      "url": "https://github.com/opendataloader-project/opendataloader-pdf",
+      "stars": 30387,
+      "language": "Java",
+      "license": "Apache-2.0",
+      "purpose": "AI용 PDF 파서·접근성 자동화(Java).",
+      "description": "PDF Parser for AI-ready data. Automate PDF accessibility. Open-source."
+    },
+    "philz1337x/clarity-upscaler": {
+      "full_name": "philz1337x/clarity-upscaler",
+      "url": "https://github.com/philz1337x/clarity-upscaler",
+      "stars": 5185,
+      "language": "Python",
+      "license": "AGPL-3.0",
+      "purpose": "AI 이미지 업스케일·보정 도구(오픈소스 Magnific 대안).",
+      "description": "Clarity AI | AI Image Upscaler & Enhancer - free and open-source Magnific Alternative"
+    },
+    "public-apis/public-apis": {
+      "full_name": "public-apis/public-apis",
+      "url": "https://github.com/public-apis/public-apis",
+      "stars": 503164,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "무료 공개 API 목록. 사이드 프로젝트·에이전트의 데이터 소스 찾기.",
+      "description": "A collective list of free APIs"
+    },
+    "puppeteer/puppeteer": {
+      "full_name": "puppeteer/puppeteer",
+      "url": "https://github.com/puppeteer/puppeteer",
+      "stars": 95947,
+      "language": "TypeScript",
+      "license": "Apache-2.0",
+      "purpose": "Chrome·Firefox용 JS API.",
+      "description": "JavaScript API for Chrome and Firefox"
+    },
+    "python-openxml/python-docx": {
+      "full_name": "python-openxml/python-docx",
+      "url": "https://github.com/python-openxml/python-docx",
+      "stars": 5784,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "Python으로 Word 문서 생성·수정.",
+      "description": "Create and modify Word documents with Python"
+    },
+    "qdrant/qdrant": {
+      "full_name": "qdrant/qdrant",
+      "url": "https://github.com/qdrant/qdrant",
+      "stars": 35901,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "purpose": "대규모 벡터 검색 엔진.",
+      "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/"
+    },
+    "ranxianglei/billion-context": {
+      "full_name": "ranxianglei/billion-context",
+      "url": "https://github.com/ranxianglei/billion-context",
+      "stars": 9095,
+      "language": "TypeScript",
+      "license": "NOASSERTION",
+      "purpose": "수십억 토큰 세션과 작은 컨텍스트 창을 위한 컨텍스트 압축 플러그인.",
+      "description": "A context-compression plugin for month-long single sessions (billions of tokens)  and small context windows (a 100K context is enough), billion-context is all you need ."
+    },
+    "rtk-ai/rtk": {
+      "full_name": "rtk-ai/rtk",
+      "url": "https://github.com/rtk-ai/rtk",
+      "stars": 88913,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "purpose": "일반 개발 명령에서 LLM 토큰 소비를 60~90% 줄이는 CLI 프록시. Rust 단일 바이너리.",
+      "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies"
+    },
+    "run-llama/llama_index": {
+      "full_name": "run-llama/llama_index",
+      "url": "https://github.com/run-llama/llama_index",
+      "stars": 53155,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "AI용 문서 처리 플랫폼.",
+      "description": "LlamaIndex is the document processing platform for AI"
+    },
+    "scherroman/mugen": {
+      "full_name": "scherroman/mugen",
+      "url": "https://github.com/scherroman/mugen",
+      "stars": 247,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "리듬 기반 커맨드라인 뮤직비디오 생성기.",
+      "description": "A command-line music video generator based on rhythm"
+    },
+    "sgl-project/sglang": {
+      "full_name": "sgl-project/sglang",
+      "url": "https://github.com/sgl-project/sglang",
+      "stars": 39452,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "LLM·멀티모달 모델용 고성능 서빙 프레임워크.",
+      "description": "SGLang is a high-performance serving framework for large language models and multimodal models."
+    },
+    "sindresorhus/awesome": {
+      "full_name": "sindresorhus/awesome",
+      "url": "https://github.com/sindresorhus/awesome",
+      "stars": 548179,
+      "language": null,
+      "license": "CC0-1.0",
+      "purpose": "주제별 awesome 리스트의 출발점. 분야별 도구를 훑을 때.",
+      "description": "😎 Awesome lists about all kinds of interesting topics [NOTE: Pull requests are temporarily disabled until I have a chance to catch up with the existing ones]"
+    },
+    "snchimata/tokenfold": {
+      "full_name": "snchimata/tokenfold",
+      "url": "https://github.com/snchimata/tokenfold",
+      "stars": 636,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "purpose": "스키마와 로그를 되돌릴 수 있게 압축하는 프라이빗·프로바이더 중립 컨텍스트 압축.",
+      "description": "Private, provider-neutral context compression for LLMs. Reversibly compress schemas and logs inside your perimeter with zero third-party calls."
+    },
+    "stanford-oval/storm": {
+      "full_name": "stanford-oval/storm",
+      "url": "https://github.com/stanford-oval/storm",
+      "stars": 32014,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "주제를 조사해 인용이 붙은 장문 보고서를 쓰는 지식 큐레이션 시스템.",
+      "description": "An LLM-powered knowledge curation system that researches a topic and generates a full-length report with citations."
+    },
+    "tesseract-ocr/tesseract": {
+      "full_name": "tesseract-ocr/tesseract",
+      "url": "https://github.com/tesseract-ocr/tesseract",
+      "stars": 77798,
+      "language": "C++",
+      "license": "Apache-2.0",
+      "purpose": "오픈소스 OCR 엔진.",
+      "description": "Tesseract Open Source OCR Engine (main repository)"
+    },
+    "tlecomte/friture": {
+      "full_name": "tlecomte/friture",
+      "url": "https://github.com/tlecomte/friture",
+      "stars": 1143,
+      "language": "Python",
+      "license": "GPL-3.0",
+      "purpose": "실시간 스펙트럼·스펙트로그램 시각화.",
+      "description": "Real-time audio visualizations (spectrum, spectrogram, etc.)"
+    },
+    "torvalds/linux": {
+      "full_name": "torvalds/linux",
+      "url": "https://github.com/torvalds/linux",
+      "stars": 257280,
+      "language": "C",
+      "license": "NOASSERTION",
+      "purpose": "리눅스 커널 소스 트리.",
+      "description": "Linux kernel source tree"
+    },
+    "traceloop/openllmetry": {
+      "full_name": "traceloop/openllmetry",
+      "url": "https://github.com/traceloop/openllmetry",
+      "stars": 7568,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "OpenTelemetry 기반 GenAI/LLM 애플리케이션 관측.",
+      "description": "Open-source observability for your GenAI or LLM application, based on OpenTelemetry"
+    },
+    "unclecode/crawl4ai": {
+      "full_name": "unclecode/crawl4ai",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "stars": 88550,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "AI 에이전트용 웹 크롤링·추출·검색 API(셀프호스팅 가능).",
+      "description": "Official Crawl4AI Cloud: a hosted web scraping, extraction, and search API for AI agents. Free API key, 1,000 credits a month, no card. Fully open source: this repo is the Apache-2.0 crawler that powers it, and you can self-host it."
+    },
+    "upscayl/upscayl": {
+      "full_name": "upscayl/upscayl",
+      "url": "https://github.com/upscayl/upscayl",
+      "stars": 53752,
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "purpose": "Linux/macOS/Windows용 무료 오픈소스 AI 이미지 업스케일러.",
+      "description": "🆙 Upscayl - #1 Free and Open Source AI Image Upscaler for Linux, MacOS and Windows."
+    },
+    "vercel-labs/agent-browser": {
+      "full_name": "vercel-labs/agent-browser",
+      "url": "https://github.com/vercel-labs/agent-browser",
+      "stars": 55679,
+      "language": "Rust",
+      "license": "Apache-2.0",
+      "purpose": "AI 에이전트용 브라우저 자동화 CLI.",
+      "description": "Browser automation CLI for AI agents"
+    },
+    "vllm-project/vllm": {
+      "full_name": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm",
+      "stars": 98283,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "고처리량·저메모리 LLM 추론·서빙 엔진. 배치 처리의 표준.",
+      "description": "A high-throughput and memory-efficient inference and serving engine for LLMs"
+    },
+    "willianjusten/awesome-audio-visualization": {
+      "full_name": "willianjusten/awesome-audio-visualization",
+      "url": "https://github.com/willianjusten/awesome-audio-visualization",
+      "stars": 5121,
+      "language": "Shell",
+      "license": null,
+      "purpose": "오디오 시각화 자료 큐레이션.",
+      "description": "A curated list about Audio Visualization."
+    },
+    "wshobson/agents": {
+      "full_name": "wshobson/agents",
+      "url": "https://github.com/wshobson/agents",
+      "stars": 43253,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "Claude Code·Codex·Cursor 등에서 쓰는 플러그인·에이전트·스킬.",
+      "description": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals."
+    },
+    "zai-org/CogVideo": {
+      "full_name": "zai-org/CogVideo",
+      "url": "https://github.com/zai-org/CogVideo",
+      "stars": 13250,
+      "language": "Python",
+      "license": "Apache-2.0",
+      "purpose": "텍스트·이미지→영상 생성(CogVideoX/CogVideo).",
+      "description": "text and image to video generation: CogVideoX (2024) and CogVideo (ICLR 2023)"
+    },
+    "zhouxiaoka/autoclip": {
+      "full_name": "zhouxiaoka/autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "stars": 22416,
+      "language": "Python",
+      "license": "MIT",
+      "purpose": "로컬 우선 오픈소스 OpusClip 대안. AI 클리핑·MCP 서버.",
+      "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。"
+    }
+  },
+  "repository_count": 111
+}
