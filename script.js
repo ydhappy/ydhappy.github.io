@@ -159,10 +159,12 @@ function getRepositoryType(repository) {
   if (/\b(prompt|context|token)[ -]?(compression|optimization|optimisation)|\b(prompt cache|llm cost|cost tracking|token optimization)\b|\bcompress(es|ed)? (tool outputs|logs|files|rag chunks)\b/.test(text)) return "토큰·비용 최적화";
   if (hasTopic("llm-router", "ai-gateway", "llm-gateway") || /\b(llm router|model routing|ai gateway|llm gateway)\b/.test(text)) return "모델 라우팅·게이트웨이";
   if (hasTopic("ocr", "pdf", "document-parsing") || /\b(ocr|pdf parser|pdf to markdown|document parsing)\b/.test(text)) return "OCR·PDF";
-  if (hasTopic("docx", "xlsx", "pptx", "office") || /\b(docx|xlsx|pptx|office document|office suite|spreadsheet|word document)\b/.test(text)) return "문서·오피스";
+  if (hasTopic("docx", "xlsx", "pptx") || /\b(docx|xlsx|pptx|office document|office suite|spreadsheet|word document)\b/.test(text)) return "문서·오피스";
   if (hasTopic("web-scraping", "crawler", "deep-research") || /\b(web scraping|crawler|crawl4ai|deep research|research agent)\b/.test(text)) return "리서치·크롤링";
   if (hasTopic("browser-automation", "playwright", "selenium") || /\b(browser automation|playwright|selenium|puppeteer|browser agent)\b/.test(text)) return "브라우저 자동화";
   if (hasTopic("agent-skills", "claude-skills", "claude-code") || /\b(agent skills?|claude code|subagents?)\b/.test(text)) return "에이전트 스킬";
+  if (hasTopic("awesome-list", "awesome", "curated-list", "roadmap", "education", "learning") || /\b(awesome lists?|curated list|programming books|curriculum|roadmap|learning resources|self-taught education|cheatsheets?|book series|algorithms and data structures)\b/.test(text)) return "학습·큐레이션";
+  if (/\b(linux kernel|kernel source tree|operating system kernel)\b/.test(text)) return "시스템";
   if (hasTopic("music-visualizer", "audio-visualizer") || /\b(music visuali[sz]er|audio visuali[sz]er)\b/.test(text)) return "음악 시각화";
   if (hasTopic("text-to-video", "video-generation") || /\b(text.to.video|video generation|video diffusion|image.to.video)\b/.test(text)) return "AI 영상 생성";
   if (hasTopic("image-generation", "text-to-image", "stable-diffusion") || /\b(image generation|text.to.image|stable diffusion)\b/.test(text)) return "AI 이미지 생성";
