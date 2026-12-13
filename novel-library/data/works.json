@@ -2670,5 +2670,779 @@
    "mark": "강화의 신",
    "hue": 206
   }
+ },
+ {
+  "slug": "future-genius",
+  "title": "천 년 뒤의 룸메이트",
+  "game": "검과 별의 연대기",
+  "total": 180,
+  "volumes": [
+   {
+    "volume": 1,
+    "chapters": [
+     {
+      "number": 1,
+      "title": "마지막 밤의 꿈"
+     },
+     {
+      "number": 2,
+      "title": "하얀 방"
+     },
+     {
+      "number": 3,
+      "title": "천 년 뒤의 천재"
+     },
+     {
+      "number": 4,
+      "title": "에이전트 서버"
+     },
+     {
+      "number": 5,
+      "title": "빛이 지운 이름"
+     },
+     {
+      "number": 6,
+      "title": "분식집의 겨울"
+     },
+     {
+      "number": 7,
+      "title": "입학 준비"
+     },
+     {
+      "number": 8,
+      "title": "봄의 문턱"
+     },
+     {
+      "number": 9,
+      "title": "기숙사 복도"
+     },
+     {
+      "number": 10,
+      "title": "오랜만이야"
+     },
+     {
+      "number": 11,
+      "title": "룸메이트의 짐"
+     },
+     {
+      "number": 12,
+      "title": "미래의 PC"
+     },
+     {
+      "number": 13,
+      "title": "첫 부팅"
+     },
+     {
+      "number": 14,
+      "title": "에이전트에게 묻다"
+     },
+     {
+      "number": 15,
+      "title": "프리서버를 만들자"
+     },
+     {
+      "number": 16,
+      "title": "몇 글자의 주문"
+     },
+     {
+      "number": 17,
+      "title": "혼자 노는 왕국"
+     },
+     {
+      "number": 18,
+      "title": "박재민이 본 화면"
+     },
+     {
+      "number": 19,
+      "title": "최수아의 계산"
+     },
+     {
+      "number": 20,
+      "title": "기숙사 복도 소문"
+     },
+     {
+      "number": 21,
+      "title": "첫 접속자 스무 명"
+     },
+     {
+      "number": 22,
+      "title": "규칙을 정하는 밤"
+     },
+     {
+      "number": 23,
+      "title": "버그와 사과"
+     },
+     {
+      "number": 24,
+      "title": "첫 길드와 첫 축제"
+     },
+     {
+      "number": 25,
+      "title": "오십 명의 밤"
+     },
+     {
+      "number": 26,
+      "title": "후원의 봉투"
+     },
+     {
+      "number": 27,
+      "title": "수아의 장부"
+     },
+     {
+      "number": 28,
+      "title": "백 명의 마을"
+     },
+     {
+      "number": 29,
+      "title": "돈이 일하게 하려면"
+     },
+     {
+      "number": 30,
+      "title": "계좌를 열기로"
+     }
+    ]
+   },
+   {
+    "volume": 2,
+    "chapters": [
+     {
+      "number": 31,
+      "title": "통장보다 먼저 정한 것"
+     },
+     {
+      "number": 32,
+      "title": "동접 천 명을 넘는 밤"
+     },
+     {
+      "number": 33,
+      "title": "운영자라는 이름의 방패"
+     },
+     {
+      "number": 34,
+      "title": "공지 한 장의 무게"
+     },
+     {
+      "number": 35,
+      "title": "첫 매수 버튼"
+     },
+     {
+      "number": 36,
+      "title": "오르는 날의 함정"
+     },
+     {
+      "number": 37,
+      "title": "떨어지는 날의 약속"
+     },
+     {
+      "number": 38,
+      "title": "재민의 소문, 수아의 장부"
+     },
+     {
+      "number": 39,
+      "title": "세금까지 계산해야 돈이다"
+     },
+     {
+      "number": 40,
+      "title": "정민호의 새벽 근무표"
+     },
+     {
+      "number": 41,
+      "title": "두 번째 종목은 왜 사지 않는가"
+     },
+     {
+      "number": 42,
+      "title": "일억이라는 숫자"
+     },
+     {
+      "number": 43,
+      "title": "서버가 멈춘 토요일"
+     },
+     {
+      "number": 44,
+      "title": "땅을 사자는 말"
+     },
+     {
+      "number": 45,
+      "title": "일만 평을 보러 가는 길"
+     },
+     {
+      "number": 46,
+      "title": "세 곳의 땅"
+     },
+     {
+      "number": 47,
+      "title": "평당 이십일만 원"
+     },
+     {
+      "number": 48,
+      "title": "등기부와 토지이용계획"
+     },
+     {
+      "number": 49,
+      "title": "십칠만 오천 원의 결정"
+     },
+     {
+      "number": 50,
+      "title": "잔금과 등기"
+     },
+     {
+      "number": 51,
+      "title": "분식집에서 드리는 말씀"
+     },
+     {
+      "number": 52,
+      "title": "전력, 건물의 심장"
+     },
+     {
+      "number": 53,
+      "title": "차가운 공기의 길"
+     },
+     {
+      "number": 54,
+      "title": "문과 벽, 그리고 눈"
+     },
+     {
+      "number": 55,
+      "title": "인허가의 산"
+     },
+     {
+      "number": 56,
+      "title": "시공사를 고르는 법"
+     },
+     {
+      "number": 57,
+      "title": "착공 준비"
+     },
+     {
+      "number": 58,
+      "title": "부모님의 현장 방문"
+     },
+     {
+      "number": 59,
+      "title": "기공식 전날 밤"
+     },
+     {
+      "number": 60,
+      "title": "첫 삽"
+     }
+    ]
+   },
+   {
+    "volume": 3,
+    "chapters": [
+     {
+      "number": 61,
+      "title": "준공 도장이 찍히던 날"
+     },
+     {
+      "number": 62,
+      "title": "새벽이라는 이름으로 문을 열다"
+     },
+     {
+      "number": 63,
+      "title": "보안을 맡을 사람, 리아"
+     },
+     {
+      "number": 64,
+      "title": "리아가 지키던 밤들"
+     },
+     {
+      "number": 65,
+      "title": "전기와 냉각의 사나이, 카이"
+     },
+     {
+      "number": 66,
+      "title": "카이가 건너온 여름"
+     },
+     {
+      "number": 67,
+      "title": "의무실을 맡을 사람, 세린"
+     },
+     {
+      "number": 68,
+      "title": "세린이 건너온 병동"
+     },
+     {
+      "number": 69,
+      "title": "물건의 흐름을 보는 사람, 준"
+     },
+     {
+      "number": 70,
+      "title": "준이 건너온 길"
+     },
+     {
+      "number": 71,
+      "title": "말과 배움을 맡을 사람, 미라"
+     },
+     {
+      "number": 72,
+      "title": "미라가 건너온 언어"
+     },
+     {
+      "number": 73,
+      "title": "첫 여름의 운영 일지"
+     },
+     {
+      "number": 74,
+      "title": "가장 뜨거운 날의 경고음"
+     },
+     {
+      "number": 75,
+      "title": "장애를 지나온 사람들"
+     },
+     {
+      "number": 76,
+      "title": "새벽 다섯 시의 면접"
+     },
+     {
+      "number": 77,
+      "title": "빚쟁이 기사의 핸들"
+     },
+     {
+      "number": 78,
+      "title": "십 년 만에 돌아온 프로그래머"
+     },
+     {
+      "number": 79,
+      "title": "검수자의 눈"
+     },
+     {
+      "number": 80,
+      "title": "기숙사의 규칙"
+     },
+     {
+      "number": 81,
+      "title": "식당의 첫 국"
+     },
+     {
+      "number": 82,
+      "title": "배우는 사람들"
+     },
+     {
+      "number": 83,
+      "title": "첫 대형 서비스의 결정"
+     },
+     {
+      "number": 84,
+      "title": "만드는 밤들"
+     },
+     {
+      "number": 85,
+      "title": "베타 가게 백 곳"
+     },
+     {
+      "number": 86,
+      "title": "정전의 밤"
+     },
+     {
+      "number": 87,
+      "title": "천 곳의 가게"
+     },
+     {
+      "number": 88,
+      "title": "가격을 지키는 결정"
+     },
+     {
+      "number": 89,
+      "title": "바다 건너의 문의"
+     },
+     {
+      "number": 90,
+      "title": "첫 해외 계약"
+     }
+    ]
+   },
+   {
+    "volume": 4,
+    "chapters": [
+     {
+      "number": 91,
+      "title": "주머니 속 세상"
+     },
+     {
+      "number": 92,
+      "title": "손바닥 위의 상점"
+     },
+     {
+      "number": 93,
+      "title": "구름 위에 올리다"
+     },
+     {
+      "number": 94,
+      "title": "밤새지 않는 서버"
+     },
+     {
+      "number": 95,
+      "title": "국경을 넘는 패킷"
+     },
+     {
+      "number": 96,
+      "title": "견제의 그림자"
+     },
+     {
+      "number": 97,
+      "title": "지후의 회의법"
+     },
+     {
+      "number": 98,
+      "title": "비 오는 날의 장애"
+     },
+     {
+      "number": 99,
+      "title": "사진이 말을 걸 때"
+     },
+     {
+      "number": 100,
+      "title": "백 번째 문"
+     },
+     {
+      "number": 101,
+      "title": "지도 위의 점들"
+     },
+     {
+      "number": 102,
+      "title": "가격표의 전쟁"
+     },
+     {
+      "number": 103,
+      "title": "겨울의 스카우트"
+     },
+     {
+      "number": 104,
+      "title": "보이지 않는 손님"
+     },
+     {
+      "number": 105,
+      "title": "새벽 세 시의 경보"
+     },
+     {
+      "number": 106,
+      "title": "꺼지지 않는 서버"
+     },
+     {
+      "number": 107,
+      "title": "지후의 결정"
+     },
+     {
+      "number": 108,
+      "title": "새벽 세 시의 사과문"
+     },
+     {
+      "number": 109,
+      "title": "숫자가 돌아왔다"
+     },
+     {
+      "number": 110,
+      "title": "두 번째 대륙"
+     },
+     {
+      "number": 111,
+      "title": "카이의 전력 지도"
+     },
+     {
+      "number": 112,
+      "title": "준의 창고 없는 물류"
+     },
+     {
+      "number": 113,
+      "title": "미라의 교실"
+     },
+     {
+      "number": 114,
+      "title": "세린의 진료실"
+     },
+     {
+      "number": 115,
+      "title": "오만석의 정원"
+     },
+     {
+      "number": 116,
+      "title": "리아의 방패"
+     },
+     {
+      "number": 117,
+      "title": "박재민의 게임"
+     },
+     {
+      "number": 118,
+      "title": "최수아의 장부"
+     },
+     {
+      "number": 119,
+      "title": "마지막 점검"
+     },
+     {
+      "number": 120,
+      "title": "세계 1위"
+     }
+    ]
+   },
+   {
+    "volume": 5,
+    "chapters": [
+     {
+      "number": 121,
+      "title": "세계 1위 다음 날"
+     },
+     {
+      "number": 122,
+      "title": "기계가 듣는 법"
+     },
+     {
+      "number": 123,
+      "title": "새벽 두 시의 경고등"
+     },
+     {
+      "number": 124,
+      "title": "카이의 배터리"
+     },
+     {
+      "number": 125,
+      "title": "판독을 대신하지 않는 기계"
+     },
+     {
+      "number": 126,
+      "title": "산골 분교의 열네 명"
+     },
+     {
+      "number": 127,
+      "title": "준의 창고"
+     },
+     {
+      "number": 128,
+      "title": "뿌리는 보이지 않아도"
+     },
+     {
+      "number": 129,
+      "title": "정희의 코드"
+     },
+     {
+      "number": 130,
+      "title": "태양 아래의 지붕"
+     },
+     {
+      "number": 131,
+      "title": "병원이 없는 마을"
+     },
+     {
+      "number": 132,
+      "title": "언어가 닿는 곳"
+     },
+     {
+      "number": 133,
+      "title": "각자의 정상"
+     },
+     {
+      "number": 134,
+      "title": "돈의 방향"
+     },
+     {
+      "number": 135,
+      "title": "회의실의 균열"
+     },
+     {
+      "number": 136,
+      "title": "회의실의 금"
+     },
+     {
+      "number": 137,
+      "title": "듣는 날"
+     },
+     {
+      "number": 138,
+      "title": "상대의 현장"
+     },
+     {
+      "number": 139,
+      "title": "검수자의 귀"
+     },
+     {
+      "number": 140,
+      "title": "하나의 이름"
+     },
+     {
+      "number": 141,
+      "title": "새벽의 관제탑"
+     },
+     {
+      "number": 142,
+      "title": "멈추는 용기"
+     },
+     {
+      "number": 143,
+      "title": "물류의 정상"
+     },
+     {
+      "number": 144,
+      "title": "아이의 문장"
+     },
+     {
+      "number": 145,
+      "title": "언어의 정상"
+     },
+     {
+      "number": 146,
+      "title": "성과의 무게"
+     },
+     {
+      "number": 147,
+      "title": "약속의 문서"
+     },
+     {
+      "number": 148,
+      "title": "뿌리 내린 사람들"
+     },
+     {
+      "number": 149,
+      "title": "정상의 밤"
+     },
+     {
+      "number": 150,
+      "title": "천 년 뒤의 신호"
+     }
+    ]
+   },
+   {
+    "volume": 6,
+    "chapters": [
+     {
+      "number": 151,
+      "title": "신호의 답장"
+     },
+     {
+      "number": 152,
+      "title": "지구의 명단"
+     },
+     {
+      "number": 153,
+      "title": "각자의 정상에서"
+     },
+     {
+      "number": 154,
+      "title": "두 번째 층"
+     },
+     {
+      "number": 155,
+      "title": "결정이 멸종한 세상"
+     },
+     {
+      "number": 156,
+      "title": "닻의 조건"
+     },
+     {
+      "number": 157,
+      "title": "리아와 카이의 밤"
+     },
+     {
+      "number": 158,
+      "title": "세린과 준과 미라"
+     },
+     {
+      "number": 159,
+      "title": "밀려났던 사람들"
+     },
+     {
+      "number": 160,
+      "title": "세상의 질문"
+     },
+     {
+      "number": 161,
+      "title": "하람의 나머지 절반"
+     },
+     {
+      "number": 162,
+      "title": "인수인계의 계절"
+     },
+     {
+      "number": 163,
+      "title": "각자의 선택"
+     },
+     {
+      "number": 164,
+      "title": "작별의 준비"
+     },
+     {
+      "number": 165,
+      "title": "마지막 결정"
+     },
+     {
+      "number": 166,
+      "title": "닫지 않는 문"
+     },
+     {
+      "number": 167,
+      "title": "하람의 첫 결정"
+     },
+     {
+      "number": 168,
+      "title": "리아, 열쇠를 나누다"
+     },
+     {
+      "number": 169,
+      "title": "전원과 생명의 답"
+     },
+     {
+      "number": 170,
+      "title": "길과 말의 사람들"
+     },
+     {
+      "number": 171,
+      "title": "결정권 없는 조직"
+     },
+     {
+      "number": 172,
+      "title": "분식집의 새 간판"
+     },
+     {
+      "number": 173,
+      "title": "동기들의 자리"
+     },
+     {
+      "number": 174,
+      "title": "이름으로 불린 사람들"
+     },
+     {
+      "number": 175,
+      "title": "천 년 너머로 보낸 편지"
+     },
+     {
+      "number": 176,
+      "title": "지구의 1인자들"
+     },
+     {
+      "number": 177,
+      "title": "물러나는 법"
+     },
+     {
+      "number": 178,
+      "title": "오래된 PC를 끄는 날"
+     },
+     {
+      "number": 179,
+      "title": "2024년의 마지막 밤"
+     },
+     {
+      "number": 180,
+      "title": "에필로그 ― 오랜만이야"
+     }
+    ]
+   }
+  ],
+  "intro": "2003년 마지막 밤 꿈에서 천 년 뒤의 천재를 만난 열아홉. 스무 살 기숙사에서 룸메이트로 다시 만난 천재와 PC 한 대, 에이전트 서버. 제시하고 결정하면 무엇이든 이루어지는 삶이 프리서버 놀이에서 데이터센터로, 지구 1인자들의 집단으로 이어진다.",
+  "genre": "현대 판타지",
+  "tags": [
+   "미래 천재",
+   "에이전트 서버",
+   "데이터센터",
+   "결정권자",
+   "채용",
+   "성장"
+  ],
+  "status": "완결",
+  "updated": "2026-12-13",
+  "cover": {
+   "mark": "천 년 뒤",
+   "hue": 262
+  }
  }
 ]
