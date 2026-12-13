@@ -1,0 +1,107 @@
+const app=document.getElementById('app');
+const $=id=>document.getElementById(id);
+let works=[],current=null,chapterCache={};
+const store={
+ get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},
+ set(k,v){localStorage.setItem(k,JSON.stringify(v))}
+};
+let settings=store.get('reader-settings',{size:17,lh:1.8,theme:'light',font:'serif'});
+function applySettings(){
+ document.body.dataset.theme=settings.theme;
+ document.documentElement.style.setProperty('--reader-size',settings.size+'px');
+ document.documentElement.style.setProperty('--reader-lh',settings.lh);
+ $('fontSize').value=settings.size;$('lineHeight').value=settings.lh;$('theme').value=settings.theme;$('fontFamily').value=settings.font;
+ store.set('reader-settings',settings);
+}
+async function loadWorks(){if(!works.length)works=await(await fetch('data/works.json')).json();return works}
+function progress(slug){return store.get('progress-'+slug,{last:null,ratio:0,read:[]})}
+function saveProgress(slug,p){store.set('progress-'+slug,p)}
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function home(){
+ current=null;document.body.classList.remove('ui-hidden');$('crumb').textContent='소설 서재';
+ const list=await loadWorks();
+ app.innerHTML='<h1>소설 서재</h1>'+list.map(w=>{
+  const p=progress(w.slug),pct=Math.round((p.read.length/w.total)*100);
+  return `<button class="work" data-work="${w.slug}"><h2>${esc(w.title)}</h2><div class="meta">게임 《${esc(w.game)}》 · ${w.volumes.length}권 ${w.total}화</div><div class="progress"><i style="width:${pct}%"></i></div><div class="meta">${p.last?`이어읽기 ${p.last}화 · `:''}읽음 ${p.read.length}/${w.total}화 (${pct}%)</div></button>`;
+ }).join('');
+ app.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{location.hash='#/'+b.dataset.work});
+ window.scrollTo(0,0);
+}
+async function toc(slug){
+ const w=(await loadWorks()).find(x=>x.slug===slug);if(!w)return home();
+ current={work:w,chapter:null};document.body.classList.remove('ui-hidden');$('crumb').textContent=w.title;
+ const p=progress(slug);
+ app.innerHTML=`<h1>${esc(w.title)}</h1><p class="meta">${w.volumes.length}권 ${w.total}화 · 읽음 ${p.read.length}화</p>
+ ${p.last?`<p><button id="continueBtn">이어읽기 ${p.last}화</button></p>`:''}
+ <input class="search" id="search" type="search" placeholder="화 제목 검색" aria-label="화 제목 검색"><div id="volumes"></div>`;
+ const render=q=>{
+  $('volumes').innerHTML=w.volumes.map(v=>{
+   const chs=v.chapters.filter(c=>!q||c.title.includes(q)||String(c.number)===q);
+   if(!chs.length)return'';
+   return `<details ${q||v.chapters.some(c=>c.number===p.last)?'open':''}><summary>${v.volume}권</summary>`+
+    chs.map(c=>`<button class="chapter ${p.read.includes(c.number)?'read':''} ${c.number===p.last?'current':''}" data-ch="${c.number}"><span class="num">${c.number}화</span><span>${esc(c.title)}</span>${c.number===p.last?'<span class="badge">읽는 중</span>':p.read.includes(c.number)?'<span class="badge">읽음</span>':''}</button>`).join('')+'</details>';
+  }).join('')||'<p class="meta">검색 결과가 없습니다.</p>';
+  $('volumes').querySelectorAll('[data-ch]').forEach(b=>b.onclick=()=>{location.hash=`#/${slug}/${b.dataset.ch}`});
+ };
+ render('');$('search').oninput=e=>render(e.target.value.trim());
+ const cb=$('continueBtn');if(cb)cb.onclick=()=>{location.hash=`#/${slug}/${p.last}`};
+ window.scrollTo(0,0);
+}
+async function chapter(slug,num,restore=true){
+ const w=(await loadWorks()).find(x=>x.slug===slug);if(!w)return home();
+ const vol=w.volumes.find(v=>v.chapters.some(c=>c.number===num));if(!vol)return toc(slug);
+ const key=slug+'-'+vol.volume;
+ if(!chapterCache[key])chapterCache[key]=await(await fetch(`data/${slug}/vol-${String(vol.volume).padStart(2,'0')}.json`)).json();
+ const c=chapterCache[key].find(x=>x.number===num);
+ current={work:w,chapter:num};$('crumb').textContent=`${w.title} · ${num}화`;
+ const paras=c.body.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+ app.innerHTML=`<article class="${settings.font}"><p class="meta">${vol.volume}권 · ${num}화</p><h1>${esc(c.title)}</h1>${paras}</article>`;
+ const p=progress(slug);
+ const same=p.last===num;
+ p.last=num;if(!p.read.includes(num))p.read.push(num);saveProgress(slug,p);
+ requestAnimationFrame(()=>{
+  if(restore&&same&&p.ratio>0.01){const h=document.documentElement.scrollHeight-innerHeight;window.scrollTo(0,h*p.ratio)}
+  else window.scrollTo(0,0);
+ });
+}
+let saveTimer;
+addEventListener('scroll',()=>{
+ if(!current?.chapter)return;clearTimeout(saveTimer);
+ saveTimer=setTimeout(()=>{const h=document.documentElement.scrollHeight-innerHeight;const p=progress(current.work.slug);p.ratio=h>0?scrollY/h:0;saveProgress(current.work.slug,p)},150);
+},{passive:true});
+function move(delta){
+ if(!current?.chapter)return;
+ const n=current.chapter+delta;
+ if(n>=1&&n<=current.work.total)location.hash=`#/${current.work.slug}/${n}`;
+}
+$('prevBtn').onclick=()=>move(-1);$('nextBtn').onclick=()=>move(1);
+$('tocBtn').onclick=()=>{if(current)location.hash='#/'+current.work.slug};
+$('homeBtn').onclick=()=>{location.hash='#/'};
+$('settingsBtn').onclick=()=>{$('settings').hidden=!$('settings').hidden};
+$('settingsClose').onclick=()=>{$('settings').hidden=true};
+$('fontSize').oninput=e=>{settings.size=+e.target.value;applySettings()};
+$('lineHeight').oninput=e=>{settings.lh=+e.target.value;applySettings()};
+$('theme').onchange=e=>{settings.theme=e.target.value;applySettings()};
+$('fontFamily').onchange=e=>{settings.font=e.target.value;applySettings();if(current?.chapter)chapter(current.work.slug,current.chapter,false)};
+app.addEventListener('click',e=>{
+ if(!current?.chapter)return;
+ if(e.target.closest('button,a,input,select,summary'))return;
+ document.body.classList.toggle('ui-hidden');
+});
+let touch=null;
+addEventListener('touchstart',e=>{const t=e.changedTouches[0];touch={x:t.clientX,y:t.clientY,time:Date.now()}},{passive:true});
+addEventListener('touchend',e=>{
+ if(!touch||!current?.chapter)return;const t=e.changedTouches[0];
+ const dx=t.clientX-touch.x,dy=t.clientY-touch.y;
+ if(Date.now()-touch.time<900&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
+ touch=null;
+},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+async function route(){
+ const parts=location.hash.replace(/^#\//,'').split('/').filter(Boolean);
+ if(parts.length===2)await chapter(parts[0],+parts[1]);
+ else if(parts.length===1)await toc(parts[0]);
+ else await home();
+}
+addEventListener('hashchange',route);
+applySettings();route();

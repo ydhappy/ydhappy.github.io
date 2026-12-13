@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소설 서재</title>
+<meta name="description" content="《반지하검사의 아르카디아》와 《강화의 신은 웃지 않는다》를 읽는 공개 소설 홈페이지">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="topbar">
+  <button id="homeBtn" type="button">서재</button>
+  <div id="crumb">소설 서재</div>
+  <button id="settingsBtn" type="button">설정</button>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav id="bottombar" aria-label="읽기 이동">
+  <button id="prevBtn" type="button">이전 화</button>
+  <button id="tocBtn" type="button">목차</button>
+  <button id="nextBtn" type="button">다음 화</button>
+</nav>
+<section id="settings" hidden aria-label="읽기 설정">
+  <label>글자 크기 <input id="fontSize" type="range" min="12" max="26" step="1"></label>
+  <label>줄 간격 <input id="lineHeight" type="range" min="1.4" max="2.2" step="0.1"></label>
+  <label>배경
+    <select id="theme"><option value="light">밝게</option><option value="sepia">세피아</option><option value="dark">어둡게</option></select>
+  </label>
+  <label>서체
+    <select id="fontFamily"><option value="serif">명조</option><option value="sans">고딕</option></select>
+  </label>
+  <button id="settingsClose" type="button">닫기</button>
+</section>
+<script src="app.js"></script>
+</body>
+</html>
