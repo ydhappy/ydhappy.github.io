@@ -49,21 +49,27 @@ async function toc(slug){
 }
 
 function renderBody(body){
- const text=String(body||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ let text=String(body||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
  if(!text)return '';
+ // 따옴표 안의 문단 경계(긴 대사·생각이 두 문단에 걸친 경우)는 문단을 나누지 않는다.
+ text=text.replace(/“[^”]*”|‘[^’]*’/g,m=>m.replace(/\n\s*\n/g,'\n'));
  const blocks=[];
  // 생각 도입 문장(…생각했다. / 속으로 …) 다음 문장은 생각 문장으로 줄을 바꾼다.
- const thoughtIntro=/(생각했다|생각하며|속으로[^.!?…]*|마음속으로[^.!?…]*|되뇌었다|다짐했다|중얼거렸다)[.!?…]?$/;
+ const thoughtIntro=/(생각했다|생각하며|생각에 잠겼다|생각이 들었다|속으로[^.!?…]*|마음속으로[^.!?…]*|머릿속으로[^.!?…]*|혼잣말로[^.!?…]*|되뇌었다|다짐했다|중얼거렸다)[.!?…]?$/;
  for(const para of text.split(/\n\s*\n/)){
   const p=para.trim(); if(!p)continue;
-  if(p.startsWith('>')){blocks.push(`<p class="message">${esc(p.replace(/^>\s*/,''))}</p>`);continue;}
+  if(p.startsWith('>')){blocks.push(`<p class="message">${esc(p.replace(/^>\s*/gm,'')).replace(/\n/g,'<br>')}</p>`);continue;}
   if(/^[*\-—·\s]{3,}$/.test(p)){blocks.push('<p class="scene-break">* * *</p>');continue;}
   // 말(“…” 대화문)과 생각(‘…’ 문장, 생각 도입 뒤 문장)은 서술과 분리해 각각 새 줄로 표시한다.
   const tokens=p.split(/(“[^”]*”|‘[^’]*’|"[^"]*")/g).filter(s=>s!==undefined&&s!=='');
   let buf='',thoughtNext=false;
   const flush=()=>{const s=buf.trim();if(s)blocks.push(`<p>${esc(s).replace(/\n/g,'<br>')}</p>`);buf='';};
   const pushNarration=t=>{
-   const sentences=t.match(/[^.!?…\n]+[.!?…]+|[^.!?…\n]+|[.!?…]+/g)||[];
+   // 원본의 홑 줄바꿈도 문단 경계로 지킨다.
+   const parts=t.split('\n');
+   parts.forEach((part,pi)=>{
+   if(pi>0)flush();
+   const sentences=part.match(/[^.!?…]+[.!?…]+|[^.!?…]+|[.!?…]+/g)||[];
    for(const raw of sentences){
     const s=raw.trim(); if(!s)continue;
     if(/^[.!?…]+$/.test(s)){ // 인용 뒤 마침표 등 문장부호만 남은 조각은 앞 문장에 붙인다.
@@ -76,12 +82,13 @@ function renderBody(body){
     buf+=(buf&&!/\s$/.test(buf)?' ':'')+s;
     if(thoughtIntro.test(s))thoughtNext=true;
    }
+   });
   };
   for(const tok of tokens){
-   if(/^[“"]/.test(tok)){flush();thoughtNext=false;blocks.push(`<p class="dialogue">${esc(tok.trim())}</p>`);}
+   if(/^[“"]/.test(tok)){flush();thoughtNext=false;blocks.push(`<p class="dialogue">${esc(tok.trim()).replace(/\n/g,'<br>')}</p>`);}
    else if(/^‘/.test(tok)){
     const inner=tok.slice(1,-1).trim();
-    if(/[.!?…]$/.test(inner)||inner.length>=10){flush();thoughtNext=false;blocks.push(`<p class="thought">${esc(tok.trim())}</p>`);}
+    if(/[.!?…]$/.test(inner)||inner.length>=10||(inner.length>=5&&/(요|다|라|까|네|자)$/.test(inner))){flush();thoughtNext=false;blocks.push(`<p class="thought">${esc(tok.trim()).replace(/\n/g,'<br>')}</p>`);}
     else pushNarration(tok);
    }
    else pushNarration(tok);
