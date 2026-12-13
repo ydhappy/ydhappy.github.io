@@ -1894,7 +1894,8 @@
   "updated": "2026-12-13",
   "cover": {
    "mark": "아르카디아",
-   "hue": 26
+   "hue": 26,
+   "image": "covers/arcadia.svg"
   }
  },
  {
@@ -2668,7 +2669,8 @@
   "updated": "2026-12-13",
   "cover": {
    "mark": "강화의 신",
-   "hue": 206
+   "hue": 206,
+   "image": "covers/enhancement.svg"
   }
  },
  {
@@ -3442,7 +3444,8 @@
   "updated": "2026-12-13",
   "cover": {
    "mark": "천 년 뒤",
-   "hue": 262
+   "hue": 262,
+   "image": "covers/future-genius.svg"
   }
  }
 ]

@@ -36,6 +36,8 @@ body.no-chapter main{padding-bottom:40px}
 .covermark{writing-mode:vertical-rl;text-orientation:upright;font-size:12px;font-weight:600;letter-spacing:.08em;line-height:1.15}
 .cover.big{width:74px;height:104px;border-radius:10px}
 .cover.big .covermark{font-size:13px}
+.cover.hasimg{overflow:hidden;padding:0}
+.coverimg{display:block;width:100%;height:100%;object-fit:cover}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:11.5px;line-height:1;padding:5px 9px;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted);white-space:nowrap}
 .meta{display:block;color:var(--muted);font-size:13px;line-height:1.5}

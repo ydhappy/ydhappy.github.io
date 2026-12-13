@@ -97,6 +97,8 @@ function tags(w){
 function cover(w,cls='cover'){
  const hue=(w.cover&&w.cover.hue)||28;
  const mark=(w.cover&&w.cover.mark)||w.title.slice(0,1);
+ const img=w.cover&&w.cover.image;
+ if(img)return `<span class="${cls} hasimg" style="--hue:${hue}" aria-hidden="true"><img class="coverimg" src="${esc(img)}" alt="" loading="lazy"></span>`;
  return `<span class="${cls}" style="--hue:${hue}" aria-hidden="true"><span class="covermark">${esc(mark)}</span></span>`;
 }
 function tagList(w,mode){
