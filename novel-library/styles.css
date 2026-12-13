@@ -1,10 +1,10 @@
-:root{--bg:#fffdf7;--fg:#222;--muted:#777;--card:#fff;--line:#e5ded0;--accent:#7a4b21;--bar:rgba(255,253,247,.82)}
+:root{--bg:#fffdf7;--fg:#222;--muted:#5f5a52;--card:#fff;--line:#e5ded0;--accent:#7a4b21;--bar:rgba(255,253,247,.82)}
 body[data-theme="sepia"]{--bg:#f4ead5;--fg:#3b2f23;--card:#fbf4e3;--line:#ddcdaa;--bar:rgba(244,234,213,.85)}
 body[data-theme="dark"]{--bg:#151515;--fg:#e8e2d6;--muted:#aaa;--card:#1e1e1e;--line:#333;--accent:#d8a35d;--bar:rgba(21,21,21,.85)}
 *{box-sizing:border-box}
 html{scroll-behavior:auto}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
-button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;backdrop-filter:blur(8px)}
+button{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:13px;min-height:40px;cursor:pointer;backdrop-filter:blur(8px)}
 button:hover{border-color:var(--accent);color:var(--accent)}
 #topbar{position:fixed;inset:0 0 auto 0;height:42px;display:flex;align-items:center;gap:10px;padding:6px 10px;background:var(--bar);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:20;transition:transform .2s,opacity .2s}
 #crumb{flex:1;text-align:center;font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -32,8 +32,11 @@ article.serif{font-family:"Noto Serif KR",Georgia,serif}
 article.sans{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
 article h1{font-size:1.35em}
 article p{margin:0 0 .95em;word-break:keep-all;overflow-wrap:break-word;text-align:left}
-article p.dialogue{margin:0 0 .95em;padding-left:.15em}
+article p.dialogue{margin:0 0 .55em;padding-left:.15em}
 article p.scene-break{text-align:center;color:var(--muted);letter-spacing:.5em;margin:1.6em 0}
 #settings{position:fixed;right:10px;top:50px;z-index:30;background:var(--bar);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;font-size:13px}
 #settings[hidden]{display:none}
 @media(max-width:640px){main{padding-left:16px;padding-right:16px}h1{font-size:24px}}
+
+.intro{color:var(--fg);opacity:.85;line-height:1.6;margin:8px 0 0;font-size:15px}
+article p.message{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}

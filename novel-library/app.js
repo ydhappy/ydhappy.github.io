@@ -22,7 +22,7 @@ async function home(){
  const list=await loadWorks();
  app.innerHTML='<h1>소설 서재</h1>'+list.map(w=>{
   const p=progress(w.slug),pct=Math.round((p.read.length/w.total)*100);
-  return `<button class="work" data-work="${w.slug}"><h2>${esc(w.title)}</h2><div class="meta">게임 《${esc(w.game)}》 · ${w.volumes.length}권 ${w.total}화</div><div class="progress"><i style="width:${pct}%"></i></div><div class="meta">${p.last?`이어읽기 ${p.last}화 · `:''}읽음 ${p.read.length}/${w.total}화 (${pct}%)</div></button>`;
+  return `<button class="work" data-work="${w.slug}"><h2>${esc(w.title)}</h2><div class="meta">게임 《${esc(w.game)}》 · ${w.volumes.length}권 ${w.total}화</div>${w.intro?`<p class="intro">${esc(w.intro)}</p>`:''}<div class="progress"><i style="width:${pct}%"></i></div><div class="meta">${p.last?`이어읽기 ${p.last}화 · `:''}읽음 ${p.read.length}/${w.total}화 (${pct}%)</div></button>`;
  }).join('');
  app.querySelectorAll('[data-work]').forEach(b=>b.onclick=()=>{location.hash='#/'+b.dataset.work});
  window.scrollTo(0,0);
@@ -54,6 +54,7 @@ function renderBody(body){
  const blocks=[];
  for(const para of text.split(/\n\s*\n/)){
   const p=para.trim(); if(!p)continue;
+  if(p.startsWith('>')){blocks.push(`<p class="message">${esc(p.replace(/^>\s*/,''))}</p>`);continue;}
   if(/^[*\-—·\s]{3,}$/.test(p)){blocks.push('<p class="scene-break">* * *</p>');continue;}
   // 한 문단 안에 붙은 서술과 대화문을 분리해 화자마다 줄을 바꾼다.
   const tokens=p.split(/(“[^”]*”|"[^"]*")/g).filter(s=>s!==undefined&&s!=='');
@@ -76,12 +77,12 @@ async function chapter(slug,num,restore=true){
  const key=slug+'-'+vol.volume;
  if(!chapterCache[key])chapterCache[key]=await(await fetch(`data/${slug}/vol-${String(vol.volume).padStart(2,'0')}.json`)).json();
  const c=chapterCache[key].find(x=>x.number===num);
- current={work:w,chapter:num};$('crumb').textContent=`${w.title} · ${num}화`;
+ current={work:w,chapter:num};document.title=`${num}화 ${c.title} · ${w.title}`;$('crumb').textContent=`${w.title} · ${num}화`;
  const paras=renderBody(c.body);
  app.innerHTML=`<article class="${settings.font}"><p class="meta">${vol.volume}권 · ${num}화</p><h1>${esc(c.title)}</h1>${paras}</article>`;
  const p=progress(slug);
  const same=p.last===num;
- p.last=num;if(!p.read.includes(num))p.read.push(num);saveProgress(slug,p);
+ p.last=num;saveProgress(slug,p);
  requestAnimationFrame(()=>{
   if(restore&&same&&p.ratio>0.01){const h=document.documentElement.scrollHeight-innerHeight;window.scrollTo(0,h*p.ratio)}
   else window.scrollTo(0,0);
@@ -90,7 +91,7 @@ async function chapter(slug,num,restore=true){
 let saveTimer;
 addEventListener('scroll',()=>{
  if(!current?.chapter)return;clearTimeout(saveTimer);
- saveTimer=setTimeout(()=>{const h=document.documentElement.scrollHeight-innerHeight;const p=progress(current.work.slug);p.ratio=h>0?scrollY/h:0;saveProgress(current.work.slug,p)},150);
+ saveTimer=setTimeout(()=>{const h=document.documentElement.scrollHeight-innerHeight;const p=progress(current.work.slug);p.ratio=h>0?scrollY/h:0;if(p.ratio>0.7&&!p.read.includes(current.chapter))p.read.push(current.chapter);saveProgress(current.work.slug,p)},150);
 },{passive:true});
 function move(delta){
  if(!current?.chapter)return;
@@ -100,12 +101,12 @@ function move(delta){
 $('prevBtn').onclick=()=>move(-1);$('nextBtn').onclick=()=>move(1);
 $('tocBtn').onclick=()=>{if(current)location.hash='#/'+current.work.slug};
 $('homeBtn').onclick=()=>{location.hash='#/'};
-$('settingsBtn').onclick=()=>{$('settings').hidden=!$('settings').hidden};
+$('settingsBtn').setAttribute('aria-expanded','false');$('settingsBtn').onclick=()=>{const s=$('settings');s.hidden=!s.hidden;$('settingsBtn').setAttribute('aria-expanded',String(!s.hidden))};
 $('settingsClose').onclick=()=>{$('settings').hidden=true};
 $('fontSize').oninput=e=>{settings.size=+e.target.value;applySettings()};
 $('lineHeight').oninput=e=>{settings.lh=+e.target.value;applySettings()};
 $('theme').onchange=e=>{settings.theme=e.target.value;applySettings()};
-$('fontFamily').onchange=e=>{settings.font=e.target.value;applySettings();if(current?.chapter)chapter(current.work.slug,current.chapter,false)};
+$('fontFamily').onchange=e=>{settings.font=e.target.value;applySettings();const a=document.querySelector('article');if(a)a.className=settings.font};
 app.addEventListener('click',e=>{
  if(!current?.chapter)return;
  if(e.target.closest('button,a,input,select,summary'))return;
@@ -119,7 +120,7 @@ addEventListener('touchend',e=>{
  if(Date.now()-touch.time<900&&Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
  touch=null;
 },{passive:true});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
+addEventListener('keydown',e=>{if(e.target.closest('input,select,textarea'))return;if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1)});
 async function route(){
  const parts=location.hash.replace(/^#\//,'').split('/').filter(Boolean);
  if(parts.length===2)await chapter(parts[0],+parts[1]);
@@ -127,4 +128,4 @@ async function route(){
  else await home();
 }
 addEventListener('hashchange',route);
-applySettings();route();
+applySettings();route().catch(()=>{app.innerHTML='<h1>불러오지 못했습니다</h1><p class="meta">네트워크를 확인하고 새로고침해 주세요.</p>'});
