@@ -7,6 +7,7 @@
 <meta name="description" content="공식 기본 사이트. 《반지하검사의 아르카디아》와 《강화의 신은 웃지 않는다》를 무료로 읽는 공개 소설 홈페이지">
 <link rel="canonical" href="https://ydhappy.github.io/novel-library/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="소설 서재">
 <meta property="og:title" content="소설 서재 (공식 기본 사이트) — 반지하검사의 아르카디아 · 강화의 신은 웃지 않는다">
 <meta property="og:description" content="공식 기본 사이트. 두 작품 전편을 무료로 읽을 수 있는 공개 소설 서재">
 <meta property="og:url" content="https://ydhappy.github.io/novel-library/">
@@ -15,15 +16,19 @@
 <meta name="twitter:title" content="소설 서재">
 <meta name="twitter:description" content="《반지하검사의 아르카디아》와 《강화의 신은 웃지 않는다》 무료 공개">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css?v=20261213-2">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#7a4b21">
+<link rel="stylesheet" href="styles.css?v=20261213-3">
 </head>
 <body>
 <header id="topbar">
   <button id="homeBtn" type="button">서재</button>
   <div id="crumb">소설 서재</div>
-  <button id="settingsBtn" type="button">설정</button>
+  <button id="settingsBtn" type="button" aria-controls="settings">설정</button>
 </header>
 <main id="app" tabindex="-1"></main>
+<p id="status" class="sr-only" aria-live="polite"></p>
 <nav id="bottombar" aria-label="읽기 이동">
   <button id="prevBtn" type="button">이전 화</button>
   <button id="tocBtn" type="button">목차</button>
@@ -40,6 +45,6 @@
   </label>
   <button id="settingsClose" type="button">닫기</button>
 </section>
-<script src="app.js?v=20261213-2"></script>
+<script src="app.js?v=20261213-3"></script>
 </body>
 </html>

@@ -1,1 +1,18 @@
-{"name":"소설 서재","short_name":"소설 서재","start_url":".","display":"standalone","background_color":"#fffdf7","theme_color":"#7a4b21","lang":"ko"}
+{
+  "name": "소설 서재 — 반지하검사의 아르카디아 · 강화의 신은 웃지 않는다",
+  "short_name": "소설 서재",
+  "description": "《반지하검사의 아르카디아》《강화의 신은 웃지 않는다》를 무료로 읽는 공개 소설 서재",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffdf7",
+  "theme_color": "#7a4b21",
+  "lang": "ko",
+  "categories": ["books", "entertainment"],
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
