@@ -127,10 +127,6 @@ const mediaCategoryTree = [
   }
 ];
 const readmeSummaries = new Map();
-const repositoryFiles = new Map();
-const descriptionTranslations = new Map();
-let browserTranslatorPromise;
-let browserTranslationQueue = Promise.resolve();
 
 const numberFormat = new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 });
 const dateFormat = new Intl.DateTimeFormat("ko-KR", { year: "numeric", month: "short", day: "numeric" });
@@ -189,38 +185,11 @@ function restoreStaticCards(targetGrid, cards, errorCard) {
 }
 
 const summaryLabels = {
-  ko: {
-    description: "저장소 설명",
-    overview: "프로젝트 개요",
-    features: "주요 기능",
-    usage: "사용 방법",
-    fallback: "한국어 README가 없어 저장소의 기본 README 원문을 표시합니다.",
-    loading: "README에서 개요·기능·사용 방법을 확인하고 있습니다.",
-    translating: "브라우저 내장 한국어 번역기를 준비하고 있습니다.",
-    translated: "브라우저 내장 번역기로 영어 요약을 한국어로 번역했습니다.",
-    translationError: "한국어 자동 번역에 실패했습니다. 아래는 영어 원문 요약입니다. English를 누르거나 다시 시도할 수 있습니다.",
-    descriptionTranslating: "한국어로 번역 중…",
-    descriptionTranslate: "한국어 번역 보기",
-    descriptionOriginal: "English 원문",
-    descriptionRetry: "한국어 번역 다시 시도",
-    browserUnavailable: "이 브라우저는 내장 번역 API를 지원하지 않습니다. Chrome 또는 Edge의 페이지 번역 기능을 이용해 주세요."
-  },
-  en: {
-    description: "Repository description",
-    overview: "Project overview",
-    features: "Key features",
-    usage: "How to use",
-    fallback: "No English README was found; showing the repository's default README.",
-    loading: "Reading the README overview, features, and usage.",
-    translating: "Preparing the browser's built-in Korean translator.",
-    translated: "English summary sections were translated to Korean with the browser's built-in translator.",
-    translationError: "Korean translation failed. The English source summary is shown below. Switch to English or retry.",
-    descriptionTranslating: "Translating to Korean…",
-    descriptionTranslate: "한국어 번역",
-    descriptionOriginal: "English original",
-    descriptionRetry: "Retry Korean translation",
-    browserUnavailable: "This browser does not support the built-in Translator API. Use Chrome or Edge's page translation."
-  }
+  description: "저장소 설명",
+  overview: "프로젝트 개요",
+  features: "주요 기능",
+  usage: "사용 방법",
+  loading: "README에서 개요·기능·사용 방법을 확인하고 있습니다."
 };
 
 function cleanMarkdownBlock(block) {
@@ -248,22 +217,15 @@ function shortenText(text, maximum = 320) {
   return `${shortened.slice(0, lastSpace > maximum * 0.6 ? lastSpace : maximum).trim()}…`;
 }
 
-function detectTextLanguage(text) {
-  const hangulCount = (text.match(/[가-힣]/g) || []).length;
-  const letterCount = (text.match(/[a-zA-Z가-힣]/g) || []).length;
-  return hangulCount > 0 && hangulCount / Math.max(letterCount, 1) >= 0.3 ? "ko" : "en";
-}
-
-function getSectionLabel(heading, language) {
+function getSectionLabel(heading) {
   const normalized = heading.toLowerCase();
-  const labels = summaryLabels[language];
-  if (/what is|about|overview|introduction|소개|개요|프로젝트/.test(normalized)) return labels.overview;
-  if (/feature|capabilit|기능/.test(normalized)) return labels.features;
-  if (/usage|getting started|quick start|installation|install|example|사용법|사용 방법|시작|설치|예제/.test(normalized)) return labels.usage;
-  return language === "en" ? heading : `README: ${heading}`;
+  if (/what is|about|overview|introduction|소개|개요|프로젝트/.test(normalized)) return summaryLabels.overview;
+  if (/feature|capabilit|기능/.test(normalized)) return summaryLabels.features;
+  if (/usage|getting started|quick start|installation|install|example|사용법|사용 방법|시작|설치|예제/.test(normalized)) return summaryLabels.usage;
+  return `README: ${heading}`;
 }
 
-function extractReadmeSummary(markdown, repository, language, sourceLanguage) {
+function extractReadmeSummary(markdown, repository) {
   const content = markdown
     .replace(/<!--[\s\S]*?-->/g, "")
     .replace(/```[\s\S]*?```/g, "")
@@ -295,16 +257,15 @@ function extractReadmeSummary(markdown, repository, language, sourceLanguage) {
     })
     .filter((section) => section.text);
 
-  const labels = summaryLabels[language];
   const result = [];
   const description = repository.description?.trim();
-  if (description) result.push({ label: labels.description, text: shortenText(description) });
+  if (description) result.push({ label: summaryLabels.description, text: shortenText(description) });
 
   const intro = parsed.find((section) => !section.heading)?.text
     ? parsed.find((section) => !section.heading)
     : parsed.find((section) => section.level === 1);
   if (intro && !result.some((item) => item.text === intro.text)) {
-    result.push({ label: labels.overview, text: intro.text });
+    result.push({ label: summaryLabels.overview, text: intro.text });
   }
 
   const rankedSections = parsed
@@ -312,7 +273,7 @@ function extractReadmeSummary(markdown, repository, language, sourceLanguage) {
     .sort((left, right) => sectionPriority(left.heading) - sectionPriority(right.heading));
 
   for (const section of rankedSections) {
-    const label = getSectionLabel(section.heading, language);
+    const label = getSectionLabel(section.heading);
     if (result.some((item) => item.label === label)) continue;
     result.push({ label, text: section.text });
     if (result.length >= 4) break;
@@ -337,216 +298,26 @@ function decodeReadmeContent(readme) {
   return new TextDecoder().decode(bytes);
 }
 
-async function getRepositoryFiles(fullName) {
-  if (!repositoryFiles.has(fullName)) {
-    const request = fetch(`https://api.github.com/repos/${fullName}/contents`, {
-      headers: { Accept: "application/vnd.github+json" }
-    }).then(async (response) => {
-      const payload = await response.json();
-      if (!response.ok) throw new Error(errorMessage(response, payload));
-      return payload;
-    });
-    repositoryFiles.set(fullName, request);
-    request.catch(() => repositoryFiles.delete(fullName));
-  }
-  return repositoryFiles.get(fullName);
-}
-
-async function fetchReadmeFile(repository, language) {
+async function fetchReadmeFile(repository) {
   const fullName = repository.full_name || `${repository.owner.login}/${repository.name}`;
-  const cacheKey = `${fullName}:${language}`;
-  if (!readmeSummaries.has(cacheKey)) {
+  if (!readmeSummaries.has(fullName)) {
     const request = (async () => {
-      let readme;
-      let localized = false;
-      const files = await getRepositoryFiles(fullName);
-      const languagePattern = language === "ko" ? /[._-](?:ko|kr)(?:[-_][a-z]{2})?\./i : /[._-]en(?:[-_][a-z]{2})?\./i;
-      const localizedReadme = files.find((file) => (
-        file.type === "file" && /^readme(?:[._-][a-z]{2}(?:[-_][a-z]{2})?)?\.md$/i.test(file.name)
-        && languagePattern.test(file.name)
-      ));
-
-      if (localizedReadme) {
-        const localizedResponse = await fetch(localizedReadme.url, {
-          headers: { Accept: "application/vnd.github+json" }
-        });
-        readme = await localizedResponse.json();
-        if (!localizedResponse.ok) throw new Error(errorMessage(localizedResponse, readme));
-        localized = true;
-      }
-
-      if (!readme) {
-        const response = await fetch(`https://api.github.com/repos/${fullName}/readme`, {
-          headers: { Accept: "application/vnd.github+json" }
-        });
-        readme = await response.json();
-        if (!response.ok) throw new Error(errorMessage(response, readme));
-      }
-
-      const markdown = decodeReadmeContent(readme);
-      const sourceLanguage = localized ? language : detectTextLanguage(markdown);
-      const fallback = !localized && sourceLanguage !== language;
-      return {
-        sections: extractReadmeSummary(markdown, repository, language, sourceLanguage),
-        sourceLanguage,
-        fallback
-      };
-    })();
-    readmeSummaries.set(cacheKey, request);
-    request.catch(() => readmeSummaries.delete(cacheKey));
-  }
-  return readmeSummaries.get(cacheKey);
-}
-
-function getBrowserTranslator() {
-  if (!browserTranslatorPromise) {
-    if (typeof globalThis.Translator?.create !== "function") {
-      return Promise.reject(new Error(summaryLabels.ko.browserUnavailable));
-    }
-    try {
-      browserTranslatorPromise = Promise.resolve(globalThis.Translator.create({
-        sourceLanguage: "en",
-        targetLanguage: "ko"
-      }));
-    } catch (error) {
-      browserTranslatorPromise = Promise.reject(error);
-    }
-    browserTranslatorPromise.catch(() => {
-      browserTranslatorPromise = undefined;
-    });
-  }
-  return browserTranslatorPromise;
-}
-
-async function translateSummaryToKorean(summary) {
-  const pendingTranslations = [];
-  for (const [sectionIndex, section] of summary.sections.entries()) {
-    if (detectTextLanguage(section.label) !== "ko") {
-      pendingTranslations.push({ sectionIndex, field: "label", text: section.label });
-    }
-    if (detectTextLanguage(section.text) !== "ko") {
-      pendingTranslations.push({ sectionIndex, field: "text", text: section.text });
-    }
-  }
-  if (!pendingTranslations.length) return { ...summary, fallback: false, translated: false };
-
-  const translated = await queueBrowserTranslation(pendingTranslations.map((item) => item.text));
-
-  const sections = summary.sections.map((section) => ({ ...section }));
-  translated.forEach((translatedText, index) => {
-    const target = pendingTranslations[index];
-    if (target.field === "text" && detectTextLanguage(translatedText) !== "ko") {
-      throw new Error("일부 요약 항목이 한국어로 번역되지 않았습니다. 다시 시도해 주세요.");
-    }
-    sections[target.sectionIndex][target.field] = translatedText;
-  });
-  return { ...summary, sections, fallback: false, translated: true, translatedCount: pendingTranslations.length };
-}
-
-function queueBrowserTranslation(texts) {
-  const result = browserTranslationQueue.then(async () => {
-    let translator;
-    try {
-      translator = await getBrowserTranslator();
-    } catch (error) {
-      const reason = error instanceof Error ? error.message : String(error);
-      throw new Error(`브라우저 번역기를 사용할 수 없습니다: ${reason}`);
-    }
-
-    const translatedTexts = [];
-    for (const text of texts) {
-      try {
-        const translated = await translator.translate(text);
-        if (typeof translated !== "string" || !translated.trim()) {
-          throw new Error("번역 결과가 비어 있습니다.");
-        }
-        translatedTexts.push(translated.trim());
-      } catch (error) {
-        const reason = error instanceof Error ? error.message : String(error);
-        throw new Error(`브라우저 내장 번역 실행에 실패했습니다: ${reason}`);
-      }
-    }
-    return translatedTexts;
-  });
-  browserTranslationQueue = result.catch(() => []);
-  return result;
-}
-
-function getDescriptionTranslationKey(repository, text) {
-  const fullName = repository.full_name || `${repository.owner.login}/${repository.name}`;
-  return `${fullName}:${text}`;
-}
-
-async function translateVisibleDescriptions(descriptions) {
-  const pending = descriptions.filter((description) => (
-    description.dataset.translated !== "true" && description.dataset.translating !== "true"
-  ));
-  if (!pending.length) return;
-
-  pending.forEach((description) => {
-    description.dataset.translating = "true";
-    description._translationButton.disabled = true;
-    description._translationButton.textContent = summaryLabels.ko.descriptionTranslating;
-  });
-
-  try {
-    const newDescriptions = pending.filter((description) => (
-      !descriptionTranslations.has(getDescriptionTranslationKey(description._repository, description.dataset.sourceText))
-    ));
-    if (newDescriptions.length) {
-      const batch = queueBrowserTranslation(newDescriptions.map((description) => description.dataset.sourceText));
-      newDescriptions.forEach((description, index) => {
-        const key = getDescriptionTranslationKey(description._repository, description.dataset.sourceText);
-        const translation = batch.then((translations) => {
-          const translated = translations[index];
-          if (detectTextLanguage(translated) !== "ko") {
-            throw new Error("저장소 설명이 한국어로 번역되지 않았습니다.");
-          }
-          return translated;
-        });
-        descriptionTranslations.set(key, translation);
-        translation.catch(() => descriptionTranslations.delete(key));
+      const response = await fetch(`https://api.github.com/repos/${fullName}/readme`, {
+        headers: { Accept: "application/vnd.github+json" }
       });
-    }
-
-    const results = await Promise.all(pending.map((description) => {
-      const sourceText = description.dataset.sourceText;
-      const key = getDescriptionTranslationKey(description._repository, sourceText);
-      return descriptionTranslations.get(key);
-    }));
-
-    pending.forEach((description, index) => {
-      description.dataset.translatedText = results[index];
-      description.dataset.translated = "true";
-      description.dataset.showingTranslation = "true";
-      description.textContent = results[index];
-      description._translationButton.disabled = false;
-      description._translationButton.textContent = summaryLabels.ko.descriptionOriginal;
-      description._translationButton.setAttribute("aria-label", "영어 원문 보기");
-    });
-  } catch (error) {
-    pending.forEach((description) => {
-      description._translationButton.disabled = false;
-      description._translationButton.textContent = summaryLabels.ko.descriptionRetry;
-      description._translationButton.setAttribute("aria-label", "한국어 번역 다시 시도");
-      description._translationButton.title = error instanceof Error ? error.message : String(error);
-    });
-  } finally {
-    pending.forEach((description) => {
-      delete description.dataset.translating;
-    });
+      const readme = await response.json();
+      if (!response.ok) throw new Error(errorMessage(response, readme));
+      const markdown = decodeReadmeContent(readme);
+      return { sections: extractReadmeSummary(markdown, repository) };
+    })();
+    readmeSummaries.set(fullName, request);
+    request.catch(() => readmeSummaries.delete(fullName));
   }
+  return readmeSummaries.get(fullName);
 }
 
-function renderRepositorySummary(summary, language, notice, sectionsContainer) {
-  notice.hidden = !summary.fallback && !summary.translated;
-  notice.textContent = summary.translated
-    ? summaryLabels[language].translated
-    : summary.fallback ? summaryLabels[language].fallback : "";
+function renderRepositorySummary(summary, sectionsContainer) {
   sectionsContainer.replaceChildren();
-  if (summary.fallback) {
-    notice.dataset.sourceLanguage = summary.sourceLanguage;
-  }
   for (const section of summary.sections) {
     const article = makeElement("section", "summary-section");
     article.append(makeElement("h4", "", section.label), makeElement("p", "", section.text));
@@ -554,58 +325,27 @@ function renderRepositorySummary(summary, language, notice, sectionsContainer) {
   }
 }
 
-async function loadRepositorySummary(repository, button, summaryPanel, notice, sectionsContainer, language) {
-  const translatorPromise = language === "ko" ? getBrowserTranslator() : null;
-  translatorPromise?.catch(() => {});
+async function loadRepositorySummary(repository, button, summaryPanel, notice, sectionsContainer) {
   button.disabled = true;
-  summaryPanel.querySelectorAll(".summary-language-button").forEach((item) => {
-    item.disabled = true;
-  });
-  button.textContent = language === "ko" ? "README 읽는 중…" : "Reading README…";
+  button.textContent = "README 읽는 중…";
   notice.hidden = false;
-  notice.textContent = summaryLabels[language].loading;
+  notice.textContent = summaryLabels.loading;
   sectionsContainer.replaceChildren();
 
-  let summary;
   try {
-    summary = await fetchReadmeFile(repository, language);
-    if (language === "ko") {
-      await translatorPromise;
-      if (summary.sections.some((section) => (
-        detectTextLanguage(section.label) !== "ko" || detectTextLanguage(section.text) !== "ko"
-      ))) {
-        notice.textContent = summaryLabels.ko.translating;
-      }
-      summary = await translateSummaryToKorean(summary);
-    }
-    renderRepositorySummary(summary, language, notice, sectionsContainer);
-    summaryPanel.dataset.language = language;
+    const summary = await fetchReadmeFile(repository);
+    renderRepositorySummary(summary, sectionsContainer);
+    notice.hidden = true;
     button.textContent = "핵심 내용 접기 / Collapse −";
     button.setAttribute("aria-expanded", "true");
   } catch (error) {
     notice.hidden = false;
-    if (language === "ko" && summary?.sections.some((section) => (
-      detectTextLanguage(section.label) !== "ko" || detectTextLanguage(section.text) !== "ko"
-    ))) {
-      renderRepositorySummary({ ...summary, fallback: true }, language, notice, sectionsContainer);
-      notice.textContent = `${summaryLabels.ko.translationError} (${error.message})`;
-      const retryButton = makeElement("button", "summary-retry-button", "한국어 번역 다시 시도");
-      retryButton.type = "button";
-      retryButton.addEventListener("click", () => loadRepositorySummary(repository, button, summaryPanel, notice, sectionsContainer, language));
-      notice.append(document.createElement("br"), retryButton);
-      button.textContent = "핵심 내용 접기 / Collapse −";
-      button.setAttribute("aria-expanded", "true");
-    } else {
-      notice.textContent = error.message;
-      button.textContent = "다시 시도 / Retry ↻";
-      button.setAttribute("aria-expanded", "false");
-      summaryPanel.hidden = true;
-    }
+    notice.textContent = error.message;
+    button.textContent = "다시 시도 / Retry ↻";
+    button.setAttribute("aria-expanded", "false");
+    summaryPanel.hidden = true;
   } finally {
     button.disabled = false;
-    summaryPanel.querySelectorAll(".summary-language-button").forEach((item) => {
-      item.disabled = false;
-    });
   }
 }
 
@@ -618,16 +358,7 @@ function showRepositorySummary(repository, button, summaryPanel, notice, section
   }
 
   summaryPanel.hidden = false;
-  const language = summaryPanel.dataset.language || "ko";
-  loadRepositorySummary(repository, button, summaryPanel, notice, sectionsContainer, language);
-}
-
-function createSummaryLanguageButton(language) {
-  const label = language === "ko" ? "한국어" : "English";
-  const languageButton = makeElement("button", `summary-language-button${language === "ko" ? " is-active" : ""}`, label);
-  languageButton.type = "button";
-  languageButton.setAttribute("aria-pressed", String(language === "ko"));
-  return languageButton;
+  loadRepositorySummary(repository, button, summaryPanel, notice, sectionsContainer);
 }
 
 function createRepositoryCard(repository, index) {
@@ -652,61 +383,18 @@ function createRepositoryCard(repository, index) {
   const sourceDescription = repository.description || "저장소 설명이 아직 등록되지 않았습니다.";
   const descriptionBlock = makeElement("div", "repo-description-block");
   const description = makeElement("p", "repo-description", sourceDescription);
-  const descriptionLanguage = detectTextLanguage(sourceDescription);
-  const descriptionButton = descriptionLanguage === "en"
-    ? makeElement("button", "repo-description-translate", summaryLabels.ko.descriptionTranslate)
-    : null;
-  if (descriptionButton) {
-    description.dataset.sourceText = sourceDescription;
-    descriptionButton.type = "button";
-    descriptionButton.setAttribute("aria-label", "한국어 번역");
-    descriptionButton.addEventListener("click", () => {
-      if (description.dataset.translated === "true") {
-        const showingTranslation = description.dataset.showingTranslation === "true";
-        description.textContent = showingTranslation ? description.dataset.sourceText : description.dataset.translatedText;
-        description.dataset.showingTranslation = String(!showingTranslation);
-        descriptionButton.textContent = showingTranslation
-          ? summaryLabels.ko.descriptionTranslate
-          : summaryLabels.ko.descriptionOriginal;
-        descriptionButton.setAttribute(
-          "aria-label",
-          showingTranslation ? "한국어 번역 보기" : "영어 원문 보기"
-        );
-        return;
-      }
-      getBrowserTranslator().catch(() => {});
-      translateVisibleDescriptions([description]);
-    });
-  }
   descriptionBlock.append(description);
-  if (descriptionButton) descriptionBlock.append(descriptionButton);
   const coreSummary = makeElement("div", "repo-core-summary");
   const summaryButton = makeElement("button", "repo-summary-toggle", "핵심 내용 보기 / Summary +");
   summaryButton.type = "button";
   summaryButton.setAttribute("aria-expanded", "false");
   const summaryPanel = makeElement("div", "repo-summary-panel");
   summaryPanel.hidden = true;
-  summaryPanel.dataset.language = "ko";
-  const languageSwitch = makeElement("div", "summary-language-switch");
-  languageSwitch.setAttribute("role", "group");
-  languageSwitch.setAttribute("aria-label", "요약 언어 / Summary language");
-  languageSwitch.append(createSummaryLanguageButton("ko"), createSummaryLanguageButton("en"));
-  const summaryNotice = makeElement("p", "summary-language-note");
+  const summaryNotice = makeElement("p", "summary-note");
   summaryNotice.hidden = true;
   summaryNotice.setAttribute("aria-live", "polite");
   const summarySections = makeElement("div", "summary-sections");
-  languageSwitch.querySelectorAll(".summary-language-button").forEach((languageButton) => {
-    languageButton.addEventListener("click", () => {
-      if (languageButton.getAttribute("aria-pressed") === "true" || summaryButton.disabled) return;
-      languageSwitch.querySelectorAll(".summary-language-button").forEach((item) => {
-        const isActive = item === languageButton;
-        item.classList.toggle("is-active", isActive);
-        item.setAttribute("aria-pressed", String(isActive));
-      });
-      loadRepositorySummary(repository, summaryButton, summaryPanel, summaryNotice, summarySections, languageButton.textContent === "한국어" ? "ko" : "en");
-    });
-  });
-  summaryPanel.append(languageSwitch, summaryNotice, summarySections);
+  summaryPanel.append(summaryNotice, summarySections);
   summaryButton.addEventListener("click", () => showRepositorySummary(repository, summaryButton, summaryPanel, summaryNotice, summarySections));
   coreSummary.append(summaryButton, summaryPanel);
   const details = makeElement("div", "repo-details");
