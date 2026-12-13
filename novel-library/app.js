@@ -47,6 +47,29 @@ async function toc(slug){
  const cb=$('continueBtn');if(cb)cb.onclick=()=>{location.hash=`#/${slug}/${p.last}`};
  window.scrollTo(0,0);
 }
+
+function renderBody(body){
+ const text=String(body||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+ if(!text)return '';
+ const blocks=[];
+ for(const para of text.split(/\n\s*\n/)){
+  const p=para.trim(); if(!p)continue;
+  if(/^[*\-—·\s]{3,}$/.test(p)){blocks.push('<p class="scene-break">* * *</p>');continue;}
+  // 한 문단 안에 붙은 서술과 대화문을 분리해 화자마다 줄을 바꾼다.
+  const tokens=p.split(/(“[^”]*”|"[^"]*")/g).filter(s=>s!==undefined&&s!=='');
+  let buf='';
+  const flush=()=>{const s=buf.trim();if(s)blocks.push(`<p>${esc(s).replace(/\n/g,'<br>')}</p>`);buf='';};
+  for(const tok of tokens){
+   const isQuote=/^[“"]/.test(tok);
+   const inner=isQuote?tok.slice(1,-1).trim():'';
+   const isDialogue=isQuote&&(/[.!?…]$/.test(inner)||inner.length>=10);
+   if(isDialogue){flush();blocks.push(`<p class="dialogue">${esc(tok.trim())}</p>`);}
+   else buf+=tok;
+  }
+  flush();
+ }
+ return blocks.join('');
+}
 async function chapter(slug,num,restore=true){
  const w=(await loadWorks()).find(x=>x.slug===slug);if(!w)return home();
  const vol=w.volumes.find(v=>v.chapters.some(c=>c.number===num));if(!vol)return toc(slug);
@@ -54,7 +77,7 @@ async function chapter(slug,num,restore=true){
  if(!chapterCache[key])chapterCache[key]=await(await fetch(`data/${slug}/vol-${String(vol.volume).padStart(2,'0')}.json`)).json();
  const c=chapterCache[key].find(x=>x.number===num);
  current={work:w,chapter:num};$('crumb').textContent=`${w.title} · ${num}화`;
- const paras=c.body.split(/\n\s*\n/).map(p=>`<p>${esc(p.trim()).replace(/\n/g,'<br>')}</p>`).join('');
+ const paras=renderBody(c.body);
  app.innerHTML=`<article class="${settings.font}"><p class="meta">${vol.volume}권 · ${num}화</p><h1>${esc(c.title)}</h1>${paras}</article>`;
  const p=progress(slug);
  const same=p.last===num;

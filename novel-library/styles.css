@@ -31,7 +31,9 @@ article{font-size:var(--reader-size,17px);line-height:var(--reader-lh,1.8)}
 article.serif{font-family:"Noto Serif KR",Georgia,serif}
 article.sans{font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
 article h1{font-size:1.35em}
-article p{margin:0 0 1em;word-break:keep-all}
+article p{margin:0 0 .95em;word-break:keep-all;overflow-wrap:break-word;text-align:left}
+article p.dialogue{margin:0 0 .95em;padding-left:.15em}
+article p.scene-break{text-align:center;color:var(--muted);letter-spacing:.5em;margin:1.6em 0}
 #settings{position:fixed;right:10px;top:50px;z-index:30;background:var(--bar);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px;font-size:13px}
 #settings[hidden]{display:none}
 @media(max-width:640px){main{padding-left:16px;padding-right:16px}h1{font-size:24px}}
