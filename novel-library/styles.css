@@ -40,3 +40,4 @@ article p.scene-break{text-align:center;color:var(--muted);letter-spacing:.5em;m
 
 .intro{color:var(--fg);opacity:.85;line-height:1.6;margin:8px 0 0;font-size:15px}
 article p.message{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+article p.thought{margin:0 0 .55em;padding-left:.9em;opacity:.92}

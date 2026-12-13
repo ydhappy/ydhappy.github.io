@@ -52,20 +52,39 @@ function renderBody(body){
  const text=String(body||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
  if(!text)return '';
  const blocks=[];
+ // 생각 도입 문장(…생각했다. / 속으로 …) 다음 문장은 생각 문장으로 줄을 바꾼다.
+ const thoughtIntro=/(생각했다|생각하며|속으로[^.!?…]*|마음속으로[^.!?…]*|되뇌었다|다짐했다|중얼거렸다)[.!?…]?$/;
  for(const para of text.split(/\n\s*\n/)){
   const p=para.trim(); if(!p)continue;
   if(p.startsWith('>')){blocks.push(`<p class="message">${esc(p.replace(/^>\s*/,''))}</p>`);continue;}
   if(/^[*\-—·\s]{3,}$/.test(p)){blocks.push('<p class="scene-break">* * *</p>');continue;}
-  // 한 문단 안에 붙은 서술과 대화문을 분리해 화자마다 줄을 바꾼다.
-  const tokens=p.split(/(“[^”]*”|"[^"]*")/g).filter(s=>s!==undefined&&s!=='');
-  let buf='';
+  // 말(“…” 대화문)과 생각(‘…’ 문장, 생각 도입 뒤 문장)은 서술과 분리해 각각 새 줄로 표시한다.
+  const tokens=p.split(/(“[^”]*”|‘[^’]*’|"[^"]*")/g).filter(s=>s!==undefined&&s!=='');
+  let buf='',thoughtNext=false;
   const flush=()=>{const s=buf.trim();if(s)blocks.push(`<p>${esc(s).replace(/\n/g,'<br>')}</p>`);buf='';};
+  const pushNarration=t=>{
+   const sentences=t.match(/[^.!?…\n]+[.!?…]+|[^.!?…\n]+|[.!?…]+/g)||[];
+   for(const raw of sentences){
+    const s=raw.trim(); if(!s)continue;
+    if(/^[.!?…]+$/.test(s)){ // 인용 뒤 마침표 등 문장부호만 남은 조각은 앞 문장에 붙인다.
+     if(buf)buf+=s;
+     else if(blocks.length)blocks[blocks.length-1]=blocks[blocks.length-1].replace(/<\/p>$/,esc(s)+'</p>');
+     else buf=s;
+     continue;
+    }
+    if(thoughtNext){flush();blocks.push(`<p class="thought">${esc(s)}</p>`);thoughtNext=false;continue;}
+    buf+=(buf&&!/\s$/.test(buf)?' ':'')+s;
+    if(thoughtIntro.test(s))thoughtNext=true;
+   }
+  };
   for(const tok of tokens){
-   const isQuote=/^[“"]/.test(tok);
-   const inner=isQuote?tok.slice(1,-1).trim():'';
-   const isDialogue=isQuote&&(/[.!?…]$/.test(inner)||inner.length>=10);
-   if(isDialogue){flush();blocks.push(`<p class="dialogue">${esc(tok.trim())}</p>`);}
-   else buf+=tok;
+   if(/^[“"]/.test(tok)){flush();thoughtNext=false;blocks.push(`<p class="dialogue">${esc(tok.trim())}</p>`);}
+   else if(/^‘/.test(tok)){
+    const inner=tok.slice(1,-1).trim();
+    if(/[.!?…]$/.test(inner)||inner.length>=10){flush();thoughtNext=false;blocks.push(`<p class="thought">${esc(tok.trim())}</p>`);}
+    else pushNarration(tok);
+   }
+   else pushNarration(tok);
   }
   flush();
  }
