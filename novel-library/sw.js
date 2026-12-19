@@ -2,7 +2,7 @@
    - 앱 셸(HTML·CSS·JS·manifest·아이콘): 설치 시 미리 받아 두고, 이후 네트워크 우선.
    - 화 데이터(권 JSON): 방문한 권을 저장해 두고, 다음부터는 저장본을 먼저 보여 준 뒤 갱신.
    배포로 내용이 바뀌면 VERSION을 올린다(이전 캐시는 활성화 때 지운다). */
-const VERSION = '2026-12-13-5';
+const VERSION = '2026-12-13-6';
 const SHELL_CACHE = 'ieum-shell-' + VERSION;
 const DATA_CACHE = 'ieum-data-' + VERSION;
 const SHELL_FILES = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest', './icon.svg', './covers/arcadia.svg', './covers/enhancement.svg', './covers/future-genius.svg'];
