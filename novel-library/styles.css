@@ -77,3 +77,6 @@ article p.scene-break{text-align:center;color:var(--muted);letter-spacing:.5em;m
 #settings input[type=range]{width:130px;min-height:44px;accent-color:var(--accent)}
 #settings select{min-height:44px;min-width:96px;padding:6px 10px;border:1px solid var(--line-strong);border-radius:10px;background:var(--card);color:var(--fg);font:inherit}
 @media(max-width:640px){main{padding-left:16px;padding-right:16px}h1{font-size:24px}}
+article .gloss{font-size:.88em;line-height:1.65;margin:0 0 .9em;padding:0;border:0}
+article .gloss summary{color:var(--accent);padding:.35em 0}
+article .gloss div{background:var(--card);border:1px solid var(--line);border-radius:.5em;padding:.65em .85em}
