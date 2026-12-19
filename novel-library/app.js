@@ -83,7 +83,7 @@ function withAnchor(fn){
  fn();
  restoreAnchor(a);
 }
-async function loadWorks(){if(!works.length)works=await(await fetch('data/works.json?v=20261219-2',{cache:'no-cache'})).json();return works}
+async function loadWorks(){if(!works.length)works=await(await fetch('data/works.json?v=20261219-3',{cache:'no-cache'})).json();return works}
 function progress(slug){return store.get('progress-'+slug,{last:null,ratio:0,read:[]})}
 function saveProgress(slug,p){store.set('progress-'+slug,p)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -98,7 +98,7 @@ function cover(w,cls='cover'){
  const hue=(w.cover&&w.cover.hue)||28;
  const mark=(w.cover&&w.cover.mark)||w.title.slice(0,1);
  const img=w.cover&&w.cover.image;
- if(img)return `<span class="${cls} hasimg" style="--hue:${hue}" aria-hidden="true"><img class="coverimg" src="${esc(img)}?v=20261219-2" alt="" loading="lazy"></span>`;
+ if(img)return `<span class="${cls} hasimg" style="--hue:${hue}" aria-hidden="true"><img class="coverimg" src="${esc(img)}?v=20261219-3" alt="" loading="lazy"></span>`;
  return `<span class="${cls}" style="--hue:${hue}" aria-hidden="true"><span class="covermark">${esc(mark)}</span></span>`;
 }
 function tagList(w,mode){
@@ -140,7 +140,7 @@ async function toc(slug){
  window.scrollTo(0,0);
 }
 
-function renderBody(body,glossary){
+function renderBody(body){
  let text=String(body||'').replace(/\r\n?/g,'\n').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
  if(!text)return '';
  // 따옴표 안의 문단 경계(긴 대사·생각이 두 문단에 걸친 경우)는 문단을 나누지 않는다.
@@ -187,18 +187,7 @@ function renderBody(body,glossary){
   }
   flush();
  }
- if(!glossary)return blocks.join('');
- const pending=new Map(Object.entries(glossary));
- return blocks.map(block=>{
-  const text=block.replace(/<[^>]+>/g,'');
-  let notes='';
-  for(const [word,meaning] of pending){
-   if(!text.includes(esc(word)))continue;
-   pending.delete(word);
-   notes+='<details class="gloss"><summary>말뜻 · '+esc(word)+'</summary><div>'+esc(meaning)+'</div></details>';
-  }
-  return block+notes;
- }).join('');
+ return blocks.join('');
 }
 function setBarBounds(){
  const at=current&&current.chapter?current.chapter:null;
@@ -228,7 +217,7 @@ async function chapter(slug,num,restore=true){
  document.body.classList.remove('no-chapter');
  $('crumb').textContent=`${w.title} · ${num}화`;
  setHead(`${num}화 ${c.title} · ${w.title}`,excerpt(c.body),pageUrl(`#/${slug}/${num}`));
- const paras=renderBody(c.body,c.glossary);
+ const paras=renderBody(c.body);
  app.innerHTML=`<article class="${settings.font}"><p class="meta">${vol.volume}권 · ${num}화 / ${w.total}화</p><h1>${esc(c.title)}</h1>${paras}</article>`;
  setBarBounds();
  const p=progress(slug);
@@ -276,7 +265,7 @@ $('theme').onchange=e=>withAnchor(()=>{settings.theme=e.target.value;applySettin
 $('fontFamily').onchange=e=>withAnchor(()=>{settings.font=e.target.value;applySettings();const a=document.querySelector('article');if(a)a.className=settings.font});
 app.addEventListener('click',e=>{
  if(!current?.chapter)return;
- if(e.target.closest('button,a,input,select,summary,.gloss'))return;
+ if(e.target.closest('button,a,input,select,summary'))return;
  document.body.classList.toggle('ui-hidden');
 });
 let touch=null;
@@ -298,5 +287,5 @@ addEventListener('hashchange',route);
 applySettings();setBarBounds();route().catch(()=>{app.innerHTML='<h1>불러오지 못했습니다</h1><p class="meta">네트워크를 확인하고 새로고침해 주세요.</p>'});
 // 오프라인 재열람: 방문한 화(권 JSON)와 앱 셸을 서비스 워커가 캐시한다.
 if('serviceWorker' in navigator){
- addEventListener('load',()=>{navigator.serviceWorker.register('sw.js?v=20261219-2',{updateViaCache:'none'}).catch(()=>{})});
+ addEventListener('load',()=>{navigator.serviceWorker.register('sw.js?v=20261219-3',{updateViaCache:'none'}).catch(()=>{})});
 }
