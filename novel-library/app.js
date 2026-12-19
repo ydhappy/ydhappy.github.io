@@ -83,7 +83,7 @@ function withAnchor(fn){
  fn();
  restoreAnchor(a);
 }
-async function loadWorks(){if(!works.length)works=await(await fetch('data/works.json?v=20261213-5',{cache:'no-cache'})).json();return works}
+async function loadWorks(){if(!works.length)works=await(await fetch('data/works.json?v=20261219-1',{cache:'no-cache'})).json();return works}
 function progress(slug){return store.get('progress-'+slug,{last:null,ratio:0,read:[]})}
 function saveProgress(slug,p){store.set('progress-'+slug,p)}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -98,7 +98,7 @@ function cover(w,cls='cover'){
  const hue=(w.cover&&w.cover.hue)||28;
  const mark=(w.cover&&w.cover.mark)||w.title.slice(0,1);
  const img=w.cover&&w.cover.image;
- if(img)return `<span class="${cls} hasimg" style="--hue:${hue}" aria-hidden="true"><img class="coverimg" src="${esc(img)}?v=20261213-5" alt="" loading="lazy"></span>`;
+ if(img)return `<span class="${cls} hasimg" style="--hue:${hue}" aria-hidden="true"><img class="coverimg" src="${esc(img)}?v=20261219-1" alt="" loading="lazy"></span>`;
  return `<span class="${cls}" style="--hue:${hue}" aria-hidden="true"><span class="covermark">${esc(mark)}</span></span>`;
 }
 function tagList(w,mode){
@@ -287,5 +287,5 @@ addEventListener('hashchange',route);
 applySettings();setBarBounds();route().catch(()=>{app.innerHTML='<h1>불러오지 못했습니다</h1><p class="meta">네트워크를 확인하고 새로고침해 주세요.</p>'});
 // 오프라인 재열람: 방문한 화(권 JSON)와 앱 셸을 서비스 워커가 캐시한다.
 if('serviceWorker' in navigator){
- addEventListener('load',()=>{navigator.serviceWorker.register('sw.js?v=20261213-5',{updateViaCache:'none'}).catch(()=>{})});
+ addEventListener('load',()=>{navigator.serviceWorker.register('sw.js?v=20261219-1',{updateViaCache:'none'}).catch(()=>{})});
 }
