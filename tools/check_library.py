@@ -146,6 +146,14 @@ def check(root: pathlib.Path) -> list[str]:
             m = re.search(r'<meta name="description" content="([^"]*)">', page)
             if not m or not m.group(1).strip():
                 errors.append(f"{slug}: {n}화 정적 페이지 description 비어 있음")
+            for tag in ('<link rel="canonical"', 'property="og:title"', 'property="og:description"',
+                        'property="og:url"', 'name="twitter:card"'):
+                if tag not in page:
+                    errors.append(f"{slug}: {n}화 정적 페이지 공유 메타 누락({tag})")
+            cm = re.search(r'<link rel="canonical" href="([^"]+)"', page)
+            om = re.search(r'<meta property="og:url" content="([^"]+)"', page)
+            if cm and om and cm.group(1) != om.group(1):
+                errors.append(f"{slug}: {n}화 canonical≠og:url")
 
     # sitemap
     sm = nl / "sitemap.xml"
