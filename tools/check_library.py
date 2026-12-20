@@ -6,6 +6,7 @@
 - 작품 소개 목차 works/<작품>/index.html 의 링크·제목 ↔ works.json
 - sitemap.xml 수록 URL ↔ 실제 파일(화별 페이지·소개 페이지·첫 페이지)
 - HTML 내부 링크(href·src) 대상 파일 존재
+- 작품 표지: works.json cover.image 파일 존재, 작품 소개·화별 페이지 og:image 지정(작품별 같은 표지)
 
 사용:
     python3 tools/check_library.py
@@ -85,6 +86,11 @@ def check(root: pathlib.Path) -> list[str]:
                 errors.append(f"{slug}: works.json 필수 필드 '{key}' 누락")
         if meta.get("updated") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(meta["updated"])):
             errors.append(f"{slug}: updated 형식이 YYYY-MM-DD가 아님: {meta['updated']!r}")
+        cov = meta.get("cover") if isinstance(meta.get("cover"), dict) else {}
+        cov_img = cov.get("image")
+        if cov_img and not (nl / cov_img).is_file():
+            errors.append(f"{slug}: works.json cover.image 파일 없음: {cov_img}")
+        og_image = f'<meta property="og:image" content="https://ydhappy.github.io/novel-library/{cov_img}">' if cov_img else None
         chapters = load_chapters(data, slug)
         toc: list[tuple[int, str]] = []
         for vol in meta.get("volumes", []):
@@ -125,6 +131,8 @@ def check(root: pathlib.Path) -> list[str]:
                 plain = html.unescape(re.sub(r"^\d+화\.\s*", "", label))
                 if plain != c["title"]:
                     errors.append(f"{slug}: 목차 페이지 {c['number']}화 제목 '{plain}' ≠ '{c['title']}'")
+            if og_image and og_image not in text:
+                errors.append(f"{slug}: 작품 소개 페이지 og:image 누락/불일치({cov_img})")
 
         # 화별 정적 페이지
         for c in chapters:
@@ -147,9 +155,11 @@ def check(root: pathlib.Path) -> list[str]:
             if not m or not m.group(1).strip():
                 errors.append(f"{slug}: {n}화 정적 페이지 description 비어 있음")
             for tag in ('<link rel="canonical"', 'property="og:title"', 'property="og:description"',
-                        'property="og:url"', 'name="twitter:card"'):
+                        'property="og:url"', 'property="og:image"', 'name="twitter:card"'):
                 if tag not in page:
                     errors.append(f"{slug}: {n}화 정적 페이지 공유 메타 누락({tag})")
+            if og_image and og_image not in page:
+                errors.append(f"{slug}: {n}화 정적 페이지 og:image 불일치({cov_img})")
             cm = re.search(r'<link rel="canonical" href="([^"]+)"', page)
             om = re.search(r'<meta property="og:url" content="([^"]+)"', page)
             if cm and om and cm.group(1) != om.group(1):
@@ -172,6 +182,18 @@ def check(root: pathlib.Path) -> list[str]:
             errors.append(f"sitemap.xml 누락: {u}")
         for u in sorted(got - expected):
             errors.append(f"sitemap.xml 추가 URL: {u}")
+
+    # 서재 첫 페이지 og:image 대상
+    home = nl / "index.html"
+    if not home.is_file():
+        errors.append("novel-library/index.html 없음")
+    else:
+        ht = home.read_text(encoding="utf-8")
+        m = re.search(r'<meta property="og:image" content="https://ydhappy\.github\.io/novel-library/([^"]+)">', ht)
+        if not m:
+            errors.append("novel-library/index.html: og:image 누락")
+        elif not (nl / m.group(1)).is_file():
+            errors.append(f"novel-library/index.html: og:image 대상 파일 없음: {m.group(1)}")
 
     # 내부 링크
     for f in sorted(nl.rglob("*.html")):

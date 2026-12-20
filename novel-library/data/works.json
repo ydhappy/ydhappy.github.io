@@ -3475,7 +3475,8 @@
   "status": "완결",
   "cover": {
    "mark": "목성",
-   "hue": 215
+   "hue": 215,
+   "image": "covers/jupiter-call.svg"
   },
   "updated": "2026-12-19"
  },
@@ -3566,7 +3567,8 @@
   "status": "완결",
   "cover": {
    "mark": "구합니다",
-   "hue": 168
+   "hue": 168,
+   "image": "covers/wanted-goods.svg"
   },
   "updated": "2026-12-20"
  }

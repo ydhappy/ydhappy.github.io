@@ -14,6 +14,7 @@ GitHub Pages 링크에서 작품을 골라 읽을 수 있습니다. 읽기 위�
 - `sw.js` — 서비스 워커(앱 셸·방문한 권 캐시로 오프라인 재열람)
 - `manifest.webmanifest`, `icon.svg` — 홈 화면 설치(PWA) 정보
 - `data/works.json` — 작품 메타데이터(장르·태그·완결·갱신일·표지)와 권·화 제목 목록
+- `covers/<작품>.svg` — 작품 표지 5종(564×800 SVG, 자체 제작 벡터 일러스트). 카드·목차·정적 페이지의 `og:image`가 이 파일을 쓴다
 - `data/<작품>/vol-*.json` — 작품별 권 원고(arcadia·enhancement·future-genius·wanted-goods·jupiter-call)
 - `works/<작품>/<화>.html`, `works/<작품>/index.html` — 검색·직접 링크용 정적 화면(본문·목차는 JSON과 같아야 함)
 - `sitemap.xml` — 5개 작품 소개 페이지 5개 + 화별 페이지 827개 + 서재 첫 페이지
@@ -23,7 +24,7 @@ GitHub Pages 링크에서 작품을 골라 읽을 수 있습니다. 읽기 위�
 
 1. 원고 수정은 해당 권 JSON 파일에서 화의 `title` 또는 `body`를 고칩니다.
 2. 화를 추가하면 `data/works.json`의 해당 권 `chapters` 목록에도 번호와 제목을 추가합니다.
-3. 메타데이터(장르·태그·완결 여부·갱신일)는 `data/works.json`의 해당 작품 필드에서 고칩니다.
+3. 메타데이터(장르·태그·완결 여부·갱신일)는 `data/works.json`의 해당 작품 필드에서 고칩니다. 표지는 같은 파일의 `cover`(`mark`·`hue`·`image`)와 `covers/<작품>.svg`(564×800)를 함께 고칩니다.
 4. 같은 화의 정적 페이지(`works/<작품>/<화>.html`)의 본문·설명과 목차(`works/<작품>/index.html`) 제목도 JSON과 같이 고칩니다(기존 화면의 문단 서식·`<br>` 방식을 유지).
 5. 화면 수정은 `index.html`, `styles.css`, `app.js`를 고칩니다.
 6. `sw.js`·`styles.css`·`app.js`를 고치거나 데이터를 배포하면 `index.html`의 `?v=` 값과 `sw.js`의 `VERSION`을 함께 올려 옛 캐시를 무효화합니다.
