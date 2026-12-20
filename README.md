@@ -1,3 +1,13 @@
+# ydhappy.github.io
+
+루트 주소(`https://ydhappy.github.io/`)는 공식 소설 서재 `novel-library/`로 이동합니다. `starboard.html`은 사이드 보존 페이지이고, 아래 문서는 Starboard 탐색 사이트에 대한 설명입니다.
+
+## 소설 서재
+
+`novel-library/`에는 다섯 작품 827화(《반지하검사의 아르카디아》·《강화의 신은 웃지 않는다》·《천 년 뒤의 룸메이트》·《없는 물건 구합니다》·《목성에서 연락 오면》)를 싣습니다. 원고 JSON·정적 페이지·목차·sitemap·내부 링크 일치는 `python3 tools/check_library.py`로 검사합니다. 자세한 구조와 수정 방법은 [novel-library/README.md](novel-library/README.md)에 있습니다.
+
+---
+
 # Starboard — ydhappy.github.io
 
 GitHub 공개 저장소를 별(star) 개수 순으로 보여주는 반응형 탐색 사이트입니다.

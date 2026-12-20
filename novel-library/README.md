@@ -1,6 +1,6 @@
 # 소설 서재
 
-《반지하검사의 아르카디아》와 《강화의 신은 웃지 않는다》를 읽는 공개 소설 홈페이지입니다.
+《반지하검사의 아르카디아》(450화)·《강화의 신은 웃지 않는다》(180화)·《천 년 뒤의 룸메이트》(180화)·《없는 물건 구합니다》(16화)·《목성에서 연락 오면》(1화) 다섯 작품 827화를 읽는 공개 소설 홈페이지입니다.
 
 ## 바로 읽기
 
@@ -14,17 +14,20 @@ GitHub Pages 링크에서 작품을 골라 읽을 수 있습니다. 읽기 위�
 - `sw.js` — 서비스 워커(앱 셸·방문한 권 캐시로 오프라인 재열람)
 - `manifest.webmanifest`, `icon.svg` — 홈 화면 설치(PWA) 정보
 - `data/works.json` — 작품 메타데이터(장르·태그·완결·갱신일·표지)와 권·화 제목 목록
-- `data/arcadia/vol-*.json` — 아르카디아 권별 원고
-- `data/enhancement/vol-*.json` — 강화의 신 권별 원고
+- `data/<작품>/vol-*.json` — 작품별 권 원고(arcadia·enhancement·future-genius·wanted-goods·jupiter-call)
+- `works/<작품>/<화>.html`, `works/<작품>/index.html` — 검색·직접 링크용 정적 화면(본문·목차는 JSON과 같아야 함)
+- `sitemap.xml` — 5개 작품 소개 페이지 5개 + 화별 페이지 827개 + 서재 첫 페이지
+- `tools/check_library.py` — JSON 원고·정적 화면·목차·sitemap·내부 링크 일치 검사(`python3 tools/check_library.py`)
 
 ## 수정 방법
 
 1. 원고 수정은 해당 권 JSON 파일에서 화의 `title` 또는 `body`를 고칩니다.
 2. 화를 추가하면 `data/works.json`의 해당 권 `chapters` 목록에도 번호와 제목을 추가합니다.
 3. 메타데이터(장르·태그·완결 여부·갱신일)는 `data/works.json`의 해당 작품 필드에서 고칩니다.
-4. 화면 수정은 `index.html`, `styles.css`, `app.js`를 고칩니다.
-5. `sw.js`·`styles.css`·`app.js`를 고치면 `index.html`의 `?v=` 값과 `sw.js`의 `VERSION`을 함께 올려 옛 캐시를 무효화합니다.
-6. 커밋 후 GitHub Pages가 자동으로 최신본을 보여 줍니다.
+4. 같은 화의 정적 페이지(`works/<작품>/<화>.html`)의 본문·설명과 목차(`works/<작품>/index.html`) 제목도 JSON과 같이 고칩니다(기존 화면의 문단 서식·`<br>` 방식을 유지).
+5. 화면 수정은 `index.html`, `styles.css`, `app.js`를 고칩니다.
+6. `sw.js`·`styles.css`·`app.js`를 고치거나 데이터를 배포하면 `index.html`의 `?v=` 값과 `sw.js`의 `VERSION`을 함께 올려 옛 캐시를 무효화합니다.
+7. `python3 tools/check_library.py`로 JSON·정적 페이지·목차·sitemap·링크 일치를 확인한 뒤 커밋합니다. 커밋 후 GitHub Pages가 자동으로 최신본을 보여 줍니다.
 
 비밀값과 개인정보는 이 저장소에 넣지 않습니다.
 
