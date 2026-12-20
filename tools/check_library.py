@@ -75,10 +75,16 @@ def check(root: pathlib.Path) -> list[str]:
     seen_slugs: set[str] = set()
 
     for meta in works:
-        slug = meta["slug"]
+        slug = meta.get("slug", "")
         if slug in seen_slugs:
             errors.append(f"{slug}: works.json slug 중복")
         seen_slugs.add(slug)
+        # RUNBOOK 배포 전 체크리스트: works.json 필수 메타 필드
+        for key in ("slug", "title", "total", "volumes", "intro", "genre", "tags", "status", "updated", "cover"):
+            if not meta.get(key):
+                errors.append(f"{slug}: works.json 필수 필드 '{key}' 누락")
+        if meta.get("updated") and not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(meta["updated"])):
+            errors.append(f"{slug}: updated 형식이 YYYY-MM-DD가 아님: {meta['updated']!r}")
         chapters = load_chapters(data, slug)
         toc: list[tuple[int, str]] = []
         for vol in meta.get("volumes", []):
